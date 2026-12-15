@@ -48,14 +48,14 @@ namespace Lively.UI.Shared.ViewModels
             try
             {
                 this.Model = model;
-                // We create a copy of the LivelyProperties.json file and modify it instead.
+                // 我们创建 LivelyProperties.json 文件的副本，并改为修改该副本。
                 (this.currentFilePath, this.currentScreen) = CreatePropertyCopy(model, userSettings.Settings.WallpaperArrangement, userSettings.Settings.SelectedDisplay);
 
                 var livelyControls = LivelyPropertyUtil.GetControls(this.currentFilePath);
                 LivelyPropertyUtil.LocalizeControls(model.LivelyPropertyLocalizationPath, livelyControls, userSettings.Settings.Language);
                 this.Controls = new ObservableCollection<ControlModel>(livelyControls.Values);
 
-                // For checking value change and updating storage file.
+                // 用于检查值变化并更新存储文件。
                 this.livelyControlsCopy = LivelyPropertyUtil.GetControls(this.currentFilePath);
 
                 if (livelyControls.Count == 0)
@@ -189,7 +189,7 @@ namespace Lively.UI.Shared.ViewModels
                         if (copy.Value == folderDropdown.Value)
                             return;
 
-                        // It is null when no item is selected or file missing.
+                        // 未选择项目或文件缺失时为 null。
                         var relativeFilePath = folderDropdown.Value is null || folderDropdown.Folder is null ? null : Path.Combine(folderDropdown.Folder, folderDropdown.Value);
                         WallpaperSendMsg(new LivelyFolderDropdown() { Name = folderDropdown.Name, Value = relativeFilePath });
                         copy.Value = folderDropdown.Value;
@@ -252,9 +252,9 @@ namespace Lively.UI.Shared.ViewModels
         }
 
         /// <summary>
-        /// Get LivelyProperties.json copy filepath and corresponding screen logic.
+        /// 获取 LivelyProperties.json 副本文件路径及对应的屏幕逻辑。
         /// </summary>
-        /// <param name="obj">LibraryModel object</param>
+        /// <param name="obj">LibraryModel 对象</param>
         /// <returns></returns>
         private (string filePath, DisplayMonitor screen) CreatePropertyCopy(LibraryModel obj, WallpaperArrangement arrangement, DisplayMonitor selectedScreen)
         {
@@ -266,11 +266,11 @@ namespace Lively.UI.Shared.ViewModels
             var items = desktopCore.Wallpapers.Where(x => x.LivelyInfoFolderPath == obj.LivelyInfoFolderPath);
             if (!items.Any())
             {
-                // We create the files only when wallpaper is not running, when launching the wallpaper the Core will create the file for us.
+                // 仅在壁纸未运行时创建文件；启动壁纸时，Core 会为我们创建该文件。
                 wallpaperScreen = selectedScreen;
                 var dataFolder = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperSettingsDir);
-                //Create a directory with the wallpaper foldername in SaveData/wpdata/, copy livelyproperties.json into this.
-                //Further modifications are done to the copy file.
+                //在 SaveData/wpdata/ 中创建以壁纸文件夹名命名的目录，并将 livelyproperties.json 复制到其中。
+                //后续修改都针对该副本文件进行。
                 string wallpaperDataDirectoryPath = null;
                 switch (arrangement)
                 {
@@ -285,14 +285,14 @@ namespace Lively.UI.Shared.ViewModels
                         break;
                 }
                 Directory.CreateDirectory(wallpaperDataDirectoryPath);
-                //copy the original file if not found..
+                //如果未找到则复制原始文件..
                 propertyCopyPath = Path.Combine(wallpaperDataDirectoryPath, "LivelyProperties.json");
                 if (!File.Exists(propertyCopyPath))
                     File.Copy(obj.LivelyPropertyPath, propertyCopyPath);
             }
             else if (items.Count() == 1)
             {
-                //send regardless of selected display, if wallpaper is running on non-selected display - its modified instead.
+                //无论选中的是哪个显示器都发送；如果壁纸运行在非选中的显示器上，则改为修改该壁纸。
                 propertyCopyPath = items.First().LivelyPropertyCopyPath;
                 wallpaperScreen = displayManager.DisplayMonitors.FirstOrDefault(x => x.Equals(items.First().Display));
             }
@@ -302,7 +302,7 @@ namespace Lively.UI.Shared.ViewModels
                 {
                     case WallpaperArrangement.per:
                         {
-                            //more than one screen; if selected display, sendpath otherwise send the first one found.
+                            //多屏幕时；如果找到选中的显示器则发送其路径，否则发送找到的第一个。
                             var selection = items.FirstOrDefault(x => selectedScreen.Equals(x.Display));
                             propertyCopyPath = selection != null ? selection.LivelyPropertyCopyPath : items.First().LivelyPropertyCopyPath;
                             wallpaperScreen = selection != null ? selection.Display : items.First().Display;

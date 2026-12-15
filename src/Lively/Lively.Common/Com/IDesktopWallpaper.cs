@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Lively.Common.Com
 {
-    //Ref:
+    //参考：
     //https://bitbucket.org/ciniml/desktopwallpaper/
     [ComImport, Guid("B92B56A9-8B55-4E14-9A89-0199BBB6F93B"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     public interface IDesktopWallpaper
@@ -16,14 +16,14 @@ namespace Lively.Common.Com
         string GetWallpaper([MarshalAs(UnmanagedType.LPWStr)] string monitorID);
 
         /// <summary>
-        /// Gets the monitor device path.
+        /// 获取显示器设备路径。
         /// </summary>
-        /// <param name="monitorIndex">Index of the monitor device in the monitor device list.</param>
+        /// <param name="monitorIndex">显示器设备列表中显示器设备的索引。</param>
         /// <returns></returns>
         [return: MarshalAs(UnmanagedType.LPWStr)]
         string GetMonitorDevicePathAt(uint monitorIndex);
         /// <summary>
-        /// Gets number of monitor device paths.
+        /// 获取显示器设备路径的数量。
         /// </summary>
         /// <returns></returns>
         [return: MarshalAs(UnmanagedType.U4)]
@@ -55,16 +55,16 @@ namespace Lively.Common.Com
     }
 
     /// <summary>
-    /// This enumeration is used to set and get slideshow options.
+    /// 此枚举用于设置和获取幻灯片放映选项。
     /// </summary> 
     public enum DesktopSlideshowOptions
     {
-        ShuffleImages = 0x01,     // When set, indicates that the order in which images in the slideshow are displayed can be randomized.
+        ShuffleImages = 0x01,     // 设置后，表示幻灯片放映中图像的显示顺序可以随机化。
     }
 
 
     /// <summary>
-    /// This enumeration is used by GetStatus to indicate the current status of the slideshow.
+    /// 此枚举由 GetStatus 使用，用于指示幻灯片放映的当前状态。
     /// </summary>
     public enum DesktopSlideshowState
     {
@@ -75,7 +75,7 @@ namespace Lively.Common.Com
 
 
     /// <summary>
-    /// This enumeration is used by the AdvanceSlideshow method to indicate whether to advance the slideshow forward or backward.
+    /// 此枚举由 AdvanceSlideshow 方法使用，用于指示幻灯片放映是向前还是向后切换。
     /// </summary>
     public enum DesktopSlideshowDirection
     {
@@ -84,8 +84,8 @@ namespace Lively.Common.Com
     }
 
     /// <summary>
-    /// This enumeration indicates the wallpaper position for all monitors. (This includes when slideshows are running.)
-    /// The wallpaper position specifies how the image that is assigned to a monitor should be displayed.
+    /// 此枚举指示所有显示器的壁纸位置。（包括幻灯片放映运行时的位置。）
+    /// 壁纸位置指定分配给显示器的图像的显示方式。
     /// </summary>
     public enum DesktopWallpaperPosition
     {

@@ -32,9 +32,9 @@ namespace Lively.Common.Factories
             var model = new ApplicationModel();
             try
             {
-                //Can throw exception
+                //可能抛出异常
                 model.AppName = process.ProcessName;
-                //Workaround: x86 apps cannot access Process.MainModule of x64 apps
+                //变通方案：x86 应用无法访问 x64 应用的 Process.MainModule
                 int capacity = 1024;
                 var sb = new StringBuilder(capacity);
                 if (!NativeMethods.QueryFullProcessImageName(process.Handle, 0, sb, ref capacity))
@@ -44,7 +44,7 @@ namespace Lively.Common.Factories
             }
             catch
             {
-                //Failed to retrieve process information.
+                //获取进程信息失败。
                 return null;
             }
 
@@ -54,12 +54,12 @@ namespace Lively.Common.Factories
                 var iconPath = Path.Combine(cacheDir, model.AppName);
                 if (!File.Exists(iconPath))
                 {
-                    //Temp cache
+                    //临时缓存
                     Icon.ExtractAssociatedIcon(model.AppPath).ToBitmap().Save(iconPath);
                 }
                 model.AppIcon = iconPath;
             }
-            catch { /* Model is still useful without Icon */ }
+            catch { /* 即使没有图标，模型仍有使用价值 */ }
 
             return model;
         }
@@ -82,7 +82,7 @@ namespace Lively.Common.Factories
                 }
                 model.AppIcon = iconPath;
             }
-            catch { /* Model is still useful without Icon */ }
+            catch { /* 即使没有图标，模型仍有使用价值 */ }
 
             return model;
         }

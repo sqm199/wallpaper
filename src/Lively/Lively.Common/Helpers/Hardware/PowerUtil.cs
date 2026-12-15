@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 
 namespace Lively.Helpers.Hardware
 {
-    //ref:
+    //参考：
     //https://docs.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-getsystempowerstatus
     //https://docs.microsoft.com/en-us/windows/win32/api/winbase/ns-winbase-system_power_status
     public static class PowerUtil
@@ -53,11 +53,11 @@ namespace Lively.Helpers.Hardware
 
         public enum SystemStatusFlag : byte
         {
-            Off = 0, // Battery saver is off.
-            On = 1 // Battery saver on. Save energy where possible.
+            Off = 0, // 电池节电模式已关闭。
+            On = 1 // 电池节电模式已开启。尽可能节省电量。
         }
 
-        // Fields must mirror their unmanaged counterparts, in order
+        // 字段必须按顺序与非托管对应项保持一致
         [StructLayout(LayoutKind.Sequential)]
         public class SystemPowerStatus
         {

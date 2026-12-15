@@ -89,7 +89,7 @@ namespace Lively.Core.Wallpapers
             this.Model = model;
             this.Screen = display;
 
-            //for logging purpose
+            //用于日志记录
             uniqueId = globalCount++;
         }
 
@@ -154,7 +154,7 @@ namespace Lively.Core.Wallpapers
             if (!isInitialized)
             {
                 // 87 = ERROR_INVALID_PARAMETER
-                // Ref: <https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
+                // 参考：<https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
                 if (process is not null && process.ExitCode == 87)
                     tcsProcessWait.TrySetResult(new WallpaperPluginException("Error initializing. Unknown options are passed."));
                 else
@@ -168,7 +168,7 @@ namespace Lively.Core.Wallpapers
 
         private async void Proc_OutputDataReceived(object sender, DataReceivedEventArgs e)
         {
-            //When the redirected stream is closed, a null line is sent to the event handler.
+            //当重定向流关闭时，会向事件处理程序发送一个空行。
             if (!string.IsNullOrEmpty(e.Data))
             {
                 IpcMessage obj = null;
@@ -184,7 +184,7 @@ namespace Lively.Core.Wallpapers
                 if (obj is null)
                     return;
 
-                // Log message
+                // 日志消息
                 switch (obj.Type)
                 {
                     case MessageType.msg_console:
@@ -207,7 +207,7 @@ namespace Lively.Core.Wallpapers
                         break;
                 }
 
-                // Process message
+                // 处理消息
                 switch (obj.Type)
                 {
                     case MessageType.msg_hwnd:
@@ -235,7 +235,7 @@ namespace Lively.Core.Wallpapers
                             IsLoaded = true;
                             Loaded?.Invoke(this, EventArgs.Empty);
 
-                            // Wait before pausing or other internal fn since some pages can have transition.
+                            // 暂停或其他内部函数前先等待，因为某些页面可能有过渡动画。
                             await Task.Delay(1000);
                             if (!IsExited)
                                 contentReadyTcs.TrySetResult();
@@ -282,10 +282,10 @@ namespace Lively.Core.Wallpapers
             {
                 FilePath = Path.GetExtension(filePath) != ".jpg" ? filePath + ".jpg" : filePath,
                 Format = ScreenshotFormat.jpeg,
-                Delay = 0 //unused
+                Delay = 0 //未使用
             });
 
-            // Timeout
+            // 超时
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
             using (cts.Token.Register(() =>
             {
@@ -305,9 +305,9 @@ namespace Lively.Core.Wallpapers
 
             try
             {
-                // Setting process StandardInputEncoding to UTF8.
+                // 将进程的 StandardInputEncoding 设置为 UTF8。
                 process?.StandardInput.WriteLine(msg);
-                // Or convert message to UTF8.
+                // 或者将消息转换为 UTF8。
                 //byte[] bytes = Encoding.UTF8.GetBytes(msg);
                 //Proc.StandardInput.BaseStream.Write(bytes, 0, bytes.Length);
             }
@@ -332,7 +332,7 @@ namespace Lively.Core.Wallpapers
 
         public void SetMute(bool mute)
         {
-            // We use mute as part of LivelyProperties, so workaround.
+            // 由于我们将 mute 用作 LivelyProperties 的一部分，因此采用此变通方法。
             isMuted = mute;
             if (isMuted)
                 SendMessage(new LivelyVolumeCmd() { Volume = 0 });
@@ -354,7 +354,7 @@ namespace Lively.Core.Wallpapers
 
         public void Dispose()
         {
-            // Process object is disposed in Exit event.
+            // Process 对象在 Exit 事件中被释放。
             Terminate();
         }
     }

@@ -7,8 +7,8 @@ using System.Threading.Tasks;
 namespace Lively.Player.CefSharp.Extensions.CefSharp.DevTools
 {
     /// <summary>
-    /// For capturing the response from a DevTools Method
-    /// (Doesn't handle DevTools events)
+    /// 用于捕获 DevTools 方法的响应
+    /// （不处理 DevTools 事件）
     /// </summary>
     public class TaskMethodDevToolsMessageObserver : IDevToolsMessageObserver
     {
@@ -47,7 +47,7 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp.DevTools
 
         void IDevToolsMessageObserver.OnDevToolsMethodResult(IBrowser browser, int messageId, bool success, Stream result)
         {
-            //We found the message Id we're after
+            //我们找到了要查找的消息 Id
             if (matchMessageId == messageId)
             {
                 var memoryStream = new MemoryStream((int)result.Length);

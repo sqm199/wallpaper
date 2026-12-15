@@ -1,56 +1,56 @@
 ﻿namespace Lively.Models.Enums;
 
 /// <summary>
-/// Represents the various types of wallpapers supported.
+/// 表示支持的各种壁纸类型。
 /// </summary>
 public enum WallpaperType
 {
     /// <summary>
-    /// Application wallpaper.
+    /// 应用程序壁纸。
     /// </summary>
     app,
     /// <summary>
-    /// Webpage wallpaper.
+    /// 网页壁纸。
     /// </summary>
     web,
     /// <summary>
-    /// Webpage with an audio visualizer.
+    /// 带音频可视化效果的网页。
     /// </summary>
     webaudio,
     /// <summary>
-    /// Webpage link wallpaper (used in the "Type" tab only, not for the "Library").
+    /// 网页链接壁纸（仅用于 "Type" 选项卡，不用于 "Library"）。
     /// </summary>
     url,
     /// <summary>
-    /// Bizhawk emulator-based wallpaper.
+    /// 基于 Bizhawk 模拟器的壁纸。
     /// </summary>
     bizhawk,
     /// <summary>
-    /// Unity game wallpaper.
+    /// Unity 游戏壁纸。
     /// </summary>
     unity,
     /// <summary>
-    /// Godot game wallpaper.
+    /// Godot 游戏壁纸。
     /// </summary>
     godot,
     /// <summary>
-    /// Video wallpaper.
+    /// 视频壁纸。
     /// </summary>
     video,
     /// <summary>
-    /// Animated GIF wallpaper.
+    /// 动画 GIF 壁纸。
     /// </summary>
     gif,
     /// <summary>
-    /// Unity-based audio visualizer wallpaper for backward compatibility with Lively pre v1.0.
+    /// 基于 Unity 的音频可视化壁纸，用于向后兼容 Lively v1.0 之前的版本。
     /// </summary>
     unityaudio,
     /// <summary>
-    /// Video stream wallpaper.
+    /// 视频流壁纸。
     /// </summary>
     videostream,
     /// <summary>
-    /// Static picture wallpaper.
+    /// 静态图片壁纸。
     /// </summary>
     picture,
     /*

@@ -26,14 +26,14 @@ namespace Lively.Common
         ];
 
         /// <summary>
-        /// Identify Lively wallpaper type from file information.
-        /// <br>If more than one wallpapertype has same extension, first result is selected.</br>
+        /// 根据文件信息识别 Lively 壁纸类型。
+        /// <br>如果有多个壁纸类型具有相同的扩展名，则选择第一个匹配的结果。</br>
         /// </summary>
-        /// <param name="filePath">Path to file.</param>
-        /// <returns>-1 if not supported, 100 if Lively .zip</returns>
+        /// <param name="filePath">文件路径。</param>
+        /// <returns>不支持时返回 -1，Lively .zip 返回 100</returns>
         public static WallpaperType GetFileType(string filePath)
         {
-            // Note: Use file header to verify filetype instead of extension in the future?
+            // 注意：将来是否改用文件头而非扩展名来验证文件类型？
             var item = SupportedFormats.FirstOrDefault(
                 x => x.Extentions.Any(y => y.Equals(Path.GetExtension(filePath), StringComparison.OrdinalIgnoreCase)));
 
@@ -41,7 +41,7 @@ namespace Lively.Common
         }
 
         /// <summary>
-        /// Verify whether the archive is lively wallpaper package.
+        /// 验证归档是否为 Lively 壁纸包。
         /// </summary>
         public static bool IsWallpaperPackage(string archivePath)
         {

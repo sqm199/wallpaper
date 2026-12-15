@@ -18,7 +18,7 @@
     <Grid>
         <ScrollViewer>
             <StackPanel Margin="10,30,10,5" Spacing="{StaticResource SettingGroupControlSpacing}">
-                <!--  Appearance and Behaviour  -->
+                <!--  外观与行为  -->
                 <StackPanel Visibility="{Binding IsTaskbarThemeSupported, Converter={StaticResource VisibilityConverter}, Mode=OneTime}">
                     <TextBlock
                         x:Uid="AppearanceBehaviour"
@@ -74,7 +74,7 @@
                     </InfoBar>
                 </StackPanel>
 
-                <!--  Developer  -->
+                <!--  开发者  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="DeveloperGroup"
@@ -99,7 +99,7 @@
                     </controls:SettingsCard>
 
                     <Grid CornerRadius="5" Visibility="{Binding IsWinStore, Converter={StaticResource VisibilityConverter}, Mode=OneWay, ConverterParameter=Reverse}">
-                        <!--  Swtich to Stable channel  -->
+                        <!--  切换到稳定版通道  -->
                         <Grid Background="#2525ff00" Visibility="{Binding IsBetaBuild, Converter={StaticResource VisibilityConverter}, Mode=OneWay}">
                             <controls:SettingsCard
                                 x:Uid="SwitchReleaseBranchStable"
@@ -111,7 +111,7 @@
                                 </controls:SettingsCard.HeaderIcon>
                             </controls:SettingsCard>
                         </Grid>
-                        <!--  Switch to Beta channel  -->
+                        <!--  切换到 Beta 通道  -->
                         <Grid Background="#25ffff00" Visibility="{Binding IsBetaBuild, Converter={StaticResource VisibilityConverter}, Mode=OneWay, ConverterParameter=Reverse}">
                             <controls:SettingsCard
                                 x:Uid="SwitchReleaseBranchBeta"

@@ -19,7 +19,7 @@ namespace Lively.Extensions
             if (string.IsNullOrEmpty(ResourceKey))
                 return string.Empty;
 
-            // Return placeholder if in design mode
+            // 处于设计模式时返回占位符
             if (System.ComponentModel.DesignerProperties.GetIsInDesignMode(new System.Windows.DependencyObject()))
                 return $"[{ResourceKey}]";
 

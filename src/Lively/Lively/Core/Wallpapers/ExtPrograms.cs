@@ -44,19 +44,19 @@ namespace Lively.Core.Wallpapers
         public event EventHandler Loaded;
 
         /// <summary>
-        /// Launch Program(.exe) Unity, godot.. as wallpaper.
+        /// 启动程序(.exe)，如 Unity、godot.. 作为壁纸。
         /// </summary>
-        /// <param name="path">Path to program exe</param>
-        /// <param name="model">Wallpaper data</param>
-        /// <param name="display">Screen metadata</param>
-        /// <param name="timeOut">Time to wait for program to be ready(in milliseconds)</param>
+        /// <param name="path">程序 exe 路径</param>
+        /// <param name="model">壁纸数据</param>
+        /// <param name="display">屏幕元数据</param>
+        /// <param name="timeOut">等待程序就绪的时间（毫秒）</param>
         public ExtPrograms(string path, LibraryModel model, DisplayMonitor display, int timeOut = 20000)
         {
-            // Unity flags
-            //-popupwindow removes from taskbar
-            //-fullscreen disable fullscreen mode if set during compilation (lively is handling resizing window instead).
-            //Alternative flags:
-            //Unity attaches to workerw by itself; Problem: Process window handle is returning zero.
+            // Unity 标志
+            //-popupwindow 从任务栏中移除
+            //-fullscreen 禁用编译时设置的全屏模式（Lively 改为处理窗口大小调整）。
+            //替代标志：
+            //Unity 会自动附加到 workerw；问题：进程窗口句柄返回零。
             //Examples: "-parentHWND " + workerw.ToString();// + " -popupwindow" + " -;
             //"-popupwindow -screen-fullscreen 0";
             this.process = new Process()
@@ -75,7 +75,7 @@ namespace Lively.Core.Wallpapers
             this.timeOut = timeOut;
             SuspendCnt = 0;
 
-            //for logging purpose
+            //用于日志记录
             uniqueId = globalCount++;
         }
 
@@ -88,7 +88,7 @@ namespace Lively.Core.Wallpapers
             while(!processWaitTask.IsTaskWaitCompleted())
                 await Task.Delay(1);
 
-            //Not reliable, app may refuse to close(open dialogue window.. etc)
+            //不可靠，应用可能拒绝关闭（打开对话框窗口等）
             //Proc.CloseMainWindow();
             Terminate();
         }
@@ -97,13 +97,13 @@ namespace Lively.Core.Wallpapers
         {
             if (process != null)
             {
-                //method 0, issue: does not work with every pgm
+                //方法 0，问题：并非对所有程序都有效
                 //NativeMethods.DebugActiveProcess((uint)Proc.Id);
 
-                //method 1, issue: resume taking time ?!
+                //方法 1，问题：恢复会耗时？！
                 //NativeMethods.NtSuspendProcess(Proc.Handle);
 
-                //method 2, issue: deadlock/thread issue
+                //方法 2，问题：死锁/线程问题
                 /*
                 try
                 {
@@ -120,13 +120,13 @@ namespace Lively.Core.Wallpapers
         {
             if (process != null)
             {
-                //method 0, issue: does not work with every pgm
+                //方法 0，问题：并非对所有程序都有效
                 //NativeMethods.DebugActiveProcessStop((uint)Proc.Id);
 
-                //method 1, issue: resume taking time ?!
+                //方法 1，问题：恢复会耗时？！
                 //NativeMethods.NtResumeProcess(Proc.Handle);
 
-                //method 2, issue: deadlock/thread issue
+                //方法 2，问题：死锁/线程问题
                 /*
                 try
                 {
@@ -157,8 +157,8 @@ namespace Lively.Core.Wallpapers
                 }
                 else
                 {
-                    //Program ready!
-                    //TaskView crash fix
+                    //程序已就绪！
+                    //TaskView 崩溃修复
                     WindowUtil.BorderlessWinStyle(Handle);
                     WindowUtil.RemoveWindowFromTaskbar(Handle);
                 }
@@ -203,12 +203,12 @@ namespace Lively.Core.Wallpapers
 
         public void SetMute(bool mute)
         {
-            //todo
+            //待办
         }
 
         public void SetPlaybackPos(float pos, PlaybackPosType type)
         {
-            //todo
+            //待办
         }
 
         public Task ScreenCapture(string filePath)
@@ -218,12 +218,12 @@ namespace Lively.Core.Wallpapers
 
         public void SendMessage(IpcMessage obj)
         {
-            //todo
+            //待办
         }
 
         public void Dispose()
         {
-            // Process object is disposed in Exit event.
+            // Process 对象在 Exit 事件中释放。
             Terminate();
         }
     }

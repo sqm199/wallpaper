@@ -12,7 +12,7 @@
     <Grid>
         <ScrollViewer>
             <StackPanel Margin="10,25,10,5" Spacing="{StaticResource SettingGroupControlSpacing}">
-                <!--  Wallpaper Playback  -->
+                <!--  壁纸播放  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="WallpaperPlaybackGroup"
@@ -59,7 +59,7 @@
                     </controls:SettingsCard>
                 </StackPanel>
 
-                <!--  Laptop Wallpaper Playback  -->
+                <!--  笔记本壁纸播放  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="LaptopWallpaperPlaybackGroup"
@@ -106,7 +106,7 @@
                     </controls:SettingsCard>
                 </StackPanel>
 
-                <!--  System  -->
+                <!--  系统  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="System"
@@ -197,7 +197,7 @@
                     </InfoBar>
                 </StackPanel>
 
-                <!--  Application  -->
+                <!--  应用程序  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="Application"

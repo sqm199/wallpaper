@@ -80,7 +80,7 @@ namespace Lively.RPC
                     }));
                     break;
                 case ScreensaverState.Configure:
-                    //TODO: Open control panel or cutomise panel
+                    //TODO: 打开控制面板或自定义面板
                     runner.ShowUI();
                     break;
             }

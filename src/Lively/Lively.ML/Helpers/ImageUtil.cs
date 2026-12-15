@@ -10,7 +10,7 @@ namespace Lively.ML.Helpers
     public static class ImageUtil
     {
         /// <summary>
-        /// Converts 1D FloatArray to ImageMagick format
+        /// 将一维 FloatArray 转换为 ImageMagick 格式
         /// </summary>
         public static MagickImage FloatArrayToMagickImage(float[] floatArray, int width, int height)
         {
@@ -24,7 +24,7 @@ namespace Lively.ML.Helpers
         }
 
         /// <summary>
-        /// Converts 1D FloatArray to ImageMagick format and resize
+        /// 将一维 FloatArray 转换为 ImageMagick 格式并调整大小
         /// </summary>
         public static MagickImage FloatArrayToMagickImageResize(float[] floatArray, int width, int height, int widthResize, int heightResize)
         {

@@ -118,12 +118,12 @@ namespace Lively.UI.Shared.ViewModels
                 await Task.Run(async() =>
                 {
                     using var inputImage = new MagickImage(inputImagePath);
-                    inputImage.Strip(); //Remove metadata
-                    //Resize input for performance and memory
+                    inputImage.Strip(); //移除元数据
+                    //调整输入大小以提升性能和减少内存占用
                     if (inputImage.Width > 3840 || inputImage.Height > 3840)
                     {
-                        //Fit the image within aspect ratio, if width > height = 3840x.. else ..x3840
-                        //ref: https://legacy.imagemagick.org/Usage/resize/
+                        //在保持宽高比的前提下适配图像，如果宽度 > 高度 = 3840x.. 否则 ..x3840
+                        //参考：https://legacy.imagemagick.org/Usage/resize/
                         inputImage.Resize(new MagickGeometry()
                         {
                             Width = 3840,
@@ -135,15 +135,15 @@ namespace Lively.UI.Shared.ViewModels
                     if (!modelPath.Equals(depthEstimate.ModelPath, StringComparison.Ordinal))
                         depthEstimate.LoadModel(modelPath);
                     var depthOutput = depthEstimate.Run(inputImagePath);
-                    //Resize depth to same size as input
+                    //将深度图调整为与输入相同的大小
                     using var depthImage = ImageUtil.FloatArrayToMagickImage(depthOutput.Depth, depthOutput.Width, depthOutput.Height);
                     depthImage.Resize(new MagickGeometry(inputImage.Width, inputImage.Height) { IgnoreAspectRatio = true });
 
-                    //Create wallpaper from template
+                    //从模板创建壁纸
                     FileUtil.DirectoryCopy(templateDir, destDir, true);
                     await inputImage.WriteAsync(inputImageCopyPath);
                     await depthImage.WriteAsync(depthImagePath);
-                    //Generate wallpaper metadata
+                    //生成壁纸元数据
                     inputImage.Thumbnail(new MagickGeometry()
                     {
                         Width = 480,
@@ -153,7 +153,7 @@ namespace Lively.UI.Shared.ViewModels
                     });
                     inputImage.Extent(480, 270, Gravity.Center);
                     await inputImage.WriteAsync(Path.Combine(destDir, "thumbnail.jpg"));
-                    //LivelyInfo.json update
+                    //更新 LivelyInfo.json
                     var infoModel = JsonStorage<LivelyInfoModel>.LoadData(Path.Combine(destDir, "LivelyInfo.json"));
                     infoModel.Title = Path.GetFileNameWithoutExtension(inputImagePath);
                     infoModel.Desc = i18n.GetString("DescriptionDepthWallpaperTemplate/Content");
@@ -161,12 +161,12 @@ namespace Lively.UI.Shared.ViewModels
                     JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(destDir, "LivelyInfo.json"), infoModel);
                 });
 
-                //Preview output to user
+                //向用户预览输出
                 await Task.Delay(500);
                 PreviewImage = depthImagePath;
                 PreviewText = i18n.GetString("TextCompleted");
                 await Task.Delay(1500);
-                //Install wallpaper and close dialog
+                //安装壁纸并关闭对话框
                 NewWallpaper = libraryVm.AddWallpaperFolder(destDir);
                 OnRequestClose?.Invoke(this, EventArgs.Empty);
             }

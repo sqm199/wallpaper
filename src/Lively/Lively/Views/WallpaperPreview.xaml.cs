@@ -59,9 +59,9 @@ namespace Lively.Views
                     isWindowed: true);
                 await wallpaper.ShowAsync();
 
-                //Attach wp hwnd to border ui element.
+                //将壁纸窗口句柄 (hwnd) 附加到边框 UI 元素。
                 this.SetProgramToFramework(wallpaper.Handle, PreviewBorder);
-                //Fix for wallpaper overlapping window bordere in high dpi screens.
+                //修复高 DPI 屏幕下壁纸重叠窗口边框的问题。
                 this.Width += 1;
             }
             catch (Exception e)
@@ -70,7 +70,7 @@ namespace Lively.Views
             }
             finally
             {
-                //Allow closing.
+                //允许关闭。
                 _isInitialized = true;
                 LoadingPanel.Visibility = Visibility.Collapsed;
             }
@@ -111,7 +111,7 @@ namespace Lively.Views
             if (wallpaper is null)
                 return;
 
-            //Detach wallpaper window from this dialogue.
+            //将此壁纸窗口从当前对话框分离。
             WindowUtil.TrySetParent(wallpaper.Handle, IntPtr.Zero);
             wallpaper.Close();
             wallpaper.Dispose();

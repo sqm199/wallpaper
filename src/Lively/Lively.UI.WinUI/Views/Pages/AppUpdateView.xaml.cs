@@ -38,15 +38,15 @@ namespace Lively.UI.WinUI.Views.Pages
                 return;
 
             var options = new CoreWebView2EnvironmentOptions();
-            // WebView2 runs outside the packaged sandbox, so we must redirect paths to the packaged LocalCache if it exists.
-            // This workaround addresses a known issue on Windows 10 22H2, where WebView2 does not automatically pick up the redirected path.
+            // WebView2 在打包沙盒之外运行，因此如果打包后的 LocalCache 存在，我们必须将路径重定向到那里。
+            // 此变通方法解决了 Windows 10 22H2 上的一个已知问题：WebView2 不会自动采用重定向后的路径。
             var resolvedTempWebView2Dir = PackageUtil.ValidateAndResolvePath(Constants.CommonPaths.TempWebView2Dir);
             var userDataDir = Path.Combine(resolvedTempWebView2Dir, Assembly.GetExecutingAssembly().GetName().Name);
             var webView2Environment = await CoreWebView2Environment.CreateWithOptionsAsync(null, userDataDir, options);
             await WebView.EnsureCoreWebView2Async(webView2Environment);
         }
 
-        // ref: https://github.com/MicrosoftEdge/WebView2Samples
+        // 参考：https://github.com/MicrosoftEdge/WebView2Samples
         private void WebView_CoreWebView2Initialized(WebView2 sender, CoreWebView2InitializedEventArgs args)
         {
             if (args.Exception != null)
@@ -55,10 +55,10 @@ namespace Lively.UI.WinUI.Views.Pages
             }
             else
             {
-                // Set website to reflect app interface
+                // 设置网站以匹配应用界面
                 var pageTheme = App.Services.GetRequiredService<IUserSettingsClient>().Settings.ApplicationTheme switch
                 {
-                    AppTheme.Auto => "auto", // Website handles theme change based on WebView change.
+                    AppTheme.Auto => "auto", // 网站根据 WebView 的变化处理主题切换。
                     AppTheme.Light => "light",
                     AppTheme.Dark => "dark",
                     _ => "auto",
@@ -73,9 +73,9 @@ namespace Lively.UI.WinUI.Views.Pages
                 WebView.Source = LinkUtil.SanitizeUrl(url);
 
                 WebView.CoreWebView2.NewWindowRequested += CoreWebView2_NewWindowRequested;
-                // Theme need to set css, ref: https://github.com/MicrosoftEdge/WebView2Feedback/issues/4426
+                // 主题需要设置 css，参考：https://github.com/MicrosoftEdge/WebView2Feedback/issues/4426
                 WebView.CoreWebView2.Profile.PreferredColorScheme = CoreWebView2PreferredColorScheme.Auto;
-                // Don't allow contextmenu and devtools
+                // 禁止上下文菜单和开发者工具
                 WebView.CoreWebView2.Settings.AreBrowserAcceleratorKeysEnabled = false;
                 WebView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
             }
@@ -83,11 +83,11 @@ namespace Lively.UI.WinUI.Views.Pages
 
         private void CoreWebView2_NewWindowRequested(Microsoft.Web.WebView2.Core.CoreWebView2 sender, Microsoft.Web.WebView2.Core.CoreWebView2NewWindowRequestedEventArgs args)
         {
-            // Prevent popups
+            // 阻止弹窗
             if (!args.IsUserInitiated)
                 return;
 
-            // Open hyperlinks in default browser
+            // 在默认浏览器中打开超链接
             args.Handled = true;
             LinkUtil.OpenBrowser(args.Uri);
         }
@@ -95,8 +95,8 @@ namespace Lively.UI.WinUI.Views.Pages
         private void WebView_NavigationStarting(WebView2 sender, Microsoft.Web.WebView2.Core.CoreWebView2NavigationStartingEventArgs args)
         {
 
-            // Stay in page
-            // livelywallpaper.net is a redirect, allow for now.
+            // 停留在页面内
+            // livelywallpaper.net 是一个重定向，暂时允许。
             //if (args.IsRedirected)
             //{
             //    args.Cancel = true;
@@ -108,7 +108,7 @@ namespace Lively.UI.WinUI.Views.Pages
 
         private void WebView_NavigationCompleted(WebView2 sender, CoreWebView2NavigationCompletedEventArgs args)
         {
-            // Reset to default
+            // 重置为默认值
             WebView.DefaultBackgroundColor = Colors.White;
             WebViewProgress.Visibility = Visibility.Collapsed;
         }

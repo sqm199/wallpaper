@@ -102,7 +102,7 @@ namespace Lively.RPC
                     WallpaperArrangement.per,
                     isWindowed: true);
 
-                // Closing since absolute location can be changed to relative.
+                // 关闭是因为绝对路径可被更改为相对路径。
                 desktopCore.CloseWallpaper(model);
                 await wallpaper.ShowAsync();
                 isSuccess = await windowService.ShowWallpaperDialogWindowAsync(wallpaper);
@@ -166,7 +166,7 @@ namespace Lively.RPC
                     WallpaperArrangement.per,
                     isWindowed: true);
 
-                // Closing since absolute location can be changed to relative.
+                // 关闭是因为绝对路径可被更改为相对路径。
                 desktopCore.CloseWallpaper(model);
                 await wallpaper.ShowAsync();
                 isSuccess = await windowService.ShowWallpaperDialogWindowAsync(wallpaper);
@@ -248,14 +248,14 @@ namespace Lively.RPC
                 _ = Application.Current.Dispatcher.Invoke(DispatcherPriority.Normal, new ThreadStart(delegate
                   {
                       var preview = new WallpaperPreview(lm, userSettings.Settings.SelectedDisplay, userSettings.Settings.WallpaperArrangement) {
-                          // Default incase UI not running.
+                          // 默认值，以防 UI 未运行。
                           WindowStartupLocation = WindowStartupLocation.CenterScreen,
                       };
                       preview.Show();
-                      // Center preview relative to UI.
+                      // 相对于 UI 居中预览。
                       if (runnerService.IsVisibleUI)
                           preview.CenterToWindow(runnerService.HwndUI);
-                      // Re-activate incase launching wallpaper loses focus.
+                      // 重新激活，以防启动壁纸时失去焦点。
                       preview.Activate();
                   }));
             }

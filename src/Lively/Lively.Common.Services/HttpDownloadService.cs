@@ -36,19 +36,19 @@ namespace Lively.Common.Services
             {
                 try
                 {
-                    // Clean up if cancel
+                    // 如果取消则清理
                     File.Delete(filePath);
                 }
-                catch { /* Nothing to do */ }
+                catch { /* 无需操作 */ }
             }
             catch (Exception)
             {
                 try
                 {
-                    // Clean up if the download failed
+                    // 如果下载失败则清理
                     File.Delete(filePath);
                 }
-                catch { /* Nothing to do */ }
+                catch { /* 无需操作 */ }
                 throw;
             }
         }
@@ -59,11 +59,11 @@ namespace Lively.Common.Services
         }
 
         /// <summary>
-        /// Downloads a file from the specified Uri into the specified stream
+        /// 从指定的 Uri 下载文件到指定的流
         /// </summary>
-        /// <param name="cancellationToken">An optional CancellationToken that can be used to cancel the in-progress download.</param>
-        /// <param name="progressCallback">If not null, will be called as the download progress. The first parameter will be the number of bytes downloaded so far, and the second the total size of the expected file after download.</param>
-        /// <returns>A task that is completed once the download is complete.</returns>
+        /// <param name="cancellationToken">可选的 CancellationToken，用于取消正在进行的下载。</param>
+        /// <param name="progressCallback">如果不为 null，将在下载进度更新时调用。第一个参数是截至目前已下载的字节数，第二个参数是下载完成后预期文件的总大小。</param>
+        /// <returns>下载完成后会完成的任务。</returns>
         private async Task DownloadFileAsync(Uri uri, Stream toStream, CancellationToken cancellationToken = default, Action<long, long> progressCallback = null)
         {
             if (uri == null)

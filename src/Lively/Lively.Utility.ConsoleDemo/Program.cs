@@ -40,7 +40,7 @@ namespace Lively.Utility.ConsoleDemo
                             Console.WriteLine("\nEnter display id:");
                             var displayId = Console.ReadLine();
                             Console.WriteLine("\nEnter wallpaper metadata path:");
-                            //Example: C:\Users\rocks\AppData\Local\Lively Wallpaper_v2\Library\wallpapers\iqdvd4pt.jyo
+                            //示例：C:\Users\rocks\AppData\Local\Lively Wallpaper_v2\Library\wallpapers\iqdvd4pt.jyo
                             var path = Console.ReadLine();
                             await coreClient.SetWallpaper(path, displayId);
                         }
@@ -96,7 +96,7 @@ namespace Lively.Utility.ConsoleDemo
                     case "7":
                         {
                             Console.Write("Please wait..");
-                            await Task.Delay(1000); //delay because "Enter" key triggering screensaver exit.
+                            await Task.Delay(1000); //延迟，因为按 "Enter" 键会触发退出屏保。
                             await commandsClient.ShowScreensaver(false);
                         }
                         break;

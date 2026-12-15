@@ -29,7 +29,7 @@
     </Window.TaskbarItemInfo>
 
     <Grid Margin="0,10,0,0">
-        <!--  wallpaper window will be placed here!  -->
+        <!--  壁纸窗口将放置在此处！  -->
         <Border
             x:Name="PreviewBorder"
             Width="384"

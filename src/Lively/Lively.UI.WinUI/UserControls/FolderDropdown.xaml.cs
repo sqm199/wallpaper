@@ -110,8 +110,8 @@ namespace Lively.UI.WinUI.UserControls
             else if (e.Property == ParentFolderPathProperty)
                 obj.ParentFolderPath = (string)e.NewValue;
 
-            // FileName can be null, not selected or file not found.
-            // ParentFolderPath is viewmodel ElementName binding, happens after this.Loaded control event.
+            // FileName 可以为 null，表示未选择或未找到文件。
+            // ParentFolderPath 是 viewmodel 的 ElementName 绑定，发生在 this.Loaded 控件事件之后。
             obj.isRequiredPropertiesInitialized = obj.FolderName != null && obj.Filter != null && obj.ParentFolderPath != null;
             if (obj.isRequiredPropertiesInitialized)
                 obj.InitializeControl();
@@ -120,7 +120,7 @@ namespace Lively.UI.WinUI.UserControls
         private static void OnSelectedFilePropertyChanged(DependencyObject s, DependencyPropertyChangedEventArgs e)
         {
             var obj = s as FolderDropdown;
-            // See Flyout_Opened, when loading NULL (default) value followed by binded value is fired.
+            // 参见 Flyout_Opened，加载 NULL（默认）值后紧接着会触发绑定值。
             if (obj.isFlyoutContentLoading)
                 return;
 
@@ -156,20 +156,20 @@ namespace Lively.UI.WinUI.UserControls
             if (!Directory.Exists(folderPath))
                 Directory.CreateDirectory(folderPath);
 
-            // Setup cache.
-            // LivelyInfo.json root folder, this is unique.
+            // 设置缓存。
+            // LivelyInfo.json 根文件夹，这是唯一的。
             var rootFolderName = Path.GetFileName(Path.GetDirectoryName(folderPath));
             cacheDir = Path.Combine(Constants.CommonPaths.TempDir, "folderDropdown", rootFolderName);
             Directory.CreateDirectory(cacheDir);
 
-            // Update items.
+            // 更新项目。
             Files ??= [];
             foreach (var item in FileUtil.GetFiles(folderPath, Filter, SearchOption.TopDirectoryOnly))
                 Files.Add(CreateModel(item));
 
-            // Update selection.
-            // If file not found then select next available file, this is different from old behaviour before file deletion support.
-            // We don't do this behaviour in wallpaper's restore function, should be fine as long as files are only managed from here.
+            // 更新选择。
+            // 如果未找到文件，则选择下一个可用文件，这与支持文件删除之前的旧行为不同。
+            // 我们不会在壁纸的恢复功能中执行此行为，只要文件仅在此处管理应该就没问题。
             SelectedFile = File.Exists(filePath) ?
                 Files.FirstOrDefault(x => x.FileName == Path.GetFileName(filePath)) : Files.FirstOrDefault();
 
@@ -180,18 +180,18 @@ namespace Lively.UI.WinUI.UserControls
             var s = sender as Button;
             var obj = s.DataContext as FolderDropdownUserControlModel;
 
-            // Make selection here before deletion to avoid sending NULL.
+            // 在删除前先在此处进行选择，以避免发送 NULL。
             if (obj == SelectedFile)
             {
                 var index = Files.IndexOf(obj);
                 if (index >= 0 && index < Files.Count - 1)
                 {
-                    // Select next item if not last.
+                    // 如果不是最后一项，则选择下一项。
                     SelectedFile = Files[index + 1];
                 }
                 else if (index == Files.Count - 1 && Files.Count > 1)
                 {
-                    // Select previous item if last.
+                    // 如果是最后一项，则选择上一项。
                     SelectedFile = Files[index - 1];
                 }
             }
@@ -219,7 +219,7 @@ namespace Lively.UI.WinUI.UserControls
 
             var destFiles = new List<string>();
             var destFolder = Path.Combine(ParentFolderPath, FolderName);
-            // Copy the new file over.
+            // 复制新文件。
             foreach (var srcFile in selectedFiles)
             {
                 var destFile = Path.Combine(destFolder, Path.GetFileName(srcFile.Path));
@@ -234,22 +234,22 @@ namespace Lively.UI.WinUI.UserControls
                 }
                 destFiles.Add(destFile);
             }
-            // Add copied files to bottom of dropdown..
+            // 将复制的文件添加到下拉列表底部..
             foreach (var file in destFiles.OrderBy(x => Path.GetFileName(x)))
             {
                 Files.Add(CreateModel(file));
             }
-            // Select the new file based on either:
-            // -> Single file chosen.
-            // -> Multiple file chosen and no file currently selected.
+            // 根据以下情况选择新文件：
+            // -> 选择了单个文件。
+            // -> 选择了多个文件且当前未选择任何文件。
             if (selectedFiles.Count == 1)
                 SelectedFile = Files[Files.Count - 1];
             else if (SelectedFile is null)
                 SelectedFile = Files[Files.Count - 1];
         }
 
-        // Workaround: Crashing at times when opening flyout
-        // Ref: https://github.com/microsoft/microsoft-ui-xaml/issues/8412
+        // 变通方案：打开浮出控件时有时会崩溃
+        // 参考：https://github.com/microsoft/microsoft-ui-xaml/issues/8412
         private void Flyout_Opened(object sender, object e)
         {
             this.DispatcherQueue.TryEnqueue(() =>
@@ -319,11 +319,11 @@ namespace Lively.UI.WinUI.UserControls
         }
 
         /// <summary>
-        /// Retrieve system thumbnail, if not found file association icon is required.
+        /// 检索系统缩略图，如果未找到则需要文件关联图标。
         /// </summary>
         private static Bitmap GetThumbnail(string filePath, int thumbnailSize)
         {
-            // System.Drawing.Icon.ExtractAssociatedIcon can also be used if only file association icon is required.
+            // 如果仅需要文件关联图标，也可以使用 System.Drawing.Icon.ExtractAssociatedIcon。
             return ThumbnailUtil.GetThumbnail(
                filePath, thumbnailSize, thumbnailSize, ThumbnailUtil.ThumbnailOptions.None);
         }

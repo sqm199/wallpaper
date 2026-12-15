@@ -25,7 +25,7 @@ namespace Lively.UI.WinUI.Services
                 {
                     try
                     {
-                        // Check if it's animated
+                        // 检查是否为动画
                         using var images = new MagickImageCollection(filePath);
                         if (images.Count > 1)
                             return true;

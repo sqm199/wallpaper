@@ -8,7 +8,7 @@ using System.Text;
 namespace Lively.Helpers.Hardware
 {
     /// <summary>
-    /// Retrieve system information:- operating system version, cpu, gpu etc..
+    /// 检索系统信息：操作系统版本、CPU、GPU 等。
     /// </summary>
     public static class SystemInfo
     {
@@ -108,7 +108,7 @@ namespace Lively.Helpers.Hardware
                     sku = int.Parse(obj["OperatingSystemSKU"].ToString());
                     break;
                 }
-                //ref: https://docs.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getproductinfo
+                //参考：https://docs.microsoft.com/en-us/windows/win32/api/sysinfoapi/nf-sysinfoapi-getproductinfo
                 result = (sku == 5 || sku == 16 || sku == 26 || sku == 27 || sku == 28 || sku == 47 || sku == 49 || sku == 84 || sku == 122 || sku == 162);
             }
             catch { }
@@ -120,7 +120,7 @@ namespace Lively.Helpers.Hardware
         static extern bool GetPhysicallyInstalledSystemMemory(out long TotalMemoryInKilobytes);
 
         /// <summary>
-        /// Total installed memory in Megabyte
+        /// 已安装内存总量（兆字节）
         /// </summary>
         /// <returns></returns>
         public static long GetTotalInstalledMemory()

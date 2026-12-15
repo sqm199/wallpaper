@@ -19,7 +19,7 @@ namespace Lively.Core.Suspend
     public class WallpaperControlEventArgs : EventArgs
     {
         public WallpaperControlAction Action { get; }
-        public DisplayMonitor Display { get; } // null for all displays
+        public DisplayMonitor Display { get; } // 对于所有显示器为 null
         public int? Volume { get; }
 
         public WallpaperControlEventArgs(WallpaperControlAction action, DisplayMonitor display = null, int? volume = null)

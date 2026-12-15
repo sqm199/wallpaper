@@ -60,7 +60,7 @@ namespace Lively.UI.WinUI.UserControls
 
             try
             {
-                // Add directories
+                // 添加目录
                 foreach (var dir in Directory.GetDirectories(path))
                 {
                     var folderItem = new ExplorerItem
@@ -73,7 +73,7 @@ namespace Lively.UI.WinUI.UserControls
                     items.Add(folderItem);
                 }
 
-                // Add files
+                // 添加文件
                 foreach (var file in Directory.GetFiles(path))
                 {
                     items.Add(new ExplorerItem
@@ -85,7 +85,7 @@ namespace Lively.UI.WinUI.UserControls
             }
             catch (Exception)
             {
-                // Skip these files/folder.
+                // 跳过这些文件/文件夹。
             }
         }
     }

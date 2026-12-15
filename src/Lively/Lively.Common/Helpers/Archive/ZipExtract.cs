@@ -14,11 +14,11 @@ namespace Lively.Common.Helpers.Archive
     {
 
         /// <summary>
-        /// Extract zip file to given output directory.
+        /// 将 zip 文件解压到指定的输出目录。
         /// </summary>
-        /// <param name="archivePath">Source .zip path.</param>
-        /// <param name="outFolder">Destination directory.</param>
-        /// <param name="isLivelyFile">Verify whether the archive is lively wallpaper format, throws Exception if not.</param>
+        /// <param name="archivePath">源 .zip 路径。</param>
+        /// <param name="outFolder">目标目录。</param>
+        /// <param name="isLivelyFile">验证归档是否为 lively 壁纸格式，如果不是则抛出 Exception。</param>
         public static void ZipExtractFile(string archivePath, string outFolder, bool isLivelyFile)
         {
             using (Stream fsInput = File.OpenRead(archivePath))
@@ -39,18 +39,18 @@ namespace Lively.Common.Helpers.Archive
 
                     if (!zipEntry.IsFile)
                     {
-                        // Ignore directories
+                        // 忽略目录
                         continue;
                     }
 
                     String entryFileName = zipEntry.Name;
-                    // to remove the folder from the entry:
+                    // 从条目中移除文件夹：
                     //entryFileName = Path.GetFileName(entryFileName);
-                    // Optionally match entrynames against a selection list here
-                    // to skip as desired.
-                    // The unpacked length is available in the zipEntry.Size property.
+                    // 可选：在此处将条目名称与选择列表进行匹配，
+                    // 以按需跳过。
+                    // 解压后的长度可在 zipEntry.Size 属性中获取。
 
-                    // Manipulate the output filename here as desired.
+                    // 在此处按需操作输出文件名。
                     var fullZipToPath = Path.Combine(outFolder, entryFileName);
                     var directoryName = Path.GetDirectoryName(fullZipToPath);
                     if (directoryName.Length > 0)
@@ -58,12 +58,12 @@ namespace Lively.Common.Helpers.Archive
                         Directory.CreateDirectory(directoryName);
                     }
 
-                    // 4K is optimum
+                    // 4K 最佳
                     var buffer = new byte[4096];
 
-                    // Unzip file in buffered chunks. This is just as fast as unpacking
-                    // to a buffer the full size of the file, but does not waste memory.
-                    // The "using" will close the stream even if an exception occurs.
+                    // 以缓冲块的形式解压文件。这与解压到文件完整大小的缓冲区
+                    // 一样快，但不会浪费内存。
+                    // 即使发生异常，"using" 也会关闭流。
                     using (var zipStream = zf.GetInputStream(zipEntry))
                     using (Stream fsOutput = File.Create(fullZipToPath))
                     {
@@ -74,18 +74,18 @@ namespace Lively.Common.Helpers.Archive
         }
 
         /// <summary>
-        /// Extract zip files in filename order: 0.zip, 1.zip ...
+        /// 按文件名顺序解压 zip 文件：0.zip、1.zip ...
         /// </summary>
-        /// <param name="currentBundleVer">filename to start from</param>
-        /// <param name="sourceDir">Source folder</param>
-        /// <param name="destinationDir">Folder to extract</param>
-        /// <returns>Last extracted filename</returns>
+        /// <param name="currentBundleVer">起始文件名</param>
+        /// <param name="sourceDir">源文件夹</param>
+        /// <param name="destinationDir">要解压到的文件夹</param>
+        /// <returns>最后解压的文件名</returns>
         public static int ExtractAssetBundle(int currentBundleVer, string sourceDir, string destinationDir)
         {
             int maxExtracted = currentBundleVer;
             try
             {
-                //wallpaper bundles filenames are 0.zip, 1.zip ...
+                //壁纸包的文件名为 0.zip、1.zip ...
                 var sortedBundles = Directory.GetFiles(sourceDir).OrderBy(x => x);
 
                 foreach (var item in sortedBundles)
@@ -94,14 +94,14 @@ namespace Lively.Common.Helpers.Archive
                     {
                         if (val > maxExtracted)
                         {
-                            //will overwrite files if exists during extraction.
+                            //解压过程中如果文件已存在将被覆盖。
                             ZipExtractFile(item, destinationDir, false);
                             maxExtracted = val;
                         }
                     }
                 }
             }
-            catch { /* TODO */ }
+            catch { /* 待办 */ }
             return maxExtracted;
         }
     }

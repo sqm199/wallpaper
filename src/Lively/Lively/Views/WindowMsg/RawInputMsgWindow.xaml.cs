@@ -8,13 +8,13 @@ using System.Windows.Interop;
 namespace Lively.Views.WindowMsg
 {
     /// <summary>
-    /// DirectX rawinput hook.
-    /// Ref: https://docs.microsoft.com/en-us/windows/win32/inputdev/raw-input
+    /// DirectX rawinput 钩子。
+    /// 参考：https://docs.microsoft.com/en-us/windows/win32/inputdev/raw-input
     /// </summary>
     public partial class RawInputMsgWindow : Window
     {
         public InputForwardMode InputMode { get; private set; }
-        //public events
+        //公共事件
         public event EventHandler<MouseRawArgs> MouseMoveRaw;
         public event EventHandler<MouseClickRawArgs> MouseDownRaw;
         public event EventHandler<MouseClickRawArgs> MouseUpRaw;
@@ -38,7 +38,7 @@ namespace Lively.Views.WindowMsg
                     this.Close();
                     break;
                 case InputForwardMode.mouse:
-                    //ExInputSink flag makes it work even when not in foreground and async..
+                    //ExInputSink 标志使其即使不在前台且异步时也能工作..
                     RawInputDevice.RegisterDevice(HidUsageAndPage.Mouse,
                         RawInputDeviceFlags.ExInputSink, hwnd);
                     break;
@@ -72,22 +72,22 @@ namespace Lively.Views.WindowMsg
 
         protected IntPtr Hook(IntPtr hwnd, int msg, IntPtr wparam, IntPtr lparam, ref bool handled)
         {
-            // You can read inputs by processing the WM_INPUT message.
+            // 可以通过处理 WM_INPUT 消息来读取输入。
             if (msg == (int)NativeMethods.WM.INPUT)
             {
-                // Create an RawInputData from the handle stored in lParam.
+                // 从 lParam 中存储的句柄创建 RawInputData。
                 var data = RawInputData.FromHandle(lparam);
 
-                //You can identify the source device using Header.DeviceHandle or just Device.
+                //可以使用 Header.DeviceHandle 或仅使用 Device 来识别源设备。
                 //var sourceDeviceHandle = data.Header.DeviceHandle;
                 //var sourceDevice = data.Device;
 
-                // The data will be an instance of either RawInputMouseData, RawInputKeyboardData, or RawInputHidData.
-                // They contain the raw input data in their properties.
+                // data 将是 RawInputMouseData、RawInputKeyboardData 或 RawInputHidData 的实例。
+                // 它们的属性中包含原始输入数据。
                 switch (data)
                 {
                     case RawInputMouseData mouse:
-                        //RawInput only gives relative mouse movement value.. 
+                        //RawInput 只提供相对鼠标移动值.. 
                         if (!NativeMethods.GetCursorPos(out NativeMethods.POINT P))
                         {
                             break;
@@ -122,17 +122,17 @@ namespace Lively.Views.WindowMsg
                                 break;
                             case Linearstar.Windows.RawInput.Native.RawMouseButtonFlags.MouseWheel:
                                 {
-                                    //Disabled, not tested yet.
+                                    //已禁用，尚未测试。
                                     /*
                                     https://github.com/ivarboms/game-engine/blob/master/Input/RawInput.cpp
-                                    Mouse wheel deltas are represented as multiples of 120.
-                                    MSDN: The delta was set to 120 to allow Microsoft or other vendors to build
-                                    finer-resolution wheels (a freely-rotating wheel with no notches) to send more
-                                    messages per rotation, but with a smaller value in each message.
-                                    Because of this, the value is converted to a float in case a mouse's wheel
-                                    reports a value other than 120, in which case dividing by 120 would produce
-                                    a very incorrect value.
-                                    More info: http://social.msdn.microsoft.com/forums/en-US/gametechnologiesgeneral/thread/1deb5f7e-95ee-40ac-84db-58d636f601c7/
+                                    鼠标滚轮增量以 120 的倍数表示。
+                                    MSDN：增量被设置为 120，以便 Microsoft 或其他供应商能够构建
+                                    更高分辨率的滚轮（无刻度的自由旋转滚轮）以在每次旋转时发送更多
+                                    消息，但每条消息中的值更小。
+                                    因此，该值会被转换为浮点数，以防鼠标滚轮
+                                    报告的值不是 120，此时除以 120 会产生
+                                    非常错误的值。
+                                    更多信息：http://social.msdn.microsoft.com/forums/en-US/gametechnologiesgeneral/thread/1deb5f7e-95ee-40ac-84db-58d636f601c7/
                                     */
 
                                     /*
@@ -195,22 +195,22 @@ namespace Lively.Views.WindowMsg
     public class KeyboardClickRawArgs : EventArgs
     {
         /// <summary>
-        /// The Windows message (WM_KEYDOWN, WM_KEYUP, etc.)
+        /// Windows 消息（WM_KEYDOWN、WM_KEYUP 等）
         /// </summary>
         public int WindowMessage { get; }
 
         /// <summary>
-        /// The virtual key code.
+        /// 虚拟键码。
         /// </summary>
         public IntPtr VirtualKey { get; }
 
         /// <summary>
-        /// The hardware scan code.
+        /// 硬件扫描码。
         /// </summary>
         public int ScanCode { get; }
 
         /// <summary>
-        /// True if this is a key down, false if key up.
+        /// 如果按键按下则为 true，按键抬起则为 false。
         /// </summary>
         public bool IsKeyDown { get; }
 

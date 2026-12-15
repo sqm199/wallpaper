@@ -29,7 +29,7 @@ namespace Lively.Player.CefSharp
         private ChromiumWebBrowser chromeBrowser;
         private StartArgs startArgs;
 
-        private bool initializedServices = false; //delay API init till loaded page
+        private bool initializedServices = false; //延迟 API 初始化直到页面加载完成
         private IHardwareUsageService hardwareUsageService;
         private IAudioVisualizerService audioVisualizerService;
         private INowPlayingService nowPlayingService;
@@ -45,11 +45,11 @@ namespace Lively.Player.CefSharp
             {
                 startArgs = new StartArgs
                 {
-                    // .html fullpath
+                    // .html 完整路径
                     Url = "https://google.com/",
-                    //online or local(file)
+                    //在线或本地（文件）
                     Type = WebPageType.online,
-                    // LivelyProperties.json path if any
+                    // LivelyProperties.json 路径（如果有）
                     Properties = @"",
                     SysInfo = false,
                     NowPlaying = false,
@@ -107,8 +107,8 @@ namespace Lively.Player.CefSharp
             }
         }
 
-        // Hide from taskview and taskbar.
-        // ShowInTaskbar = true does not create TOOLWINDOW.
+        // 从任务视图和任务栏中隐藏。
+        // ShowInTaskbar = true 不会创建 TOOLWINDOW。
         protected override CreateParams CreateParams
         {
             get
@@ -126,12 +126,12 @@ namespace Lively.Player.CefSharp
                 string.Join(Environment.NewLine, errs).SendError(SendToParent, "Error parsing launch arguments");
 
             // ERROR_INVALID_PARAMETER
-            // Ref: <https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
+            // 参考：<https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
             Environment.Exit(87);
         }
 
         /// <summary>
-        /// std I/O redirect, used to communicate with lively. 
+        /// 标准 I/O 重定向，用于与 lively 通信。
         /// </summary>
         public async Task ListenToParent()
         {
@@ -145,14 +145,14 @@ namespace Lively.Player.CefSharp
                 {
                     while (true)
                     {
-                        // Since UTF8 is backward compatible, will work without this reader for non unicode characters.
+                        // 由于 UTF8 向后兼容，对于非 Unicode 字符，没有此读取器也能正常工作。
                         string text = await reader.ReadLineAsync();
                         if (startArgs.VerboseLog)
                             Console.WriteLine(text);
 
                         if (string.IsNullOrEmpty(text))
                         {
-                            //When the redirected stream is closed, a null line is sent to the event handler. 
+                            //当重定向流关闭时，会向事件处理程序发送一个空行。 
                             break;
                         }
                         else
@@ -163,7 +163,7 @@ namespace Lively.Player.CefSharp
                                 if (obj.Type == MessageType.cmd_close)
                                     break;
 
-                                // Ensure all processing is on the same thread.
+                                // 确保所有处理都在同一线程上进行。
                                 this.Invoke((Action)(async () =>
                                 {
                                     try
@@ -270,7 +270,7 @@ namespace Lively.Player.CefSharp
                     }
                     break;
                 case MessageType.lsp_perfcntr:
-                    if (chromeBrowser.CanExecuteJavascriptInMainFrame) //if js context ready
+                    if (chromeBrowser.CanExecuteJavascriptInMainFrame) //如果 JS 上下文已就绪
                     {
                         chromeBrowser.ExecuteScriptAsync("livelySystemInformation", JsonConvert.SerializeObject(((LivelySystemInformation)obj).Info, Formatting.Indented));
                     }
@@ -282,7 +282,7 @@ namespace Lively.Player.CefSharp
                     }
                     break;
                 case MessageType.cmd_close:
-                    // Handle in caller.
+                    // 由调用方处理。
                     break;
             }
         }
@@ -290,7 +290,7 @@ namespace Lively.Player.CefSharp
         private void HandleSuspend()
         {
             SuspendRenderingSubProcess();
-            if (chromeBrowser.CanExecuteJavascriptInMainFrame && startArgs.PauseEvent && !isPaused) //if js context ready
+            if (chromeBrowser.CanExecuteJavascriptInMainFrame && startArgs.PauseEvent && !isPaused) //如果 JS 上下文已就绪
             {
                 chromeBrowser.ExecuteScriptAsync("livelyWallpaperPlaybackChanged",
                     JsonConvert.SerializeObject(new WallpaperPlaybackState() { IsPaused = true }),
@@ -313,7 +313,7 @@ namespace Lively.Player.CefSharp
 
                 if (startArgs.NowPlaying)
                 {
-                    //update media state
+                    //更新媒体状态
                     chromeBrowser.ExecuteScriptAsync("livelyCurrentTrack", JsonConvert.SerializeObject(nowPlayingService?.CurrentTrack, Formatting.Indented));
                 }
             }
@@ -338,26 +338,26 @@ namespace Lively.Player.CefSharp
         }
 
         /// <summary>
-        /// starts up & loads cef instance.
+        /// 启动并加载 cef 实例。
         /// </summary>
         public void InitializeCefSharp()
         {
             CefSettings settings = new CefSettings
             {
-                // Disable chromium from parsing global command line.
-                // Ref: https://github.com/cefsharp/CefSharp/discussions/4618
+                // 禁止 chromium 解析全局命令行。
+                // 参考：https://github.com/cefsharp/CefSharp/discussions/4618
                 CommandLineArgsDisabled = true,
-                // Required >120.1.80, otherwise crash when multiple instance.
-                // Ref: https://github.com/cefsharp/CefSharp/issues/4668
+                // 需要 >120.1.80，否则多实例时会崩溃。
+                // 参考：https://github.com/cefsharp/CefSharp/issues/4668
                 RootCachePath = Path.Combine(Path.GetTempPath(), "Lively Wallpaper", "CEF", Path.GetRandomFileName())
             };
-            //ref: https://magpcss.org/ceforum/apidocs3/projects/(default)/_cef_browser_settings_t.html#universal_access_from_file_urls
-            //settings.CefCommandLineArgs.Add("allow-universal-access-from-files", "1"); //UNSAFE, Testing Only!
+            //参考：https://magpcss.org/ceforum/apidocs3/projects/(default)/_cef_browser_settings_t.html#universal_access_from_file_urls
+            //settings.CefCommandLineArgs.Add("allow-universal-access-from-files", "1"); //不安全，仅用于测试！
             if (startArgs.Volume == 0)
                 settings.CefCommandLineArgs.Add("mute-audio", "1");
-            //auto-play video without it being muted (default cef behaviour is overriden.)
+            //自动播放视频而不静音（覆盖默认的 cef 行为。）
             settings.CefCommandLineArgs.Add("autoplay-policy", "no-user-gesture-required");
-            //disable smtc
+            //禁用 smtc
             settings.CefCommandLineArgs.Add("disable-features", "HardwareMediaKeyHandling");
             settings.LogFile = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                 "Lively Wallpaper", "Cef", "logfile.txt");
@@ -368,7 +368,7 @@ namespace Lively.Player.CefSharp
             if (!string.IsNullOrWhiteSpace(startArgs.CachePath))
                 settings.CachePath = startArgs.CachePath;
             else
-                //Creates GPUCache regardless even if disk CachePath is not set!
+                //即使未设置磁盘 CachePath 也总会创建 GPUCache！
                 settings.CefCommandLineArgs.Add("disable-gpu-shader-disk-cache");
 
             switch (startArgs.Type)
@@ -417,7 +417,7 @@ namespace Lively.Player.CefSharp
                             (
                                 rootFolder: Path.GetDirectoryName(startArgs.Url),
                                 hostName: Path.GetFileName(startArgs.Url),
-                                defaultPage: Path.GetFileName(startArgs.Url)//"index.html" // will default to index.html
+                                defaultPage: Path.GetFileName(startArgs.Url)//"index.html" // 默认将使用 index.html
                             )
 
                         });
@@ -429,9 +429,9 @@ namespace Lively.Player.CefSharp
                     throw new NotImplementedException();
             }
 
-            //cef right click contextmenu disable.
+            //禁用 cef 右键上下文菜单。
             chromeBrowser.MenuHandler = new MenuHandler();
-            //disable links starting in new cef window.
+            //禁止链接在新的 cef 窗口中打开。
             chromeBrowser.LifeSpanHandler = new PopUpHandle();
 
             this.Controls.Add(chromeBrowser);
@@ -459,7 +459,7 @@ namespace Lively.Player.CefSharp
             if (e.IsLoading)
                 return;
 
-            // Wait for loading to complete for the window to be created.
+            // 等待加载完成以创建窗口。
             if (!chromeBrowser.TryGetCefD3DRenderingSubProcessId(out cefD3DRenderingSubProcessId))
                 "Failed to retrieve GetCefD3DRenderingSubProcessId".SendError(SendToParent);
 
@@ -494,7 +494,7 @@ namespace Lively.Player.CefSharp
                             if (isPaused)
                                 return;
 
-                            if (chromeBrowser.CanExecuteJavascriptInMainFrame) //if js context ready
+                            if (chromeBrowser.CanExecuteJavascriptInMainFrame) //如果 JS 上下文已就绪
                             {
                                 chromeBrowser.ExecuteScriptAsyncEx("livelyAudioListener", data);
                             }
@@ -516,7 +516,7 @@ namespace Lively.Player.CefSharp
                             if (isPaused)
                                 return;
 
-                            if (chromeBrowser.CanExecuteJavascriptInMainFrame) //if js context ready
+                            if (chromeBrowser.CanExecuteJavascriptInMainFrame) //如果 JS 上下文已就绪
                             {
                                 chromeBrowser.ExecuteScriptAsync("livelyCurrentTrack", JsonConvert.SerializeObject(data, Formatting.Indented));
                             }
@@ -540,7 +540,7 @@ namespace Lively.Player.CefSharp
                             if (isPaused)
                                 return;
 
-                            if (chromeBrowser.CanExecuteJavascriptInMainFrame) //if js context ready
+                            if (chromeBrowser.CanExecuteJavascriptInMainFrame) //如果 JS 上下文已就绪
                             {
                                 chromeBrowser.ExecuteScriptAsync("livelySystemInformation", JsonConvert.SerializeObject(data, Formatting.Indented));
                             }
@@ -575,7 +575,7 @@ namespace Lively.Player.CefSharp
 
         private async void ChromeBrowser_IsBrowserInitializedChanged1(object sender, EventArgs e)
         {
-            //sends cefsharp handle to lively. (this is a subprocess of this application, so simply searching process.mainwindowhandle won't help.)
+            //将 cefsharp 句柄发送给 lively。（这是本应用的子进程，因此仅搜索 process.mainwindowhandle 没有用。）
             SendToParent(new LivelyMessageHwnd()
             {
                 Hwnd = chromeBrowser.GetBrowser().GetHost().GetWindowHandle().ToInt32()
@@ -587,7 +587,7 @@ namespace Lively.Player.CefSharp
                 var pageTheme = startArgs.Theme == AppTheme.Auto ? SystemTheme : startArgs.Theme;
                 if (pageTheme == AppTheme.Dark)
                 {
-                    // Ref: https://github.com/cefsharp/CefSharp/discussions/3955
+                    // 参考：https://github.com/cefsharp/CefSharp/discussions/3955
                     using var devToolsClient = chromeBrowser.GetDevToolsClient();
                     await devToolsClient.Emulation.SetAutoDarkModeOverrideAsync(true);
                 }
@@ -600,10 +600,10 @@ namespace Lively.Player.CefSharp
 
         private void ChromeBrowser_LoadError(object sender, LoadErrorEventArgs e)
         {
-            Debug.WriteLine("Error Loading Page:-" + e.ErrorText);  //ERR_BLOCKED_BY_RESPONSE, likely missing audio/video codec error for youtube.com?
+            Debug.WriteLine("Error Loading Page:-" + e.ErrorText);  //ERR_BLOCKED_BY_RESPONSE，可能是 youtube.com 缺少音视频编解码器导致的错误？
             if (startArgs.Type == WebPageType.local || e.ErrorCode == CefErrorCode.Aborted || e.ErrorCode == (CefErrorCode)(-27))//e.ErrorCode == CefErrorCode.NameNotResolved || e.ErrorCode == CefErrorCode.InternetDisconnected   || e.ErrorCode == CefErrorCode.NetworkAccessDenied || e.ErrorCode == CefErrorCode.NetworkIoSuspended)
             {
-                //ignoring some error's.
+                //忽略某些错误。
                 return;
             }
             chromeBrowser.LoadHtml(@"<head> <meta charset=""utf - 8""> <title>Error</title>  <style>
@@ -614,8 +614,8 @@ namespace Lively.Player.CefSharp
         }
 
         /// <summary>
-        /// Resumes the suspended CEF Direct3D rendering subprocess by detaching the debugger.
-        /// Must be called on the same thread that previously attached, since debugger state is thread-specific.
+        /// 通过分离调试器来恢复已挂起的 CEF Direct3D 渲染子进程。
+        /// 必须在之前附加调试器的同一线程上调用，因为调试器状态是线程相关的。
         /// </summary>
         private void ResumeRenderingSubProcess()
         {
@@ -626,17 +626,17 @@ namespace Lively.Player.CefSharp
         }
 
         /// <summary>
-        /// Suspends the CEF Direct3D rendering subprocess by attaching a debugger.
-        /// Must be called on the same thread to ensure proper detachment later.
+        /// 通过附加调试器来挂起 CEF Direct3D 渲染子进程。
+        /// 必须在同一线程上调用，以确保之后能够正确分离。
         /// </summary>
         private void SuspendRenderingSubProcess()
         {
-            // The "System Idle Process" is given process ID 0, Kernel is 1.
+            // "System Idle Process" 的进程 ID 为 0，Kernel 为 1。
             if (cefD3DRenderingSubProcessId == 0)
                 return;
 
-            // DebugSetProcessKillOnExit by default is TRUE.
-            // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit
+            // DebugSetProcessKillOnExit 默认为 TRUE。
+            // 参考：https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit
             _ = NativeMethods.DebugActiveProcess((uint)cefD3DRenderingSubProcessId);
         }
 

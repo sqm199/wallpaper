@@ -3,7 +3,7 @@
 namespace Lively.Common.Exceptions;
 
 /// <summary>
-/// Windows N/KN codec missing.
+/// Windows N/KN 版本缺少编解码器。
 /// </summary>
 public class WallpaperPluginMediaCodecException : Exception
 {

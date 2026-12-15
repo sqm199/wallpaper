@@ -43,7 +43,7 @@ namespace Lively.Core
         private bool disposedValue;
         private bool isRaisedDesktopWithLayeredShellView;
         /// <summary>
-        /// Set wallpaper as child of WorkerW.
+        /// 将壁纸设置为 WorkerW 的子窗口。
         /// </summary>
         private readonly bool isWorkerWParent;
         private readonly List<WallpaperLayoutModel> wallpapersDisconnected = [];
@@ -55,7 +55,7 @@ namespace Lively.Core
         public event EventHandler WallpaperChanged;
         public event EventHandler WallpaperReset;
 
-        // Screensaver
+        // 屏幕保护程序
         private readonly Timer screensaverIdleTimer = new();
         private readonly uint screensaverIdleCheckTime = 30000;
         private uint screensaverIdleWaitTime = 300000;
@@ -101,7 +101,7 @@ namespace Lively.Core
             if (SystemParameters.HighContrast)
                 Logger.Warn("Highcontrast mode detected, some functionalities may not work properly.");
 
-            // Set user preference for wallpaper layering.
+            // 设置用户对壁纸分层的偏好。
             isWorkerWParent = userSettings.Settings.IsWorkerWParent;
 
             SystemEvents.SessionSwitch += SystemEvents_SessionSwitch;
@@ -115,7 +115,7 @@ namespace Lively.Core
             this.rawInput.KeyboardClickRaw += RawInput_KeyboardClickRaw;
             this.screensaverIdleTimer.Elapsed += ScreensaverIdleTimer_Elapsed;
 
-            // Initialize desktop and update handles.
+            // 初始化桌面并更新句柄。
             SetupDesktopLayer();
 
             try
@@ -138,7 +138,7 @@ namespace Lively.Core
                 Logger.Error($"WorkerW hook failed: {ex.Message}");
             }
 
-            // Screensaver
+            // 屏幕保护程序
             screensaverIdleTimer.Interval = screensaverIdleCheckTime;
             if (userSettings.Settings.ScreensaverIdleDelay != ScreensaverIdleTime.none)
                 StartScreensaverIdleTimer(userSettings.Settings.ScreensaverIdleDelay.ToMilliseconds());
@@ -148,35 +148,34 @@ namespace Lively.Core
         {
             Logger.Info($"Initializing WorkerW");
 
-            // Update program manager
+            // 更新 Program Manager
             progman = DesktopUtil.GetProgman();
 
             /*
             Microsoft:
-            As Windows evolves to help deliver the best customer experiences, we have changed how the 
-            Background renders in Windows to enable new scenarios such as HDR Backgrounds as announced 
-            in Windows Insider.
+            随着 Windows 的演进以帮助提供最佳的客户体验，我们改变了 Windows 中
+            背景的渲染方式，以支持 Windows Insider 中宣布的 HDR 背景等新场景。
 
-            When the desktop is split out from the list view window (aka the "raised desktop") we no 
-            longer create multiple top-level HWNDs to support this scenario. Instead, the top-level 
-            "Progman" window is now created with WS_EX_NOREDIRECTIONBITMAP (so there is no GDI content 
-            for that window at all) and the shell DefView child window is a WS_EX_LAYERED child window. 
-            When the desktop is raised, we create a child WorkerW window that is z-ordered under the 
-            DefView that will render the wallpaper. The DefView window will draw mostly transparent with 
-            just the icons and text.
+            当桌面从列表视图窗口中分离出来（即“提升的桌面”）时，我们不再
+            创建多个顶层 HWND 来支持此场景。相反，顶层
+            "Progman" 窗口现在使用 WS_EX_NOREDIRECTIONBITMAP 创建（因此该窗口完全没有
+            GDI 内容），并且 shell 的 DefView 子窗口是一个 WS_EX_LAYERED 子窗口。
+            当桌面被提升时，我们创建一个 WorkerW 子窗口，其 z 顺序位于
+            DefView 之下，用于渲染壁纸。DefView 窗口将基本透明地绘制，
+            只显示图标和文本。
 
-            If your application forces the "raised desktop" state, it will now need to create its own 
-            WS_EX_LAYERED child HWND that is z-ordered under the DefView window but above the WorkerW 
-            window. This window should likely be a SetLayeredWindowAttributes(bAlpha=0xFF) window so 
-            that you can do DX blt presents to it and not suffer performance issues.
+            如果你的应用程序强制使用“提升的桌面”状态，它现在需要创建自己的
+            WS_EX_LAYERED 子 HWND，其 z 顺序位于 DefView 窗口之下但在 WorkerW
+            窗口之上。此窗口最好是使用 SetLayeredWindowAttributes(bAlpha=0xFF) 的窗口，
+            这样你就可以对其进行 DX blt 呈现而不会遇到性能问题。
             */
             isRaisedDesktopWithLayeredShellView = WindowUtil.HasExtendedStyle(progman, NativeMethods.WindowStyles.WS_EX_NOREDIRECTIONBITMAP);
             if (isRaisedDesktopWithLayeredShellView)
                 Logger.Info($"Raised desktop with layered ShellView detected.");
 
-            // Send 0x052C to Progman. This message directs Progman to spawn a 
-            // WorkerW behind the desktop icons. If it is already there, nothing 
-            // happens.
+            // 向 Progman 发送 0x052C。此消息指示 Progman 在桌面图标后面
+            // 生成一个 WorkerW。如果它已经存在，则不会发生
+            // 任何操作。
             NativeMethods.SendMessageTimeout(progman,
                                    0x052C,
                                    new IntPtr(0xD),
@@ -185,17 +184,17 @@ namespace Lively.Core
                                    1000,
                                    out _);
 
-            // Spy++ output
+            // Spy++ 输出
             // .....
             // 0x00010190 "" WorkerW
             //   ...
             //   0x000100EE "" SHELLDLL_DefView
             //     0x000100F0 "FolderView" SysListView32
-            // 0x00100B8A "" WorkerW       <-- This is the WorkerW instance we are after!
+            // 0x00100B8A "" WorkerW       <-- 这就是我们要找的 WorkerW 实例！
             // 0x000100EC "Program Manager" Progman
-            // We enumerate all Windows, until we find one, that has the SHELLDLL_DefView 
-            // as a child. 
-            // If we found that window, we take its next sibling and assign it to workerw.
+            // 我们枚举所有窗口，直到找到一个将 SHELLDLL_DefView
+            // 作为子窗口的窗口。
+            // 如果找到该窗口，我们取其下一个同级窗口并赋值给 workerw。
             NativeMethods.EnumWindows(new NativeMethods.EnumWindowsProc((tophandle, topparamhandle) =>
             {
                 IntPtr p = NativeMethods.FindWindowEx(tophandle,
@@ -205,7 +204,7 @@ namespace Lively.Core
 
                 if (p != IntPtr.Zero)
                 {
-                    // Gets the WorkerW Window after the current one.
+                    // 获取当前窗口之后的 WorkerW 窗口。
                     workerW = NativeMethods.FindWindowEx(IntPtr.Zero,
                                                     tophandle,
                                                     "WorkerW",
@@ -218,11 +217,11 @@ namespace Lively.Core
 
             if (isRaisedDesktopWithLayeredShellView)
             {
-                // Spy++ output
+                // Spy++ 输出
                 // 0x000100EC "Program Manager" Progman
                 //   0x000100EE "" SHELLDLL_DefView
                 //     0x000100F0 "FolderView" SysListView32
-                //   0x00100B8A "" WorkerW       <-- This is the WorkerW instance we are after!
+                //   0x00100B8A "" WorkerW       <-- 这就是我们要找的 WorkerW 实例！
                 workerW = NativeMethods.FindWindowEx(progman,
                                                 IntPtr.Zero,
                                                 "WorkerW",
@@ -231,15 +230,15 @@ namespace Lively.Core
 
             if (IsWindows7)
             {
-                // This should fix the wallpaper disappearing issue.
+                // 这应该能修复壁纸消失的问题。
                 if (!workerW.Equals(progman))
                     NativeMethods.ShowWindow(workerW, (uint)0);
 
-                // WorkerW is assumed as progman here.
+                // 此处假定 WorkerW 就是 progman。
                 workerW = progman;
             }
 
-            // For checking if desktop foreground.
+            // 用于检查桌面是否在前台。
             original_WorkerW = DesktopUtil.GetDesktopWorkerW();
 
             Logger.Info($"WorkerW initialized {workerW}");
@@ -251,7 +250,7 @@ namespace Lively.Core
             if (e.WindowHandle != workerW || e.EventType != WindowEvent.EVENT_OBJECT_DESTROY)
                 return;
 
-            // Should we verify the thread of new workerW and re-attach the hook?
+            // 是否应该验证新 workerW 的线程并重新附加钩子？
             Logger.Error("WorkerW destroyed.");
             if (isRaisedDesktopWithLayeredShellView && !isWorkerWParent)
             {
@@ -280,7 +279,7 @@ namespace Lively.Core
         }
 
         /// <summary>
-        /// Sets the given wallpaper based on layout usersettings.
+        /// 根据布局用户设置设置给定的壁纸。
         /// </summary>
         public async Task SetWallpaperAsync(LibraryModel wallpaper, DisplayMonitor display)
         {
@@ -290,7 +289,7 @@ namespace Lively.Core
             {
                 Logger.Info($"Setting wallpaper: {wallpaper.Title} | {wallpaper.FilePath}");
 
-                // Verify file exists if outside wallpaper install folder
+                // 验证壁纸安装文件夹之外的文件是否存在
                 var fileExists = !wallpaper.LivelyInfo.IsAbsolutePath || wallpaper.LivelyInfo.Type.IsOnlineWallpaper() || File.Exists(wallpaper.FilePath);
                 if (!fileExists)
                 {
@@ -310,10 +309,10 @@ namespace Lively.Core
                     {
                         case WallpaperArrangement.per:
                             {
-                                // WebView2 can share a rendering process across multiple instances based on the UserData folder.
-                                // This sometimes causes the rendering process to start in a paused state because of current wallpaper (?),
-                                // leading to wallpaper startup issues. We are closing first for safety.
-                                // Refer to IWebView2UserDataFactory for more details.
+                                // WebView2 可以根据 UserData 文件夹在多个实例之间共享渲染进程。
+                                // 有时这会因为当前壁纸（？）导致渲染进程以暂停状态启动，
+                                // 从而引发壁纸启动问题。为了安全起见，我们先关闭现有壁纸。
+                                // 有关更多详细信息，请参阅 IWebView2UserDataFactory。
                                 CloseWallpaper(display, fireEvent: false);
 
                                 currentWallpaper = wallpaperFactory.CreateWallpaper(wallpaper, display, userSettings.Settings.WallpaperArrangement);
@@ -324,7 +323,7 @@ namespace Lively.Core
                                 if (!TrySetWallpaperPerScreen(currentWallpaper.Handle, currentWallpaper.Screen))
                                     Logger.Error("Failed to set wallpaper as child of WorkerW");
 
-                                // Reload incase page does not handle resize event
+                                // 重新加载，以防页面未处理大小调整事件
                                 if (currentWallpaper.Category.IsWebWallpaper())
                                     currentWallpaper.SetPlaybackPos(0, PlaybackPosType.absolutePercent);
 
@@ -378,7 +377,7 @@ namespace Lively.Core
                                     wallpapers.Add(currentWallpaper);
                                 }
 
-                                // Synchronizing position and audio
+                                // 同步播放位置和音频
                                 foreach (var item in wallpapers)
                                 {
                                     if (!item.Screen.IsPrimary)
@@ -439,19 +438,19 @@ namespace Lively.Core
 
         private async Task SetDesktopPictureOrLockscreen(IWallpaper wallpaper)
         {
-            //Only consider PrimaryScreen for calculating average color
+            //计算平均颜色时只考虑主屏幕
             var thumbRequiredAvgColor = (userSettings.Settings.SystemTaskbarTheme == TaskbarTheme.wallpaper || userSettings.Settings.SystemTaskbarTheme == TaskbarTheme.wallpaperFluent)
                 && (!displayManager.IsMultiScreen() || userSettings.Settings.WallpaperArrangement == WallpaperArrangement.span || wallpaper.Screen.IsPrimary);
             if (userSettings.Settings.DesktopAutoWallpaper || thumbRequiredAvgColor)
             {
                 try
                 {
-                    // Desktop-bridge redirection not working IDesktopWallpaper COM/SystemParametersInfo.
+                    // 桌面桥重定向对 IDesktopWallpaper COM/SystemParametersInfo 无效。
                     var resolvedScreenshotDir = PackageUtil.ValidateAndResolvePath(Constants.CommonPaths.ScreenshotDir);
                     var imgPath = Path.Combine(resolvedScreenshotDir, Path.GetRandomFileName() + ".jpg");
                     await wallpaper.ScreenCapture(imgPath);
 
-                    //set accent color of taskbar..
+                    //设置任务栏的强调色..
                     if (thumbRequiredAvgColor)
                     {
                         try
@@ -465,12 +464,12 @@ namespace Lively.Core
                         }
                     }
 
-                    //set desktop picture wallpaper..
+                    //设置桌面图片壁纸..
                     if (userSettings.Settings.DesktopAutoWallpaper)
                     {
                         if (true)//displayManager.IsMultiScreen())
                         {
-                            //Has transition animation..
+                            //有过渡动画..
                             var desktop = (IDesktopWallpaper)new DesktopWallpaperClass();
                             DesktopWallpaperPosition scaler = DesktopWallpaperPosition.Fill;
                             switch (userSettings.Settings.WallpaperScaling)
@@ -485,7 +484,7 @@ namespace Lively.Core
                                     scaler = DesktopWallpaperPosition.Fit;
                                     break;
                                 case WallpaperScaler.uniformFill:
-                                    //not exaclty the same, lively's uniform fill pivot is topleft whereas for windows its center.
+                                    //不完全相同，Lively 的 uniform fill 枢轴在左上角，而 Windows 的在中心。
                                     scaler = DesktopWallpaperPosition.Fill;
                                     break;
                             }
@@ -494,7 +493,7 @@ namespace Lively.Core
                         }
                         else
                         {
-                            //No transition animation..
+                            //无过渡动画..
                             _ = NativeMethods.SystemParametersInfo(NativeMethods.SPI_SETDESKWALLPAPER,
                                 0,
                                 imgPath,
@@ -510,16 +509,16 @@ namespace Lively.Core
         }
 
         /// <summary>
-        /// Calculates the position of window w.r.t parent workerw handle & sets it as child window to it.
+        /// 计算窗口相对于父 workerw 句柄的位置，并将其设置为该父窗口的子窗口。
         /// </summary>
-        /// <param name="handle">window handle of process to add as wallpaper</param>
-        /// <param name="display">displaystring of display to sent wp to.</param>
+        /// <param name="handle">要添加为壁纸的进程的窗口句柄</param>
+        /// <param name="display">要发送壁纸的目标显示器的显示字符串。</param>
         private bool TrySetWallpaperPerScreen(IntPtr handle, DisplayMonitor targetDisplay)
         {
             Logger.Info($"Sending wallpaper(Screen): {targetDisplay.DeviceName} | {targetDisplay.Bounds}");
 
             var prct = new NativeMethods.RECT();
-            //Position the wp fullscreen to corresponding display.
+            //将壁纸全屏定位到对应的显示器。
             if (!NativeMethods.SetWindowPos(
                 handle,
                 1,
@@ -535,7 +534,7 @@ namespace Lively.Core
             NativeMethods.MapWindowPoints(handle, workerW, ref prct, 2);
             var success = TryAttachToDesktop(handle);
 
-            //Position the wp window relative to the new parent window(workerw).
+            //将壁纸窗口相对于新的父窗口（workerw）定位。
             if (!NativeMethods.SetWindowPos(handle,
                 1,
                 prct.Left,
@@ -551,15 +550,15 @@ namespace Lively.Core
         }
 
         /// <summary>
-        /// Spans wp across all screens.
+        /// 将壁纸跨所有屏幕显示。
         /// </summary>
         private bool TrySetWallpaperSpanScreen(IntPtr handle)
         {
-            //get spawned workerw rectangle data.
+            //获取生成的 workerw 矩形数据。
             NativeMethods.GetWindowRect(workerW, out NativeMethods.RECT prct);
             var success = TryAttachToDesktop(handle);
 
-            //fill wp into the whole workerw area.
+            //将壁纸填充到整个 workerw 区域。
             Logger.Info($"Sending wallpaper(Span): ({prct.Left}, {prct.Top}, {prct.Right - prct.Left}, {prct.Bottom - prct.Top}).");
             if (!NativeMethods.SetWindowPos(handle,
                                             1,
@@ -576,7 +575,7 @@ namespace Lively.Core
         }
 
         /// <summary>
-        /// Reset workerw.
+        /// 重置 workerw。
         /// </summary>
         public async Task ResetWallpaperAsync()
         {
@@ -585,10 +584,10 @@ namespace Lively.Core
             try
             {
                 Logger.Info("Restarting wallpaper service..");
-                // Copy existing wallpapers
+                // 复制现有的壁纸
                 var originalWallpapers = Wallpapers.ToList();
                 CloseAllWallpapers(false);
-                // Restart workerw
+                // 重启 workerw
                 SetupDesktopLayer();
                 if (workerW == IntPtr.Zero)
                 {
@@ -611,7 +610,7 @@ namespace Lively.Core
 
         public async Task RestartWallpaper()
         {
-            // Copy existing wallpapers
+            // 复制现有的壁纸
             var originalWallpapers = Wallpapers.ToList();
             CloseAllWallpapers(false);
             foreach (var item in originalWallpapers)
@@ -625,7 +624,7 @@ namespace Lively.Core
 
         public async Task RestartWallpaper(DisplayMonitor display)
         {
-            // Copy existing wallpapers
+            // 复制现有的壁纸
             var originalWallpapers = Wallpapers.Where(x => x.Screen.Equals(display)).ToList();
             CloseWallpaper(display, false);
             foreach (var item in originalWallpapers)
@@ -675,9 +674,9 @@ namespace Lively.Core
 
         private async void DisplaySettingsChanged_Hwnd(object sender, EventArgs e)
         {
-            // SetWallpaperAsync() is called here but not awaited so should be fine.
-            // Only possible case of deadlock is if both methods gets executed simulataneously which is unlikely.
-            // If required add a timeout to WaitAsync() for all the semaphore calls.
+            // 此处调用 SetWallpaperAsync() 但未等待，因此应该没问题。
+            // 唯一可能发生死锁的情况是两个方法同时执行，而这不太可能。
+            // 如需要，可为所有信号量调用的 WaitAsync() 添加超时。
             await semaphoreSlimWallpaperLoadingLock.WaitAsync();
             try
             {
@@ -700,13 +699,13 @@ namespace Lively.Core
         {
             try
             {
-                //Wallpapers still running on disconnected screens.
+                //仍在已断开连接的屏幕上运行的壁纸。
                 var allScreens = displayManager.DisplayMonitors.ToList();
                 var orphanWallpapers = wallpapers.FindAll(
                     wallpaper => allScreens.Find(
                         screen => wallpaper.Screen.Equals(screen)) == null);
 
-                //Updating user selected screen to primary if disconnected.
+                //如果用户选择的屏幕已断开连接，则将其更新为主屏幕。
                 userSettings.Settings.SelectedDisplay =
                     allScreens.Find(x => userSettings.Settings.SelectedDisplay.Equals(x)) ??
                     displayManager.PrimaryDisplayMonitor;
@@ -715,7 +714,7 @@ namespace Lively.Core
                 switch (userSettings.Settings.WallpaperArrangement)
                 {
                     case WallpaperArrangement.per:
-                        //No screens running wallpaper needs to be removed.
+                        //需要移除未在屏幕上运行的壁纸。
                         if (orphanWallpapers.Count != 0)
                         {
                             var newOrphans = orphanWallpapers.FindAll(
@@ -745,10 +744,10 @@ namespace Lively.Core
                         }
                         break;
                     case WallpaperArrangement.span:
-                        //Only update wallpaper rect.
+                        //仅更新壁纸矩形。
                         break;
                 }
-                //Desktop size change when screen is added/removed/property changed.
+                //屏幕添加/移除/属性更改时桌面大小发生变化。
                 UpdateWallpaperRect();
             }
             catch (Exception ex)
@@ -757,7 +756,7 @@ namespace Lively.Core
             }
             finally
             {
-                //Notifying display/wallpaper change.
+                //通知显示器/壁纸变更。
                 WallpaperChanged?.Invoke(this, EventArgs.Empty);
             }
         }
@@ -771,7 +770,7 @@ namespace Lively.Core
                     //Wallpapers[0].Play();
                     var screenArea = displayManager.VirtualScreenBounds;
                     Logger.Info($"Updating wallpaper rect(Span): ({screenArea.Width}, {screenArea.Height}).");
-                    //For play/pause, setting the new metadata.
+                    //用于播放/暂停，设置新的元数据。
                     Wallpapers[0].Screen = displayManager.PrimaryDisplayMonitor;
                     if (!NativeMethods.SetWindowPos(Wallpapers[0].Handle,
                         1,
@@ -794,7 +793,7 @@ namespace Lively.Core
                     {
                         //Wallpapers[i].Play();
                         Logger.Info($"Updating wallpaper rect(Screen): {Wallpapers[i].Screen.Bounds} -> {screen.Bounds}.");
-                        //For play/pause, setting the new metadata.
+                        //用于播放/暂停，设置新的元数据。
                         Wallpapers[i].Screen = screen;
 
                         var screenArea = displayManager.VirtualScreenBounds;
@@ -821,14 +820,14 @@ namespace Lively.Core
                 switch (userSettings.Settings.WallpaperArrangement)
                 {
                     case WallpaperArrangement.per:
-                        //Finding screens for previously removed wallpaper if screen reconnected..
+                        //屏幕重新连接时，为先前移除的壁纸查找屏幕..
                         var wallpapersToRestore = wallpapersDisconnected.FindAll(wallpaper => displayManager.DisplayMonitors.FirstOrDefault(
                             screen => wallpaper.Display.Equals(screen)) != null);
                         RestoreWallpaper(wallpapersToRestore);
                         break;
                     case WallpaperArrangement.span:
-                        //UpdateWallpaperRect() should handle it normally.
-                        //todo: if all screens disconnect?
+                        //UpdateWallpaperRect() 应能正常处理。
+                        //todo: 如果所有屏幕都断开连接怎么办？
                         break;
                     case WallpaperArrangement.duplicate:
                         if ((displayManager.DisplayMonitors.Count > Wallpapers.Count) && Wallpapers.Count != 0)
@@ -837,11 +836,11 @@ namespace Lively.Core
                                 wp => wp.Screen.Equals(screen)) == null);
                             if (newScreen != null)
                             {
-                                //Only one call is required for multiple screens.
+                                //多个屏幕只需调用一次。
                                 _ = SetWallpaperAsync(Wallpapers[0].Model, newScreen);
                             }
                         }
-                        //todo: if all screens disconnect?
+                        //todo: 如果所有屏幕都断开连接怎么办？
                         break;
                 }
             }
@@ -886,7 +885,7 @@ namespace Lively.Core
         }
 
         /// <summary>
-        /// Restore wallpaper from save.
+        /// 从保存的数据恢复壁纸。
         /// </summary>
         public void RestoreWallpaper()
         {
@@ -985,7 +984,7 @@ namespace Lively.Core
 
         private void CloseWallpaper(LibraryModel wp, bool fireEvent)
         {
-            //NOTE: To maintain compatibility with existing code ILibraryModel is still used.
+            //注意：为了保持与现有代码的兼容性，仍使用 ILibraryModel。
             var tmp = wallpapers.FindAll(x => x.Model.LivelyInfoFolderPath == wp.LivelyInfoFolderPath);
             if (tmp.Count > 0)
             {
@@ -1023,11 +1022,11 @@ namespace Lively.Core
         }
 
         /// <summary>
-        /// Force redraw desktop - clears wallpaper persisting on screen.
+        /// 强制重绘桌面——清除屏幕上残留的壁纸。
         /// </summary>
         public void RefreshDesktop()
         {
-            // Otherwise will destroy the current WorkerW
+            // 否则会销毁当前的 WorkerW
             if (isRaisedDesktopWithLayeredShellView)
                 return;
 
@@ -1046,8 +1045,8 @@ namespace Lively.Core
                 if (isRaisedDesktopWithLayeredShellView && !isWorkerWParent)
                 {
                     WindowUtil.SetWindowStyle(hwnd, NativeMethods.WindowStyles.WS_CHILD);
-                    // Adds WS_EX_LAYERED if required.
-                    // Note: Godot fails to apply WS_EX_LAYERED if attached after SetParent.
+                    // 如有需要，添加 WS_EX_LAYERED。
+                    // 注意：如果在 SetParent 之后附加，Godot 无法应用 WS_EX_LAYERED。
                     WindowUtil.SetWindowTransparency(hwnd, 255);
 
                     if (!WindowUtil.TrySetParent(hwnd, progman))
@@ -1103,7 +1102,7 @@ namespace Lively.Core
             int newExplorerPid = GetTaskbarExplorerPid();
             if (prevExplorerPid != newExplorerPid)
             {
-                // Detect explorer crash because otherwise dpi change also sends WM_TASKBARCREATED.
+                // 检测资源管理器崩溃，否则 DPI 更改也会发送 WM_TASKBARCREATED。
                 Logger.Info($"Explorer crashed, pid mismatch: {prevExplorerPid} != {newExplorerPid}");
                 if ((DateTime.Now - prevExplorerCrashTime).TotalSeconds > userSettings.Settings.TaskbarCrashTimeOutDelay)
                 {
@@ -1135,7 +1134,7 @@ namespace Lively.Core
                 }
                 else
                 {
-                    //Issue: https://github.com/rocksdanister/lively/issues/802
+                    //问题: https://github.com/rocksdanister/lively/issues/802
                     if (!(DesktopWorkerW == IntPtr.Zero || NativeMethods.IsWindow(DesktopWorkerW)))
                     {
                         Logger.Info("WorkerW invalid after unlock, resetting..");
@@ -1156,7 +1155,7 @@ namespace Lively.Core
 
         private void RawInput_MouseMoveRaw(object sender, MouseRawArgs e)
         {
-            // Don't forward when not on desktop unless configured.
+            // 除非已配置，否则不在桌面时不转发。
             if (userSettings.Settings.InputForward == InputForwardMode.off || !IsDesktop() && !userSettings.Settings.MouseInputMovAlways)
                 return;
 
@@ -1224,11 +1223,11 @@ namespace Lively.Core
         {
             try
             {
-                // Don't forward when not on desktop.
+                // 不在桌面时不转发。
                 if (userSettings.Settings.InputForward != InputForwardMode.mousekeyboard || !IsDesktop())
                     return;
 
-                // Detect active wallpaper based on cursor.
+                // 根据光标检测活动壁纸。
                 if (!NativeMethods.GetCursorPos(out NativeMethods.POINT P))
                     return;
 
@@ -1275,7 +1274,7 @@ namespace Lively.Core
             {
                 foreach (var wallpaper in Wallpapers)
                 {
-                    // Skip if targeting specific display and this isn't it
+                    // 如果目标是特定显示器而当前不是，则跳过
                     if (e.Display != null && !wallpaper.Screen.Equals(e.Display))
                         continue;
 
@@ -1326,21 +1325,21 @@ namespace Lively.Core
         {
             try
             {
-                // Only start if input idle, non exclusive window and smtc media playback.
+                // 仅在输入空闲、非独占全屏窗口且 SMTC 媒体未播放时启动。
                 if (SystemIdleUtil.GetLastInputTime() >= screensaverIdleWaitTime
                     && !SystemIdleUtil.IsExclusiveFullScreenAppRunning()
                     && !await SystemIdleUtil.IsSmtcPlayingAsync())
                 {
-                    // Check active audio session for application not supporting smtc (games and older media players.)
+                    // 检查不支持 SMTC 的应用程序（游戏和较旧的媒体播放器）的活动音频会话
                     if (!userSettings.Settings.ScreensaverAudioIdleCheck ||
                         SystemIdleUtil.GetActiveAudioSessionPids().All(p => Wallpapers.Any(w => w.Pid != null && w.Pid == p)))
                     {
-                        // All audio is from wallpapers.
+                        // 所有音频都来自壁纸。
                         await screensaver.StartAsync(userSettings.Settings.ScreensaverFadeIn);
                     }
                     else
                     {
-                        // Audio session active, skipping screensaver.
+                        // 音频会话静音，跳过屏幕保护程序。
                     }
                 }
             }
@@ -1376,12 +1375,12 @@ namespace Lively.Core
                     CloseAllWallpapers(false);
                     RefreshDesktop();
 
-                    //not required.. (need to restart if used.)
+                    //不需要..（如果使用需要重启。）
                     //NativeMethods.SendMessage(workerw, (int)NativeMethods.WM.CLOSE, IntPtr.Zero, IntPtr.Zero);
                 }
 
-                // TODO: free unmanaged resources (unmanaged objects) and override finalizer
-                // TODO: set large fields to null
+                // TODO: 释放非托管资源（非托管对象）并重写终结器
+                // TODO: 将大型字段设置为 null
                 disposedValue = true;
             }
         }
@@ -1395,7 +1394,7 @@ namespace Lively.Core
 
         public void Dispose()
         {
-            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            // 不要更改此代码。请将清理代码放入 'Dispose(bool disposing)' 方法中
             Dispose(disposing: true);
             GC.SuppressFinalize(this);
         }

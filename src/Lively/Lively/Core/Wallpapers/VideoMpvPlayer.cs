@@ -23,15 +23,15 @@ using System.Windows.Interop;
 namespace Lively.Core.Wallpapers
 {
     /// <summary>
-    /// Mpv video player
-    /// <br>References:</br>
+    /// Mpv 视频播放器
+    /// <br>参考资料：</br>
     /// <br> https://github.com/mpv-player/mpv/blob/master/DOCS/man/ipc.rst </br>
     /// <br> https://mpv.io/manual/master/  </br>
     /// </summary>
     public class VideoMpvPlayer : IWallpaper
     {
         /// <summary>
-        /// Mpv player json ipc command.
+        /// Mpv 播放器 json ipc 命令。
         /// </summary>
         private class MpvCommand
         {
@@ -85,47 +85,47 @@ namespace Lively.Core.Wallpapers
             var configDir = GetConfigDir();
 
             var cmdArgs = new StringBuilder();
-            // Startup volume will be 0
+            // 启动音量为 0
             cmdArgs.Append("--volume=0 ");
-            // Disable progress message, ref: https://mpv.io/manual/master/#options-msg-level
+            // 禁用进度消息，参考：https://mpv.io/manual/master/#options-msg-level
             cmdArgs.Append("--msg-level=all=info ");
-            // Alternative: --loop-file=inf
+            // 替代方案：--loop-file=inf
             cmdArgs.Append("--loop-file ");
-            // Do not close after media end
+            // 媒体结束后不关闭
             cmdArgs.Append("--keep-open ");
-            // Disable SystemMediaTransportControls, Jul 2024 change: https://github.com/mpv-player/mpv/pull/14338
+            // 禁用 SystemMediaTransportControls，2024 年 7 月的变更：https://github.com/mpv-player/mpv/pull/14338
             cmdArgs.Append("--media-controls=no ");
-            //Open window at (-9999,0)
+            //在 (-9999,0) 处打开窗口
             cmdArgs.Append("--geometry=-9999:0 ");
-            // Always create gui window
+            // 始终创建 GUI 窗口
             cmdArgs.Append("--force-window=yes ");
-            // Don't move the window when clicking
+            // 点击时不移动窗口
             cmdArgs.Append("--no-window-dragging ");
-            // Don't hide cursor after sometime.
+            // 一段时间后不隐藏光标。
             cmdArgs.Append("--cursor-autohide=no ");
-            // Start without focused
+            // 启动时不被聚焦
             cmdArgs.Append("--window-minimized=yes ");
-            // Allow windows screensaver
+            // 允许 Windows 屏幕保护程序
             cmdArgs.Append("--stop-screensaver=no ");
-            // Disable mpv default (built-in) key bindings
+            // 禁用 mpv 默认（内置）按键绑定
             cmdArgs.Append("--input-default-bindings=no ");
-            // Win11 24H2 and new mpv builds alignment fix, ref: https://github.com/rocksdanister/lively/issues/2415
+            // Win11 24H2 和新版 mpv 构建的对齐修复，参考：https://github.com/rocksdanister/lively/issues/2415
             cmdArgs.Append(!isWindowed ? "--no-border " : "--border=yes ");
-            // Permit mpv to receive pointer events reported by the video output driver. Necessary to use the OSC, or to select the buttons in DVD menus. 
+            // 允许 mpv 接收视频输出驱动报告的指针事件。使用 OSC 或选择 DVD 菜单中的按钮所必需。 
             cmdArgs.Append("--input-cursor=no ");
-            // On-screen-controller visibility
+            // 屏幕控制器可见性
             cmdArgs.Append("--no-osc ");
-            // Alternative: --input-ipc-server=\\.\pipe\
+            // 替代方案：--input-ipc-server=\\.\pipe\
             cmdArgs.Append("--input-ipc-server=" + ipcServerName + " ");
-            // Integer scaler for sharpness
+            // 用于提高清晰度的整数缩放器
             cmdArgs.Append(model.LivelyInfo.Type == WallpaperType.gif ? "--scale=nearest " : " ");
-            // GPU decode preference
+            // GPU 解码偏好
             cmdArgs.Append(isHwAccel ? "--hwdec=auto-safe " : "--hwdec=no ");
-            // Select which metadata to use for the --target-colorspace-hint, requires gpu-next vo.
+            // 选择用于 --target-colorspace-hint 的元数据，需要 gpu-next vo。
             cmdArgs.Append($"--target-colorspace-hint-mode={GetMpvTargetColorSpace(colorSpaceMode)} ");
-            // Avoid global config file %APPDATA%\mpv\mpv.conf
+            // 避免使用全局配置文件 %APPDATA%\mpv\mpv.conf
             cmdArgs.Append(configDir is not null ? "--config-dir=" + "\"" + configDir + "\" " : "--no-config ");
-            // File or online video stream path
+            // 文件或在线视频流路径
             cmdArgs.Append("\"" + path + "\"");
 
             this.process = new Process()
@@ -146,7 +146,7 @@ namespace Lively.Core.Wallpapers
             this.Screen = display;
             this.timeOut = 20000;
 
-            //for logging purpose
+            //用于记录日志
             uniqueId = globalCount++;
         }
 
@@ -159,7 +159,7 @@ namespace Lively.Core.Wallpapers
             while (!processWaitTask.IsTaskWaitCompleted())
                 await Task.Delay(1);
 
-            // Proc.CloseMainWindow() does not work?
+            // Proc.CloseMainWindow() 不起作用？
             SendMessage("{\"command\":[\"quit\"]}\n");
         }
 
@@ -168,7 +168,7 @@ namespace Lively.Core.Wallpapers
             if (isVideoStopped)
             {
                 isVideoStopped = false;
-                //is this always the correct channel for main video?
+                //对于主视频来说，这总是正确的通道吗？
                 SendMessage("{\"command\":[\"set_property\",\"vid\",1]}\n");
             }
             SendMessage("{\"command\":[\"set_property\",\"pause\",false]}\n");
@@ -195,8 +195,8 @@ namespace Lively.Core.Wallpapers
 
         public void SetMute(bool mute)
         {
-            // Assume default track is 1.
-            // We use mute as part of LivelyProperties, so disable track instead.
+            // 假定默认音轨为 1。
+            // 我们使用静音作为 LivelyProperties 的一部分，因此改为禁用音轨。
             if (mute)
                 SendMessage("{\"command\":[\"set_property\",\"aid\",\"no\"]}\n");
             else
@@ -229,7 +229,7 @@ namespace Lively.Core.Wallpapers
                     switch (control)
                     {
                         case SliderModel sliderModel:
-                            // Mpv is strongly typed; sending decimal value for integer commands fails.
+                            // Mpv 是强类型的；为整数命令发送小数值会失败。
                             var isFraction = (sliderModel.Step % 1) != 0;
                             SendMessage(GetMpvCommand("set_property", 
                                 sliderModel.Name,
@@ -257,11 +257,11 @@ namespace Lively.Core.Wallpapers
             {
                 await Task.Run(() =>
                 {
-                    // Read first frame of gif image
+                    // 读取 gif 图像的第一帧
                     using var image = new MagickImage(Model.FilePath);
                     if (image.Width < 1920)
                     {
-                        // If the image is too small then resize to min: 1080p using integer scaling for sharpness.
+                        // 如果图像太小，则使用整数缩放将其调整到最小 1080p 以提高清晰度。
                         image.FilterType = FilterType.Point;
                         image.Thumbnail(new Percentage(100 * 1920 / image.Width));
                     }
@@ -279,7 +279,7 @@ namespace Lively.Core.Wallpapers
                     }        
                     else if (e.Data.Contains("Screenshot:"))
                     {
-                        // Screenshot: 'path'
+                        // 截图：'path'
                         var match = Regex.Match(e.Data, @"Screenshot: '([^']+)'");
                         if (match.Success && match.Groups[1].Value.Equals(filePath, StringComparison.OrdinalIgnoreCase))
                         {
@@ -293,7 +293,7 @@ namespace Lively.Core.Wallpapers
                 Logger.Info($"Mpv{uniqueId}: Taking screenshot: {filePath}");
                 SendMessage(GetMpvCommand("screenshot-to-file", filePath));
 
-                // Timeout
+                // 超时
                 using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
                 using (cts.Token.Register(() => 
                 {
@@ -326,15 +326,15 @@ namespace Lively.Core.Wallpapers
                 if (Handle.Equals(IntPtr.Zero))
                     throw new InvalidOperationException("Process window handle is null.");
 
-                //Program ready!
-                //TaskView crash fix
+                //程序已就绪！
+                //TaskView 崩溃修复
                 WindowUtil.BorderlessWinStyle(Handle);
                 WindowUtil.RemoveWindowFromTaskbar(Handle);
 
-                //Restore livelyproperties.json settings
+                //恢复 livelyproperties.json 设置
                 SetLivelyProperties(LivelyPropertyCopyPath);
-                //Wait a bit for properties to apply.
-                //Todo: check ipc mgs and do this properly.
+                //等待片刻让属性生效。
+                //Todo: 检查 ipc 消息并正确处理此问题。
                 await Task.Delay(69);
 
                 IsLoaded = true;
@@ -399,8 +399,8 @@ namespace Lively.Core.Wallpapers
         public void SendMessage(IpcMessage obj)
         {
             // TODO: 
-            // Test and see if what all Lively controls are required based on available options: https://mpv.io/manual/master/
-            // Maybe block some commands? like a blacklist
+            // 测试看看基于可用选项需要哪些 Lively 控件：https://mpv.io/manual/master/
+            // 也许应该阻止某些命令？比如黑名单
             try
             {
                 string msg = null;
@@ -409,7 +409,7 @@ namespace Lively.Core.Wallpapers
                     case MessageType.lp_slider:
                         {
                             var sl = (LivelySlider)obj;
-                            // Mpv is strongly typed; sending decimal value for integer commands fails.
+                            // Mpv 是强类型的；为整数命令发送小数值会失败。
                             var isFraction = (sl.Step % 1) != 0;
                             msg = GetMpvCommand("set_property", sl.Name, isFraction ? sl.Value : Convert.ToInt32(sl.Value));
                         }
@@ -427,7 +427,7 @@ namespace Lively.Core.Wallpapers
                             {
                                 SetLivelyProperties(LivelyPropertyCopyPath);
                             }
-                            else { } //unused
+                            else { } //未使用
                         }
                         break;
                     case MessageType.lp_dropdown:
@@ -465,11 +465,11 @@ namespace Lively.Core.Wallpapers
 
         public void Dispose()
         {
-            // Process object is disposed in Exit event.
+            // Process 对象在 Exit 事件中释放。
             Terminate();
         }
 
-        // Ref: https://github.com/rocksdanister/lively/issues/2194
+        // 参考：https://github.com/rocksdanister/lively/issues/2194
         private void UpdateScaler(WallpaperScaler scaler)
         {
             switch (scaler)
@@ -505,7 +505,7 @@ namespace Lively.Core.Wallpapers
          */
 
         /// <summary>
-        /// Creates serialized mpv ipc json string.
+        /// 创建序列化的 mpv ipc json 字符串。
         /// </summary>
         /// <param name="parameters"></param>
         /// <returns></returns>
@@ -517,7 +517,7 @@ namespace Lively.Core.Wallpapers
         }
 
         /// <summary>
-        /// Creates serialized mpv ipc json string.
+        /// 创建序列化的 mpv ipc json 字符串。
         /// </summary>
         /// <param name="parameters"></param>
         /// <returns></returns>
@@ -539,7 +539,7 @@ namespace Lively.Core.Wallpapers
 
         private static string GetConfigDir()
         {
-            //Priority list of configuration directories
+            //配置目录的优先级列表
             string[] dirs = {
                 Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "plugins", "mpv", "portable_config"),
                 Path.Combine(Constants.CommonPaths.TempVideoDir, "portable_config")
@@ -547,7 +547,7 @@ namespace Lively.Core.Wallpapers
             return dirs.FirstOrDefault(x => Directory.Exists(x));
         }
 
-        // Ref: https://mpv.io/manual/master/#options-target-colorspace-hint-mode
+        // 参考：https://mpv.io/manual/master/#options-target-colorspace-hint-mode
         private static string GetMpvTargetColorSpace(TargetColorspaceHintMode color)
         {
             return color switch
@@ -559,7 +559,7 @@ namespace Lively.Core.Wallpapers
             };
         }
 
-        // Ref: https://mpv.io/manual/master/#exit-codes
+        // 参考：https://mpv.io/manual/master/#exit-codes
         private static Exception GetMpvException(int? exitCode)
         {
             return exitCode switch

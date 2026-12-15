@@ -11,8 +11,8 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp
     public static class BrowserExtensions
     {
         /// <summary>
-        /// This should be called after the WebView has finished initializing (e.g. after LoadingStateChanged),
-        /// otherwise the internal Chromium window may not yet exist.
+        /// 应在 WebView 完成初始化后调用（例如在 LoadingStateChanged 之后），
+        /// 否则内部 Chromium 窗口可能尚不存在。
         /// </summary>
         public static bool TryGetChrome_WidgetWin_1(this IWebBrowser chromeBrowser, out IntPtr chrome_WidgetWin_1)
         {
@@ -22,8 +22,8 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp
         }
 
         /// <summary>
-        /// This should be called after the WebView has finished initializing (e.g. after LoadingStateChanged),
-        /// otherwise the internal Chromium window may not yet exist.
+        /// 应在 WebView 完成初始化后调用（例如在 LoadingStateChanged 之后），
+        /// 否则内部 Chromium 窗口可能尚不存在。
         /// </summary>
         public static bool TryGetIntermediateD3DWindow(this IWebBrowser chromeBrowser, out IntPtr intermediateD3DWindow)
         {
@@ -36,8 +36,8 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp
         }
 
         /// <summary>
-        /// This should be called after the WebView has finished initializing (e.g. after LoadingStateChanged),
-        /// otherwise the internal Chromium window may not yet exist.
+        /// 应在 WebView 完成初始化后调用（例如在 LoadingStateChanged 之后），
+        /// 否则内部 Chromium 窗口可能尚不存在。
         /// </summary>
         public static bool TryGetCefD3DRenderingSubProcessId(this IWebBrowser chromeBrowser, out int cefD3DRenderingSubProcessId)
         {
@@ -50,7 +50,7 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp
         }
 
         /// <summary>
-        /// Supports arrays
+        /// 支持数组
         /// </summary>
         /// <param name="functionName"></param>
         /// <param name="parameters"></param>

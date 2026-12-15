@@ -38,7 +38,7 @@ namespace Lively.Common.Helpers
                 if (IsWindowCoveringTarget(rect, screenBounds, 0.95))
                     return true;
 
-                // Find overlapping tile indices
+                // 查找重叠的瓦片索引
                 int xStart = Math.Max(0, (rect.Left - screenBounds.Left) / tileSize);
                 int xEnd = Math.Min(cols - 1, (rect.Right - screenBounds.Left - 1) / tileSize);
                 int yStart = Math.Max(0, (rect.Top - screenBounds.Top) / tileSize);
@@ -94,7 +94,7 @@ namespace Lively.Common.Helpers
                 !IsCloakedWindow(hwnd) && !IsTransparentWindow(hwnd) &&
                 !NativeMethods.IsIconic(hwnd) && 
                 !IsToolWindow(hwnd) &&
-                // Check the window does not have WS_EX_NOACTIVATE (or if it does, it has WS_EX_APPWINDOW)
+                // 检查窗口没有 WS_EX_NOACTIVATE（或者如果有，则具有 WS_EX_APPWINDOW）
                 (!IsNoActivateWindow(hwnd) || IsAppWindow(hwnd)) &&
                 NativeMethods.GetWindowRect(hwnd, out _) != 0 &&
                 NativeMethods.GetWindowTextLength(hwnd) != 0 &&
@@ -210,9 +210,9 @@ namespace Lively.Common.Helpers
         }
 
         /// <summary>
-        /// Makes window toolwindow and force remove from taskbar.
+        /// 将窗口设为工具窗口并强制从任务栏移除。
         /// </summary>
-        /// <param name="handle">window handle</param>
+        /// <param name="handle">窗口句柄</param>
         public static void RemoveWindowFromTaskbar(IntPtr handle)
         {
             var styleCurrentWindowExtended = NativeMethods.GetWindowLongPtr(handle, (int)NativeMethods.GWL.GWL_EXSTYLE);
@@ -221,9 +221,9 @@ namespace Lively.Common.Helpers
                    (Int64)NativeMethods.WindowStyles.WS_EX_NOACTIVATE |
                    (Int64)NativeMethods.WindowStyles.WS_EX_TOOLWINDOW;
 
-            //update window styles
+            //更新窗口样式
             //https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-setwindowlongptra
-            //Certain window data is cached, so changes you make using SetWindowLongPtr will not take effect until you call the SetWindowPos function?
+            //某些窗口数据会被缓存，因此使用 SetWindowLongPtr 所做的更改在调用 SetWindowPos 函数之前不会生效？
             NativeMethods.ShowWindow(handle, (int)NativeMethods.SHOWWINDOW.SW_HIDE);
             if (NativeMethods.SetWindowLongPtr(new HandleRef(null, handle), (int)NativeMethods.GWL.GWL_EXSTYLE, (IntPtr)styleNewWindowExtended) == IntPtr.Zero)
             {
@@ -233,26 +233,26 @@ namespace Lively.Common.Helpers
         }
 
         /// <summary>
-        /// Removes window border and some menuitems. Won't remove everything in apps with custom UI system.<para>
-        /// Ref: https://github.com/Codeusa/Borderless-Gaming
+        /// 移除窗口边框和部分菜单项。对于具有自定义 UI 系统的应用，不会移除所有内容。<para>
+        /// 参考：https://github.com/Codeusa/Borderless-Gaming
         /// </para>
         /// </summary>
-        /// <param name="handle">Window handle</param>
+        /// <param name="handle">窗口句柄</param>
         public static void BorderlessWinStyle(IntPtr handle)
         {
-            // Get window styles
+            // 获取窗口样式
             var styleCurrentWindowStandard = NativeMethods.GetWindowLongPtr(handle, (int)NativeMethods.GWL.GWL_STYLE);
             var styleCurrentWindowExtended = NativeMethods.GetWindowLongPtr(handle, (int)NativeMethods.GWL.GWL_EXSTYLE);
 
-            // Compute new styles (XOR of the inverse of all the bits to filter)
+            // 计算新样式（对所有待过滤位的反码进行异或）
             var styleNewWindowStandard =
                               styleCurrentWindowStandard.ToInt64()
                               & ~(
-                                    (Int64)NativeMethods.WindowStyles.WS_CAPTION // composite of Border and DialogFrame          
+                                    (Int64)NativeMethods.WindowStyles.WS_CAPTION // Border 和 DialogFrame 的组合          
                                   | (Int64)NativeMethods.WindowStyles.WS_THICKFRAME
                                   | (Int64)NativeMethods.WindowStyles.WS_SYSMENU
-                                  | (Int64)NativeMethods.WindowStyles.WS_MAXIMIZEBOX // same as TabStop
-                                  | (Int64)NativeMethods.WindowStyles.WS_MINIMIZEBOX // same as Group
+                                  | (Int64)NativeMethods.WindowStyles.WS_MAXIMIZEBOX // 等同于 TabStop
+                                  | (Int64)NativeMethods.WindowStyles.WS_MINIMIZEBOX // 等同于 Group
                               );
 
 
@@ -269,7 +269,7 @@ namespace Lively.Common.Helpers
                     | (Int64)NativeMethods.WindowStyles.WS_EX_APPWINDOW
                 );
 
-            // update window styles
+            // 更新窗口样式
             if (NativeMethods.SetWindowLongPtr(new HandleRef(null, handle), (int)NativeMethods.GWL.GWL_STYLE, (IntPtr)styleNewWindowStandard) == IntPtr.Zero)
             {
                 //LogUtil.LogWin32Error("Failed to modify window style(1)");
@@ -280,7 +280,7 @@ namespace Lively.Common.Helpers
                 //LogUtil.LogWin32Error("Failed to modify window style(2)");
             }
 
-            // remove the menu and menuitems and force a redraw
+            // 移除菜单和菜单项并强制重绘
             var menuHandle = NativeMethods.GetMenu(handle);
             if (menuHandle != IntPtr.Zero)
             {

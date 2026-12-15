@@ -11,7 +11,7 @@ namespace Lively.Player.WebView2.Extensions.WebView2
 {
     public static class DevToolsExtensions
     {
-        // Ref: https://github.com/MicrosoftEdge/WebView2Feedback/issues/529
+        // 参考：https://github.com/MicrosoftEdge/WebView2Feedback/issues/529
         public static async Task CaptureScreenshot(this WebView webView, ScreenshotFormat format, string filePath)
         {
             var base64String = await webView.CaptureScreenshot(format);
@@ -22,13 +22,13 @@ namespace Lively.Player.WebView2.Extensions.WebView2
                 case ScreenshotFormat.png:
                 case ScreenshotFormat.webp:
                     {
-                        // Write to disk
+                        // 写入磁盘
                         File.WriteAllBytes(filePath, imageBytes);
                     }
                     break;
                 case ScreenshotFormat.bmp:
                     {
-                        // Convert byte[] to Image
+                        // 将 byte[] 转换为 Image
                         using MemoryStream ms = new MemoryStream(imageBytes, 0, imageBytes.Length);
                         using Image image = Image.FromStream(ms, true);
                         image.Save(filePath, ImageFormat.Bmp);
@@ -43,8 +43,8 @@ namespace Lively.Player.WebView2.Extensions.WebView2
             {
                 ScreenshotFormat.jpeg => "{\"format\":\"jpeg\"}",
                 ScreenshotFormat.webp => "{\"format\":\"webp\"}",
-                ScreenshotFormat.png => "{}", // Default
-                ScreenshotFormat.bmp => "{}", // Not supported by cef
+                ScreenshotFormat.png => "{}", // 默认
+                ScreenshotFormat.bmp => "{}", // cef 不支持
                 _ => "{}",
             };
             string r3 = await webView.CoreWebView2.CallDevToolsProtocolMethodAsync("Page.captureScreenshot", param);

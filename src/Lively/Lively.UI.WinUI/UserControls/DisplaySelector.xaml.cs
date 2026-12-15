@@ -18,10 +18,10 @@ namespace Lively.UI.WinUI.UserControls
             get { return (ObservableCollection<ScreenLayoutModel>)GetValue(DisplaysProperty); }
             set
             {
-                // Remove event handler from old collection
+                // 从旧集合中移除事件处理程序
                 if (Displays is not null)
                     Displays.CollectionChanged -= Displays_CollectionChanged;
-                // Subscribe to event handler for new collection
+                // 为新集合订阅事件处理程序
                 if (value is not null)
                     value.CollectionChanged += Displays_CollectionChanged;
 
@@ -95,7 +95,7 @@ namespace Lively.UI.WinUI.UserControls
 
         private void UpdateCanvas()
         {
-            // Control(s) (ActualWidth, ActualHeight) only available once loaded
+            // 控件（ActualWidth、ActualHeight）仅在加载后才可用
             if (Displays is null || !Displays.Any() || !this.IsLoaded)
                 return;
 
@@ -110,10 +110,10 @@ namespace Lively.UI.WinUI.UserControls
                         }
                         int totalWidth = totalBounds.Width;
                         int totalHeight = totalBounds.Height;
-                        // Worst case factor + margin
+                        // 最坏情况系数 + 边距
                         var factor = Math.Max(totalHeight / this.ActualHeight, totalWidth / this.ActualWidth) + 2;
 
-                        // Normalize values, alternatively implement auto-scaling Canvas control.
+                        // 归一化数值，或者实现自动缩放的 Canvas 控件。
                         foreach (var item in Displays)
                         {
                             item.NormalizedBounds = new Rectangle((int)(item.Screen.Bounds.Left / factor),
@@ -130,7 +130,7 @@ namespace Lively.UI.WinUI.UserControls
                         int offsetX = 150;
                         int offsetY = 150;
                         var totalBounds = new Rectangle();
-                        // Creating fake display for presentation (overlapped.)
+                        // 为展示创建虚拟显示器（重叠）
                         for (int i = 0; i < Displays.Count; i++)
                         {
                             var bounds = new Rectangle(offsetX * i, offsetY * i, sampleWidth, sampleHeight);
@@ -156,7 +156,7 @@ namespace Lively.UI.WinUI.UserControls
                         int offsetX = sampleWidth / 2;
                         int offsetY = 0;
                         var totalBounds = new Rectangle();
-                        // Creating fake display for presentation (side by side.)
+                        // 为展示创建虚拟显示器（并排）
                         for (int i = 0; i < Displays.Count; i++)
                         {
                             var bounds = new Rectangle(offsetX * i, offsetY * i, sampleWidth, sampleHeight);
@@ -179,13 +179,13 @@ namespace Lively.UI.WinUI.UserControls
                     throw new NotImplementedException();
             }
 
-            // Bounds.Left and Right can be negative
+            // Bounds.Left 和 Right 可能为负数
             int minLeft = Displays.Min(item => item.NormalizedBounds.Left);
             int maxRight = Displays.Max(item => item.NormalizedBounds.Left + item.NormalizedBounds.Width);
             int minTop = Displays.Min(item => item.NormalizedBounds.Top);
             int maxBottom = Displays.Max(item => item.NormalizedBounds.Top + item.NormalizedBounds.Height);
 
-            // Center to canvas
+            // 居中到画布
             double horizontalOffset = (maxRight + minLeft) / 2 - this.ActualWidth / 2;
             double verticalOffset = (maxBottom + minTop) / 2 - this.ActualHeight / 2;
 
@@ -204,14 +204,14 @@ namespace Lively.UI.WinUI.UserControls
             if (Displays is null)
                 return;
 
-            // Only visual change
+            // 仅视觉变化
             foreach (var item in Displays)
                 item.IsSelected = Layout != WallpaperArrangement.per || item == SelectedItem;
         }
 
         private void Displays_CollectionChanged(object sender, System.Collections.Specialized.NotifyCollectionChangedEventArgs e)
         {
-            // Call the update methods whenever the collection changes
+            // 每当集合发生变化时调用更新方法
             UpdateCanvas();
             UpdateDisplaySelection();
         }
@@ -255,8 +255,8 @@ namespace Lively.UI.WinUI.UserControls
 
         private void UserControl_Unloaded(object sender, RoutedEventArgs e)
         {
-            //TODO: Unsubcribe Grid_PointerPressed().. ?
-            //TODO: Unsub CollectionChanged event ViewModel ?
+            //TODO: 取消订阅 Grid_PointerPressed()..？
+            //TODO: 取消订阅 ViewModel 的 CollectionChanged 事件？
         }
 
         private void OnIsEnabledChanged(DependencyObject sender, DependencyProperty dp)

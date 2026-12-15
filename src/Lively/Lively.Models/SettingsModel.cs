@@ -11,12 +11,12 @@ namespace Lively.Models
         public string Language { get; set; }
         public bool Startup { get; set; }
         /// <summary>
-        /// Add user opened wallpapers to library.
+        /// 将用户打开的壁纸添加到库中。
         /// </summary>
         public bool GenerateTile { get; set; }
         public bool LivelyZipGenerate { get; set; }
         /// <summary>
-        /// Show wallpaper info icon topright of library tile.
+        /// 在库中壁纸卡片的右上角显示壁纸信息图标。
         /// </summary>
         public bool WaterMarkTile { get; set; }
         public bool IsFirstRun { get; set; }
@@ -30,7 +30,7 @@ namespace Lively.Models
         public DisplayPause DisplayPauseSettings { get; set; }
         public ProcessMonitorAlgorithm ProcessMonitorAlgorithm { get; set; }
         /// <summary>
-        /// Show animatd library tiles.
+        /// 显示动态的库卡片。
         /// </summary>
         public bool LiveTile { get; set; }
         public WallpaperScaler ScalerVideo { get; set; }
@@ -39,30 +39,30 @@ namespace Lively.Models
         public string SavedURL { get; set; }
         public string IgnoreUpdateTag { get; set; }
         /// <summary>
-        /// Timer interval(in milliseconds), used to monitor running apps to determine pause/play of wp's.
+        /// 计时器间隔（毫秒），用于监控运行中的应用以决定壁纸的暂停/播放。
         /// </summary>
         public int ProcessTimerInterval { get; set; }
         /// <summary>
-        /// Timeout for application wallpaper startup (in milliseconds), lively will kill wp if gui is not ready within this timeframe.
+        /// 应用程序壁纸启动超时（毫秒），如果 GUI 未在此时间范围内就绪，lively 将终止壁纸。
         /// </summary>
         public int WallpaperWaitTime { get; set; }
         public bool SafeShutdown { get; set; }
         public bool IsRestart { get; set; }
         public InputForwardMode InputForward { get; set; }
         /// <summary>
-        /// True: Always forward mouse movement, even when foreground apps open;
-        /// False: Only forward on desktop.
+        /// True：始终转发鼠标移动，即使前台应用已打开；
+        /// False：仅在桌面上转发。
         /// </summary>
         public bool MouseInputMovAlways { get; set; }
         public int TileSize { get; set; }
         public DisplayIdentificationMode DisplayIdentification { get; set; }
         public LivelyMediaPlayer VideoPlayer { get; set; }
         /// <summary>
-        /// Video gpu decode
+        /// 视频 GPU 解码
         /// </summary>
         public bool VideoPlayerHwAccel { get; set; }
         /// <summary>
-        /// Gif and picture wallpaper player.
+        /// Gif 和图片壁纸播放器。
         /// </summary>
         public LivelyGifPlayer GifPlayer { get; set; }
         public LivelyPicturePlayer PicturePlayer { get; set; }
@@ -78,13 +78,13 @@ namespace Lively.Models
         public bool IsVideoPlayerForStreams { get; set; }
         public bool ExtractStreamMetaData { get; set; }
         /// <summary>
-        /// Cefsharp debug port.
+        /// Cefsharp 调试端口。
         /// </summary>
         public string WebDebugPort { get; set; }
         public int WallpaperBundleVersion { get; set; }
         public StreamQualitySuggestion StreamQuality { get; set; }
         /// <summary>
-        /// 0 - 100 sound level, affects every wallpaper type.
+        /// 0 - 100 音量级别，影响所有壁纸类型。
         /// </summary>
         public int AudioVolumeGlobal { get; set; }
         public bool AudioOnlyOnDesktop { get; set; }
@@ -92,19 +92,19 @@ namespace Lively.Models
         public bool CefDiskCache { get; set; }
         public bool DebugMenu { get; set; }
         /// <summary>
-        /// Fetch beta lively release updates from lively-beta repository.
+        /// 从 lively-beta 仓库获取 lively 测试版发布更新。
         /// </summary>
         public bool IsBetaOptIn { get; set; }
         /// <summary>
-        /// Not used currently.
+        /// 当前未使用。
         /// </summary>
         public AppTheme ApplicationTheme { get; set; }
         /// <summary>
-        /// Set screen capture of wallpaper as lockscreen image.
+        /// 将壁纸的屏幕截图设置为锁屏图片。
         /// </summary>
         public bool LockScreenAutoWallpaper { get; set; }
         /// <summary>
-        /// Set screen capture of wallpaper as desktop image.
+        /// 将壁纸的屏幕截图设置为桌面图片。
         /// </summary>
         public bool DesktopAutoWallpaper { get; set; }
         public TaskbarTheme SystemTaskbarTheme { get; set; }
@@ -125,14 +125,14 @@ namespace Lively.Models
         public bool IsUpdatedNotify { get; set; }
         public string VisualizerAudioDeviceId { get; set; }
         /// <summary>
-        /// Notify user if plugin is missing.
+        /// 如果插件缺失则通知用户。
         /// </summary>
         public bool IsScreensaverPluginNotify { get; set; }
         public string ApplicationThemeBackgroundPath { get; set; }
         public AppThemeBackground ApplicationThemeBackground { get; set; }
         public int ThemeBundleVersion { get; set; }
         /// <summary>
-        /// Time in seconds between taskbar restart (hinting system instability) to stop Lively.
+        /// 任务栏重启（暗示系统不稳定）之间用于停止 Lively 的时间（秒）。
         /// </summary>
         public int TaskbarCrashTimeOutDelay { get; set; }
         public double ProcessMonitorGridTileCoverageThreshold { get; set; }
@@ -169,15 +169,15 @@ namespace Lively.Models
             ProcessMonitorGridTileCoverageThreshold = 0.05;
             ProcessMonitorGridTileSize = 50;
 
-            WallpaperWaitTime = 20000; // 20sec
-            ProcessTimerInterval = 500; //reduce to 250 for quicker response.
+            WallpaperWaitTime = 20000; // 20 秒
+            ProcessTimerInterval = 500; //可减小到 250 以获得更快响应。
             StreamQuality = StreamQualitySuggestion.High;
             GenerateTile = true;
             LivelyZipGenerate = false;
             WaterMarkTile = true;
             IgnoreUpdateTag = null;
 
-            //media scaling
+            //媒体缩放
             ScalerVideo = WallpaperScaler.fill;
             ScalerGif = WallpaperScaler.fill;
             GifCapture = true;

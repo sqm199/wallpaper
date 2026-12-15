@@ -8,18 +8,18 @@ namespace Lively.Common.Services;
 public interface IMediaFormatConverter
 {
     /// <summary>
-    /// Checks if the given file requires conversion.
+    /// 检查给定文件是否需要转换。
     /// </summary>
-    /// <param name="filePath">Input file path.</param>
-    /// <param name="outputExtension">The extension it should be converted to (including dot, e.g. ".webm").</param>
-    /// <returns>True if conversion is required, otherwise false.</returns>
+    /// <param name="filePath">输入文件路径。</param>
+    /// <param name="outputExtension">应转换到的扩展名（包含点号，例如 ".webm"）。</param>
+    /// <returns>需要转换则返回 true，否则返回 false。</returns>
     bool RequiresConversion(string filePath, out string outputExtension);
 
     /// <summary>
-    /// Converts the given file to the specified output format.
+    /// 将给定文件转换为指定的输出格式。
     /// </summary>
-    /// <param name="inputPath">The input file path.</param>
-    /// <param name="outputPath">The output file path.</param>
-    /// <returns>True if conversion succeeded, otherwise false.</returns>
+    /// <param name="inputPath">输入文件路径。</param>
+    /// <param name="outputPath">输出文件路径。</param>
+    /// <returns>转换成功则返回 true，否则返回 false。</returns>
     Task<bool> TryConvertAsync(string inputPath, string outputPath);
 }

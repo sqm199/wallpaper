@@ -22,13 +22,13 @@ using System.Threading.Tasks;
 using WinUIEx;
 using static Lively.Common.Constants;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+// 若要详细了解 WinUI、WinUI 项目结构
+// 以及我们的项目模板，请参阅：http://aka.ms/winui-project-info。
 
 namespace Lively.UI.WinUI
 {
     /// <summary>
-    /// Provides application-specific behavior to supplement the default Application class.
+    /// 提供应用程序特定的行为以补充默认的 Application 类。
     /// </summary>
     public partial class App : Application
     {
@@ -36,7 +36,7 @@ namespace Lively.UI.WinUI
 
         private readonly IServiceProvider _serviceProvider;
         /// <summary>
-        /// Gets the <see cref="IServiceProvider"/> instance for the current application instance.
+        /// 获取当前应用程序实例的 <see cref="IServiceProvider"/> 实例。
         /// </summary>
         public static IServiceProvider Services
         {
@@ -50,8 +50,8 @@ namespace Lively.UI.WinUI
         public static StartArgs StartFlags { get; private set; } = new();
 
         /// <summary>
-        /// Initializes the singleton application object.  This is the first line of authored code
-        /// executed, and as such is the logical equivalent of main() or WinMain().
+        /// 初始化单例应用程序对象。这是执行的第一行用户代码，
+        /// 因此逻辑上等价于 main() 或 WinMain()。
         /// </summary>
         public App()
         {
@@ -72,13 +72,13 @@ namespace Lively.UI.WinUI
         }
 
         /// <summary>
-        /// Invoked when the application is launched normally by the end user.  Other entry points
-        /// will be used such as when the application is launched to open a specific file.
+        /// 当最终用户正常启动应用程序时调用。当应用程序为打开特定文件而启动时，
+        /// 将使用其他入口点。
         /// </summary>
-        /// <param name="args">Details about the launch request and process.</param>
+        /// <param name="args">启动请求和进程的详细信息。</param>
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
-            //Workaround, LaunchActivatedEventArgs does not work: https://github.com/microsoft/microsoft-ui-xaml/issues/3368   
+            //变通方案，LaunchActivatedEventArgs 不工作：https://github.com/microsoft/microsoft-ui-xaml/issues/3368   
             var cmdArgs = Environment.GetCommandLineArgs().Skip(1).ToArray();
             if (cmdArgs.Any())
             {
@@ -133,7 +133,7 @@ namespace Lively.UI.WinUI
         private IServiceProvider ConfigureServices()
         {
             var provider = new ServiceCollection()
-                // Singleton
+                // 单例
                 .AddSingleton<IDesktopCoreClient, WinDesktopCoreClient>()
                 .AddSingleton<IUserSettingsClient, UserSettingsClient>()
                 .AddSingleton<IDisplayManagerClient, DisplayManagerClient>()
@@ -149,15 +149,15 @@ namespace Lively.UI.WinUI
                     "https://accounts.google.com/o/oauth2/auth/oauthchooseaccount?client_id=923081992071-qg27j4uhasb3r4lasb9cb19nbhvgbb34.apps.googleusercontent.com&redirect_uri=http://127.0.0.1:43821/signin-oidc&scope=email%20openid%20profile&response_type=code&state=asdafwswdwefwsdg&flowName=GeneralOAuthFlow",
                     "https://github.com/login/oauth/authorize?client_id=bbfd46fbb54895ecee74&redirect_uri=http://127.0.0.1:43821/signin-oidc-github&scope=user:email",
                     new JsonTokenStore()))
-                .AddSingleton<LibraryViewModel>() //Storing and tracking library items.
+                .AddSingleton<LibraryViewModel>() //存储和跟踪库项目。
                 .AddSingleton<GalleryViewModel>()
                 .AddSingleton<GallerySubscriptionViewModel>()
                 .AddSingleton<AppUpdateViewModel>()
                 .AddSingleton<ICacheService, DiskCacheService>((e) => new DiskCacheService(e.GetRequiredService<IHttpClientFactory>(), Path.Combine(Path.GetTempPath(), "Lively Wallpaper", "gallery")))
                 .AddSingleton<IDepthEstimate, MiDaS>()
-                // Scoped
+                // 作用域
                 .AddScoped<IDialogNavigator, DialogNavigator>()
-                // Transient
+                // 瞬态
                 .AddTransient<AboutViewModel>()
                 .AddTransient<CustomiseWallpaperViewModel>()
                 .AddTransient<AddWallpaperViewModel>()
@@ -194,14 +194,14 @@ namespace Lively.UI.WinUI
             return provider;
         }
 
-        //Cannot change runtime.
-        //Issue: https://github.com/microsoft/microsoft-ui-xaml/issues/4474
+        //无法在运行时更改。
+        //问题：https://github.com/microsoft/microsoft-ui-xaml/issues/4474
         private void SetAppTheme(Models.Enums.AppTheme theme)
         {
             switch (theme)
             {
                 case Models.Enums.AppTheme.Auto:
-                    //Nothing
+                    //无操作
                     break;
                 case Models.Enums.AppTheme.Light:
                     this.RequestedTheme = ApplicationTheme.Light;
@@ -212,8 +212,8 @@ namespace Lively.UI.WinUI
             }
         }
 
-        //Not working ugh..
-        //Issue: https://github.com/microsoft/microsoft-ui-xaml/issues/5221
+        //不起作用，唉..
+        //问题：https://github.com/microsoft/microsoft-ui-xaml/issues/5221
         private void SetupUnhandledExceptionLogging()
         {
             AppDomain.CurrentDomain.UnhandledException += (s, e) =>
@@ -237,10 +237,10 @@ namespace Lively.UI.WinUI
             {
                 ((ServiceProvider)App.Services)?.Dispose();
             }
-            catch (InvalidOperationException) { /* not initialised */ }
+            catch (InvalidOperationException) { /* 未初始化 */ }
 
-            //Stackoverflow exception :L
-            //Note: Exit() does not work without Window: https://github.com/microsoft/microsoft-ui-xaml/issues/5931
+            //Stackoverflow 异常 :L
+            //注意：没有 Window 时 Exit() 不起作用：https://github.com/microsoft/microsoft-ui-xaml/issues/5931
             //((App)Current).Exit();
         }
     }

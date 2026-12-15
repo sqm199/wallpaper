@@ -7,14 +7,14 @@ namespace Lively.Player.CefSharp
     internal static class Program
     {
         /// <summary>
-        /// The main entry point for the application.
+        /// 应用程序的主入口点。
         /// </summary>
         [STAThread]
         static void Main()
         {
             try
             {
-                //Deleting old CEF logfile if any.
+                //删除旧的 CEF 日志文件（如果存在）。
                 File.Delete(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
                     "Lively Wallpaper", "Cef", "logfile.txt"));
             }

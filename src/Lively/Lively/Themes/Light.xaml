@@ -1,6 +1,6 @@
 ﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!--  TODO: Progressbar color  -->
+    <!--  TODO: 进度条颜色  -->
 
     <SolidColorBrush x:Key="BackgroundMediumBrush">#dcdcdc</SolidColorBrush>
 
@@ -20,7 +20,7 @@
 
     <Style TargetType="{x:Type TextBox}">
         <Setter Property="SelectionBrush" Value="DarkGray" />
-        <!--  TODO: Accentcolor  -->
+        <!--  TODO: 强调色  -->
         <Setter Property="BorderBrush" Value="#9a9a9a" />
         <Setter Property="Background" Value="#fbfbfb" />
         <Setter Property="Foreground" Value="Black" />
@@ -48,7 +48,7 @@
                         </Trigger>
                         <Trigger Property="IsFocused" Value="true">
                             <Setter TargetName="border" Property="BorderBrush" Value="#333333" />
-                            <!--  TODO: Accentcolor  -->
+                            <!--  TODO: 强调色  -->
                         </Trigger>
                     </ControlTemplate.Triggers>
                 </ControlTemplate>

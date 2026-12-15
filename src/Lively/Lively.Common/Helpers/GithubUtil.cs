@@ -10,7 +10,7 @@ namespace Lively.Common.Helpers
     public static class GithubUtil
     {
         /// <summary>
-        /// Get latest release from github after given delay.
+        /// 在给定延迟后从 github 获取最新发布版本。
         /// </summary>
         public static async Task<Release> GetLatestRelease(string userName, string repositoryName)
         {
@@ -39,7 +39,7 @@ namespace Lively.Common.Helpers
         }
 
         /// <summary>
-        /// String Contains method with StringComparison property.
+        /// 带有 StringComparison 属性的字符串 Contains 方法。
         /// </summary>
         private static bool Contains(String str, String substring,
                                     StringComparison comp)

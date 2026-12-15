@@ -59,13 +59,13 @@ namespace Lively.Services
             this.appUpdater = appUpdater;
             this.wallpaperLibraryFactory = wallpaperLibraryFactory;
 
-            // NotifyIcon Issue: "The root Visual of a VisualTarget cannot have a parent.."
-            // Ref: https://stackoverflow.com/questions/28833702/wpf-notifyicon-crash-on-first-run-the-root-visual-of-a-visualtarget-cannot-hav/29116917
+            // NotifyIcon 问题："The root Visual of a VisualTarget cannot have a parent.."
+            // 参考：https://stackoverflow.com/questions/28833702/wpf-notifyicon-crash-on-first-run-the-root-visual-of-a-visualtarget-cannot-hav/29116917
             System.Windows.Controls.ToolTip tt = new System.Windows.Controls.ToolTip();
             tt.IsOpen = true;
             tt.IsOpen = false;
 
-            // Properties
+            // 属性
             notifyIcon.DoubleClick += (s, args) => runner.ShowUI();
             notifyIcon.ContextMenuStrip = new ContextMenuStrip();
             notifyIcon.Icon = appIcon;
@@ -81,7 +81,7 @@ namespace Lively.Services
             SetTheme(userSettings.Settings.ApplicationTheme);
             notifyIcon.ContextMenuStrip.Opening += ContextMenuStrip_Opening;
 
-            // Menu registrations
+            // 菜单注册
             var openAppTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.openApp), Properties.Icons.icons8_application_window_96);
             openAppTrayMenu.Click += (s, e) => runner.ShowUI();
             notifyIcon.ContextMenuStrip.Items.Add(openAppTrayMenu);
@@ -108,14 +108,14 @@ namespace Lively.Services
 
             var customiseWallpaperMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.customiseWallpaper), null)
             {
-                // Systray is initialized first before restoring wallpaper
+                // Systray 在恢复壁纸之前首先初始化
                 Enabled = false,
             };
             customiseWallpaperMenu.Click += CustomiseWallpaper;
             notifyIcon.ContextMenuStrip.Items.Add(customiseWallpaperMenu);
             trayMenuItems[TrayMenuItem.customiseWallpaper] = customiseWallpaperMenu;
 
-            // Update check, only create on installer build.
+            // 更新检查，仅在安装程序版本中创建。
             if (!PackageUtil.IsRunningAsPackaged)
             {
                 var updateTrayMenu = new ToolStripMenuItem(GetMenuItemString(TrayMenuItem.updateApp), null)
@@ -164,7 +164,7 @@ namespace Lively.Services
 
             switch (theme)
             {
-                case AppTheme.Auto: // not applicable
+                case AppTheme.Auto: // 不适用
                 case AppTheme.Dark:
                     {
                         notifyIcon.ContextMenuStrip.ForeColor = Color.AliceBlue;
@@ -183,7 +183,7 @@ namespace Lively.Services
 
 
         /// <summary>
-        /// Fix for traymenu opening to the nearest screen instead of the screen in which cursor is located.
+        /// 修复托盘菜单打开到最近的屏幕而不是光标所在屏幕的问题。
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
@@ -192,22 +192,22 @@ namespace Lively.Services
             ContextMenuStrip menuStrip = sender as ContextMenuStrip;
             if (displayManager.IsMultiScreen())
             {
-                //Finding screen in which cursor is present.
+                //查找光标所在的屏幕。
                 var screen = displayManager.GetDisplayMonitorFromPoint(Cursor.Position);
 
                 var mousePos = Cursor.Position;
-                //Converting global cursor pos. to given screen pos.
+                //将全局光标位置转换为给定屏幕位置。
                 mousePos.X += -1 * screen.Bounds.X;
                 mousePos.Y += -1 * screen.Bounds.Y;
 
-                //guessing taskbar pos. based on cursor pos. on display.
+                //根据光标在显示器上的位置猜测任务栏位置。
                 bool isLeft = mousePos.X < screen.Bounds.Width * .5;
                 bool isTop = mousePos.Y < screen.Bounds.Height * .5;
 
-                //menu popup pos. rule.
+                //菜单弹出位置规则。
                 if (isLeft && isTop)
                 {
-                    //not possible?
+                    //不可能？
                     menuStrip.Show(Cursor.Position, ToolStripDropDownDirection.Default);
                 }
                 if (isLeft && !isTop)
@@ -297,7 +297,7 @@ namespace Lively.Services
         }
 
         /// <summary>
-        /// Sets random library item as wallpaper.
+        /// 将随机库项目设置为壁纸。
         /// </summary>
         private async Task SetRandomWallpapers()
         {
@@ -326,7 +326,7 @@ namespace Lively.Services
                         }
                         catch (InvalidOperationException)
                         {
-                            //No wallpapers present.
+                            //没有可用的壁纸。
                         }
                     }
                     break;
@@ -346,10 +346,10 @@ namespace Lively.Services
                 {
                     dir.AddRange(Directory.GetDirectories(folderPaths[i], "*", SearchOption.TopDirectoryOnly));
                 }
-                catch { /* TODO */ }
+                catch { /* 待办 */ }
             }
 
-            //Fisher-Yates shuffle
+            //Fisher-Yates 洗牌算法
             int n = dir.Count;
             while (n > 1)
             {
@@ -406,7 +406,7 @@ namespace Lively.Services
             };
         }
 
-        // Only used here
+        // 仅在此处使用
         private enum TrayMenuItem
         {
             openApp,
@@ -430,8 +430,8 @@ namespace Lively.Services
                     notifyIcon?.Dispose();
                 }
 
-                // TODO: free unmanaged resources (unmanaged objects) and override finalizer
-                // TODO: set large fields to null
+                // TODO: 释放非托管资源（非托管对象）并重写终结器
+                // TODO: 将大型字段设置为 null
                 disposedValue = true;
             }
         }
@@ -445,7 +445,7 @@ namespace Lively.Services
 
         public void Dispose()
         {
-            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            // 请勿修改此代码。将清理代码放入 'Dispose(bool disposing)' 方法中
             Dispose(disposing: true);
             GC.SuppressFinalize(this);
         }

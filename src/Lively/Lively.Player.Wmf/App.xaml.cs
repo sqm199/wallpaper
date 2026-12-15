@@ -7,7 +7,7 @@ using System.Windows;
 namespace Lively.Player.Wmf
 {
     /// <summary>
-    /// Interaction logic for App.xaml
+    /// App.xaml 的交互逻辑
     /// </summary>
     public partial class App : Application
     {
@@ -17,7 +17,7 @@ namespace Lively.Player.Wmf
             {
                 if (a.ReasonSessionEnding == ReasonSessionEnding.Shutdown || a.ReasonSessionEnding == ReasonSessionEnding.Logoff)
                 {
-                    //Wallpaper core will handle the shutdown.
+                    //壁纸核心将处理关闭操作。
                     a.Cancel = true;
                 }
             };

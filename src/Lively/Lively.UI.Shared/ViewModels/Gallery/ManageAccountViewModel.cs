@@ -30,7 +30,7 @@ namespace Lively.UI.Shared.ViewModels
             }
             catch
             {
-                //sad
+                //遗憾
             }
         }
 
@@ -66,7 +66,7 @@ namespace Lively.UI.Shared.ViewModels
             if (choice == DialogResult.primary)
             {
                 var response = await galleryClient.DeleteAccountAsync();
-                if (response != null) //fail
+                if (response != null) //失败
                 {
                     await dialogService.ShowDialogAsync(i18n.GetString("GalleryAccountDeleteFail/Text"),
                                                    i18n.GetString("TextError"),
@@ -74,7 +74,7 @@ namespace Lively.UI.Shared.ViewModels
                 }
                 else
                 {
-                    //LoggedOut event fires to update Auth state.
+                    //LoggedOut 事件会触发以更新认证状态。
                 }
             }
             else

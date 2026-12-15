@@ -41,7 +41,7 @@ namespace Lively.Models
         public string File { get; set; }
         public string Preview { get; set; }
         /// <summary>
-        /// Accent color in hex
+        /// 十六进制格式的强调色
         /// </summary>
         public string AccentColor { get; set; }
         public ThemeType Type { get; set; }

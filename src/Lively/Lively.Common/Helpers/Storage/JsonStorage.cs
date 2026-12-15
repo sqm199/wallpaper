@@ -8,7 +8,7 @@ namespace Lively.Common.Helpers.Storage
     {
         public static T LoadData(string filePath)
         {
-            // deserialize JSON directly from a file
+            // 直接从文件中反序列化 JSON
             using StreamReader file = File.OpenText(filePath);
             var serializer = new JsonSerializer
             {
@@ -16,7 +16,7 @@ namespace Lively.Common.Helpers.Storage
             };
             var tmp = (T)serializer.Deserialize(file, typeof(T));
 
-            //if file is corrupted, json can return null.
+            //如果文件损坏，json 可能返回 null。
             return (tmp != null ? tmp : throw new ArgumentNullException("json null/corrupt"));
         }
 

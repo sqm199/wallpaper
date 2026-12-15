@@ -25,7 +25,7 @@ namespace Lively.UI.WinUI.Views.Pages.Settings
         {
             if (e.PropertyName == nameof(SettingsWallpaperViewModel.IsMusicSettingsChanged) && viewModel.IsMusicSettingsChanged)
             {
-                // Delay for the infobar show animation
+                // 等待信息栏显示动画完成
                 await Task.Delay(500);
                 ScrollElementIntoView(musicWallpaperRestartNotify);
             }

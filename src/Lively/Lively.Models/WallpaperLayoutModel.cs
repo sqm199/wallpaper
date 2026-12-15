@@ -3,11 +3,11 @@
 namespace Lively.Models
 {
     /// <summary>
-    /// Wallpaper arragement on display.
+    /// 显示器上的壁纸排列。
     /// </summary>
     public class WallpaperLayoutModel
     {
-        [JsonProperty(PropertyName = "LivelyScreen")] //backward compatibility < v1.9
+        [JsonProperty(PropertyName = "LivelyScreen")] //向后兼容 < v1.9
         public DisplayMonitor Display { get; set; }
         public string LivelyInfoPath { get; set; }
 

@@ -17,13 +17,13 @@ using System.Threading.Tasks;
 using Windows.Foundation;
 using Windows.Foundation.Collections;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+// 若要详细了解 WinUI、WinUI 项目结构，
+// 以及项目模板的更多信息，请参见：http://aka.ms/winui-project-info。
 
 namespace Lively.UI.WinUI.Views.Pages.Gallery
 {
     /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
+    /// 一个可独立使用或在 Frame 中导航到的空白页面。
     /// </summary>
     public sealed partial class GalleryView : Page
     {
@@ -59,7 +59,7 @@ namespace Lively.UI.WinUI.Views.Pages.Gallery
                         await Task.Delay(2000);
                         NavigatePage("library");
                         navView.Margin = new Thickness(0);
-                        //ArgumentException for navView.IsPaneVisible = true
+                        //navView.IsPaneVisible = true 会引发 ArgumentException
                         //navView.IsPaneVisible = true;
                     });
                 };
@@ -78,16 +78,16 @@ namespace Lively.UI.WinUI.Views.Pages.Gallery
         private void NavigatePage(string tag, object arg = null)
         {
             var nextNavPageType = pages.FirstOrDefault(p => p.tag.Equals(tag)).Page;
-            // Get the page type before navigation so you can prevent duplicate entries in the backstack.
+            // 在导航前获取页面类型，以便防止后退堆栈中出现重复项。
             var preNavPageType = contentFrame.CurrentSourcePageType;
-            // Only navigate if the selected page isn't currently loaded.
+            // 仅当所选页面当前未加载时才进行导航。
             if (!(nextNavPageType is null) && !Type.Equals(preNavPageType, nextNavPageType))
             {
                 contentFrame.Navigate(nextNavPageType, arg, new DrillInNavigationTransitionInfo());
 
                 var item = navView.MenuItems.FirstOrDefault(x => ((NavigationViewItem)x).Tag.ToString() == tag) ?? 
                     navView.FooterMenuItems.FirstOrDefault(x => ((NavigationViewItem)x).Tag.ToString() == tag);
-                //Show selection only if visible.
+                //仅在可见时显示选择。
                 navView.SelectedItem = ((UIElement)item).Visibility != Visibility.Collapsed ? item : navView.SelectedItem;
             }
         }

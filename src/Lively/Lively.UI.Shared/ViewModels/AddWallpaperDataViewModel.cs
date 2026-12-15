@@ -24,7 +24,7 @@ namespace Lively.UI.Shared.ViewModels
             get => _model;
             set
             {
-                //use existing data for editing already imported wallpaper..
+                //使用已有数据来编辑已导入的壁纸..
                 Title = value?.LivelyInfo.Title;
                 Desc = value?.LivelyInfo.Desc;
                 Url = value?.LivelyInfo.Contact;

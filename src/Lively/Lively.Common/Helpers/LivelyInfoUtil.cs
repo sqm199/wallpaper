@@ -25,12 +25,12 @@ namespace Lively.Common.Helpers
             if (loc?.Languages is null)
                 return null;
 
-            // ApplicationLanguages.PrimaryLanguageOverride is empty when not set / use system default.
+            // 未设置时 ApplicationLanguages.PrimaryLanguageOverride 为空 / 使用系统默认值。
             languageCode = string.IsNullOrEmpty(languageCode) ? CultureInfo.CurrentUICulture.Name : languageCode;
-            // Try exact match first, eg: zh-CN
+            // 先尝试精确匹配，例如：zh-CN
             if (!loc.Languages.TryGetValue(languageCode, out var lang))
             {
-                // Try base language fallback, eg: zh
+                // 尝试回退到基础语言，例如：zh
                 var baseLang = languageCode.Split('-')[0];
                 if (!loc.Languages.TryGetValue(baseLang, out lang))
                     return null;

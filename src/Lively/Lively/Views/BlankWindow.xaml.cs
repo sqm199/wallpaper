@@ -7,7 +7,7 @@ using System.Windows.Media.Animation;
 namespace Lively.Views
 {
     /// <summary>
-    /// Blank window
+    /// 空白窗口
     /// </summary>
     public partial class BlankWindow : Window
     {

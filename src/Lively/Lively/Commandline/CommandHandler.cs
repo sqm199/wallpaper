@@ -24,8 +24,8 @@ using static Lively.Common.CommandlineArgs;
 
 namespace Lively.Commandline
 {
-    //Doc: https://github.com/rocksdanister/lively/wiki/Command-Line-Controls
-    //Note: No user settings should be saved here, changes are temporary only.
+    //文档：https://github.com/rocksdanister/lively/wiki/Command-Line-Controls
+    //注意：此处不应保存任何用户设置，更改仅临时生效。
     public class CommandHandler : ICommandHandler
     {
         private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
@@ -81,7 +81,7 @@ namespace Lively.Commandline
             {
                 if ((bool)opts.ShowApp)
                 {
-                    // Since it is separate process dispatcher not required.
+                    // 由于是独立进程，因此不需要调度器。
                     runner.ShowUI();
                 }
                 else
@@ -173,7 +173,7 @@ namespace Lively.Commandline
                                     var secondWallpaper = enumerator.MoveNext() ? enumerator.Current : null;
                                     var currentWallpaper = desktopCore.Wallpapers.FirstOrDefault(x => x.Screen.Equals(screen));
 
-                                    // Select different wallpaper if current is same.
+                                    // 如果当前壁纸相同，则选择不同的壁纸。
                                     var newWallpaper = secondWallpaper != null && currentWallpaper?.Model.LivelyInfoFolderPath == firstWallpaper.LivelyInfoFolderPath ?
                                         secondWallpaper : firstWallpaper;
 
@@ -181,9 +181,9 @@ namespace Lively.Commandline
                                 }
                                 else
                                 {
-                                    // Apply wallpaper to all screens.
+                                    // 将壁纸应用到所有屏幕。
                                     var screenCount = displayManager.DisplayMonitors.Count;
-                                    // Fetch additional wallpaper for more randomness.
+                                    // 获取更多壁纸以增加随机性。
                                     var wallpapers = GetRandomWallpaper().Take(screenCount * 2);
                                     if (!wallpapers.Any())
                                         return;
@@ -194,12 +194,12 @@ namespace Lively.Commandline
                                         var currentScreen = displayManager.DisplayMonitors[i];
                                         var currentWallpaper = desktopCore.Wallpapers.FirstOrDefault(x => x.Screen.Equals(currentScreen));
 
-                                        // Select a random wallpaper that is Not already used and Not the same as the current wallpaper on this screen.
+                                        // 选择一张尚未使用且与此屏幕当前壁纸不同的随机壁纸。
                                         var newWallpaper =
                                             wallpapers.FirstOrDefault(x => (currentWallpaper == null || x.LivelyInfoFolderPath != currentWallpaper.Model.LivelyInfoFolderPath) && !usedWallpapers.Contains(x))
-                                            // Fallback if all match currentWallpaper
+                                            // 如果全部与 currentWallpaper 匹配，则回退
                                             ?? wallpapers.FirstOrDefault(x => !usedWallpapers.Contains(x))
-                                            // Fallback to the first wallpaper if all are used
+                                            // 如果全部已使用，则回退到第一张壁纸
                                             ?? wallpapers.First();
 
                                         usedWallpapers.Add(newWallpaper);
@@ -221,7 +221,7 @@ namespace Lively.Commandline
                                 var secondWallpaper = enumerator.MoveNext() ? enumerator.Current : null;
                                 var currentWallpaper = desktopCore.Wallpapers.FirstOrDefault();
 
-                                // Select different wallpaper if current is same.
+                                // 如果当前壁纸相同，则选择不同的壁纸。
                                 var newWallpaper = secondWallpaper != null && currentWallpaper?.Model.LivelyInfoFolderPath == firstWallpaper.LivelyInfoFolderPath ?
                                     secondWallpaper : firstWallpaper;
 
@@ -232,12 +232,12 @@ namespace Lively.Commandline
                 }
                 else if (Directory.Exists(opts.File))
                 {
-                    //Folder containing LivelyInfo.json file.
+                    //包含 LivelyInfo.json 文件的文件夹。
                     var screen = opts.Monitor != null ?
                         displayManager.DisplayMonitors.FirstOrDefault(x => x.Index == (int)opts.Monitor) : displayManager.PrimaryDisplayMonitor;
                     try
                     {
-                        var di = new DirectoryInfo(opts.File); //Verify path is wallpaper install location.
+                        var di = new DirectoryInfo(opts.File); //验证路径是否为壁纸安装位置。
                         if (di.Parent.FullName.Contains(userSettings.Settings.WallpaperDir, StringComparison.OrdinalIgnoreCase))
                         {
                             var libraryItem = wallpaperLibraryFactory.CreateFromDirectory(opts.File);
@@ -364,7 +364,7 @@ namespace Lively.Commandline
         {
             if (opts.Param != null)
             {
-                //use primary screen if none found..
+                //如果未找到，则使用主屏幕..
                 var screen = opts.Monitor != null ?
                     displayManager.DisplayMonitors.FirstOrDefault(x => x.Index == (int)opts.Monitor) : displayManager.PrimaryDisplayMonitor;
 
@@ -373,17 +373,17 @@ namespace Lively.Commandline
                     try
                     {
                         var wp = desktopCore.Wallpapers.FirstOrDefault(x => x.Screen.Equals(screen));
-                        //only for running wallpaper instance unlike gui property..
+                        //仅适用于正在运行的壁纸实例，与 GUI 属性不同..
                         if (wp == null)
                             return;
 
-                        //delimiter
+                        //分隔符
                         var tmp = opts.Param.Split("=");
                         string name = tmp[0], val = tmp[1], ctype = null;
                         var lp = JObject.Parse(File.ReadAllText(wp.LivelyPropertyCopyPath));
                         foreach (var item in lp)
                         {
-                            //Searching for the given control in the json file.
+                            //在 json 文件中搜索给定的控件。
                             if (item.Key.ToString().Equals(name, StringComparison.Ordinal))
                             {
                                 ctype = item.Value["type"].ToString();
@@ -516,7 +516,7 @@ namespace Lively.Commandline
                     opts.File += ".jpg";
                 }
 
-                //use primary screen if none found..
+                //如果未找到，则使用主屏幕..
                 var screen = opts.Monitor != null ?
                     displayManager.DisplayMonitors.FirstOrDefault(x => x.Index == (int)opts.Monitor) : displayManager.PrimaryDisplayMonitor;
                 if (screen is not null)
@@ -608,7 +608,7 @@ namespace Lively.Commandline
                 catch { /* TODO */ }
             }
 
-            //Fisher-Yates shuffle
+            //Fisher-Yates 洗牌算法
             int n = dir.Count;
             while (n > 1)
             {
@@ -636,10 +636,10 @@ namespace Lively.Commandline
         }
 
         /// <summary>
-        /// Copies LivelyProperties.json from root to the per monitor file.
+        /// 将根目录中的 LivelyProperties.json 复制到每个显示器的文件。
         /// </summary>
-        /// <param name="wallpaperData">Wallpaper info.</param>
-        /// <param name="livelyPropertyCopyPath">Modified LivelyProperties.json path.</param>
+        /// <param name="wallpaperData">壁纸信息。</param>
+        /// <param name="livelyPropertyCopyPath">修改后的 LivelyProperties.json 路径。</param>
         /// <returns></returns>
         public static bool RestoreOriginalPropertyFile(LibraryModel wallpaperData, string livelyPropertyCopyPath)
         {
@@ -653,6 +653,6 @@ namespace Lively.Commandline
             return status;
         }
 
-        #endregion //helpers
+        #endregion //辅助方法
     }
 }

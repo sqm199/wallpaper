@@ -28,7 +28,7 @@ namespace Lively.UI.Shared.ViewModels
             if (!galleryClient.IsLoggedIn)
                 return;
 
-            //Passed to view constructor to avoid fetching multiple times.
+            //传递给视图构造函数以避免多次获取。
             //_ = PopulateWallpapers();
         }
 

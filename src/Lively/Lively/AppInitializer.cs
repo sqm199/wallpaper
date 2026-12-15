@@ -38,18 +38,18 @@ namespace Lively
         {
             try
             {
-                // Clear temp files from previous run if any..
+                // 清除上次运行可能残留的临时文件..
                 FileUtil.EmptyDirectory(Constants.CommonPaths.TempDir);
                 FileUtil.EmptyDirectory(Constants.CommonPaths.ThemeCacheDir);
                 FileUtil.EmptyDirectory(Constants.CommonPaths.CefRootCacheDir);
                 FileUtil.EmptyDirectory(Constants.CommonPaths.ScreenshotDir);
             }
-            catch { /* Nothing to do */ }
+            catch { /* 无需操作 */ }
         }
 
         private void CreateRequiredDirectories()
         {
-            // If these fail, throw the exception and abort.
+            // 如果这些操作失败，则抛出异常并中止。
             Directory.CreateDirectory(Constants.CommonPaths.AppDataDir);
             Directory.CreateDirectory(Constants.CommonPaths.LogDir);
             Directory.CreateDirectory(Constants.CommonPaths.ThemeDir);
@@ -79,7 +79,7 @@ namespace Lively
 
         private void HandleFirstRunOrUpdate(bool showSplash)
         {
-            // Install any new asset collection if present, do this before restoring wallpaper incase wallpaper is updated.
+            // 如果存在新的资源集合则进行安装，需在恢复壁纸之前执行，以防壁纸已更新。
             if (userSettings.Settings.IsUpdated || userSettings.Settings.IsFirstRun)
             {
                 SplashWindow spl = null;
@@ -99,7 +99,7 @@ namespace Lively
 
         private void InstallWallpaperBundles()
         {
-            // Install default wallpapers or updates.
+            // 安装默认壁纸或更新。
             var maxWallpaper = ZipExtract.ExtractAssetBundle(userSettings.Settings.WallpaperBundleVersion,
                 Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "bundle", "wallpapers"),
                 Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir));
@@ -118,7 +118,7 @@ namespace Lively
         {
             try
             {
-                // Default media wallpaper LivelyProperty configuration.
+                // 默认媒体壁纸的 LivelyProperty 配置。
                 var assetDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets", "Plugins", "Mpv");
                 var livelyPropertyPath = Path.Combine(assetDir, "LivelyProperties.json");
                 var livelyPropertyLocPath = Path.Combine(assetDir, "LivelyProperties.loc.json");
@@ -128,7 +128,7 @@ namespace Lively
                 if (File.Exists(livelyPropertyLocPath))
                     File.Copy(livelyPropertyLocPath, Path.Combine(Constants.CommonPaths.TempVideoDir, "LivelyProperties.loc.json"), true);
             }
-            catch { /* Nothing to do */ }
+            catch { /* 无需操作 */ }
         }
 
         private void MigrateFromOlderVersions()
@@ -140,7 +140,7 @@ namespace Lively
 
             if (fromVersion < new Version(2, 1, 0, 0))
             {
-                // Mpv property file changed in v2.1, delete user data.
+                // v2.1 中 Mpv 属性文件已变更，删除用户数据。
                 var dir = new List<string>();
                 string[] folderPaths = {
                         Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir),
@@ -174,26 +174,26 @@ namespace Lively
 
             if (fromVersion < new Version(2, 2, 0, 0))
             {
-                // Default, same as system.
+                // 默认，与系统一致。
                 userSettings.Settings.Language = string.Empty;
-                // Reset webplayer settings.
+                // 重置网页播放器设置。
                 userSettings.Settings.WebBrowser = Constants.AppDefaults.WebBrowser;
                 userSettings.Settings.CefDiskCache = false;
                 userSettings.Settings.WebDebugPort = string.Empty;
-                // New pause algorithm, lets reset.
+                // 新的暂停算法，进行重置。
                 userSettings.Settings.ProcessMonitorAlgorithm = ProcessMonitorAlgorithm.grid;
                 userSettings.Settings.AppFocusPause = AppRules.ignore;
                 userSettings.Settings.AppFullscreenPause = AppRules.pause;
                 userSettings.Settings.DisplayPauseSettings = DisplayPause.perdisplay;
                 userSettings.AppRules.Clear();
-                // Apply changes
+                // 应用更改
                 userSettings.Save<SettingsModel>();
                 userSettings.Save<List<ApplicationRulesModel>>();
             }
 
             if (fromVersion < new Version(2, 2, 1, 5))
             {
-                // Reset this re-added setting which was previously available to the user.
+                // 重置此前对用户可用的、重新添加的此设置。
                 userSettings.Settings.ScreensaverIdleDelay = ScreensaverIdleTime.none;
                 userSettings.Save<SettingsModel>();
             }

@@ -12,7 +12,7 @@ namespace Lively.Gallery.Client
 
 
         /// <summary>
-        /// Initializes new SearchQueryBuilder with default values <br/>
+        /// 使用默认值初始化新的 SearchQueryBuilder <br/>
         /// SortingType = Trending  <br/>
         /// Tags = null  <br/>
         /// Page = 1  <br/>
@@ -53,7 +53,7 @@ namespace Lively.Gallery.Client
             return this;
         }
         /// <summary>
-        /// Search by name
+        /// 按名称搜索
         /// </summary>
         public SearchQueryBuilder WithSearchQuery(string name)
         {

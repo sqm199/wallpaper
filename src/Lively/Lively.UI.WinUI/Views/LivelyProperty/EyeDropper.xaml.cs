@@ -30,7 +30,7 @@ namespace Lively.UI.WinUI.Views.LivelyProperty
         {
             this.InitializeComponent();
             this.SystemBackdrop = new DesktopAcrylicBackdrop();
-            //White border issue: https://github.com/microsoft/WindowsAppSDK/issues/2772
+            //白色边框问题：https://github.com/microsoft/WindowsAppSDK/issues/2772
             this.IsTitleBarVisible = false;
 
             hook = new LowLevelMouseHook()
@@ -49,7 +49,7 @@ namespace Lively.UI.WinUI.Views.LivelyProperty
             };
             hook.Down += (_, e) =>
             {
-                e.IsHandled = true; //Mouse click block
+                e.IsHandled = true; //阻止鼠标点击
                 if (e.Keys.Values.Contains(Key.MouseLeft))
                 {
                     this.DispatcherQueue.TryEnqueue(() =>
@@ -58,7 +58,7 @@ namespace Lively.UI.WinUI.Views.LivelyProperty
                         this.Close();
                     });
                 }
-                else //discard
+                else //丢弃
                 {
                     this.DispatcherQueue.TryEnqueue(() =>
                     {
@@ -76,17 +76,17 @@ namespace Lively.UI.WinUI.Views.LivelyProperty
 
             this.Activated += (_, _) =>
             {
-                //White border temp fix
+                //白色边框临时修复
                 var styleCurrentWindowStandard = NativeMethods.GetWindowLongPtr(this.GetWindowHandle(), (int)NativeMethods.GWL.GWL_STYLE);
                 var styleNewWindowStandard = styleCurrentWindowStandard.ToInt64() & ~((long)NativeMethods.WindowStyles.WS_THICKFRAME);
                 if (NativeMethods.SetWindowLongPtr(new HandleRef(null, this.GetWindowHandle()), (int)NativeMethods.GWL.GWL_STYLE, (IntPtr)styleNewWindowStandard) == IntPtr.Zero)
                 {
-                    //fail
+                    //失败
                 }
 
                 if (IsWindows11_OrGreater)
                 {
-                    //Bring back win11 rounded corner
+                    //恢复 win11 圆角
                     var attribute = NativeMethods.DWMWINDOWATTRIBUTE.WindowCornerPreference;
                     var preference = NativeMethods.DWM_WINDOW_CORNER_PREFERENCE.DWMWCP_ROUND;
                     NativeMethods.DwmSetWindowAttribute(this.GetWindowHandle(), attribute, ref preference, sizeof(uint));
@@ -94,7 +94,7 @@ namespace Lively.UI.WinUI.Views.LivelyProperty
 
                 if (NativeMethods.GetCursorPos(out NativeMethods.POINT P))
                 {
-                    //Force redraw
+                    //强制重绘
                     NativeMethods.SetWindowPos(this.GetWindowHandle(), -1, P.X + 25, P.Y + 25, 1, 1, (int)NativeMethods.SetWindowPosFlags.SWP_SHOWWINDOW);
                 }
             };
@@ -135,6 +135,6 @@ namespace Lively.UI.WinUI.Views.LivelyProperty
 
         public static bool IsWindows11_OrGreater => Environment.OSVersion.Version.Major >= 10 && Environment.OSVersion.Version.Build >= 22000;
 
-        #endregion //helpers
+        #endregion //辅助方法
     }
 }

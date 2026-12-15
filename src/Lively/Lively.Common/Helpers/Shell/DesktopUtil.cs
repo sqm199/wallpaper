@@ -8,20 +8,20 @@ namespace Lively.Common.Helpers.Shell
         public static bool GetDesktopIconVisibility()
         {
             NativeMethods.SHELLSTATE state = new NativeMethods.SHELLSTATE();
-            NativeMethods.SHGetSetSettings(ref state, NativeMethods.SSF.SSF_HIDEICONS, false); //get state
+            NativeMethods.SHGetSetSettings(ref state, NativeMethods.SSF.SSF_HIDEICONS, false); //获取状态
             return !state.fHideIcons;
         }
 
-        //ref: https://stackoverflow.com/questions/6402834/how-to-hide-desktop-icons-programmatically/
+        //参考：https://stackoverflow.com/questions/6402834/how-to-hide-desktop-icons-programmatically/
         public static void SetDesktopIconVisibility(bool isVisible)
         {
-            // SHGetSetSettings(ref state, NativeMethods.SSF.SSF_HIDEICONS, true) is not working in Windows 10.
+            // SHGetSetSettings(ref state, NativeMethods.SSF.SSF_HIDEICONS, true) 在 Windows 10 中不起作用。
             if (GetDesktopIconVisibility() ^ isVisible)
                 NativeMethods.SendMessage(GetDesktopSHELLDLL_DefView(), (int)NativeMethods.WM.COMMAND, (IntPtr)0x7402, IntPtr.Zero);
         }
 
         /// <summary>
-        /// Retrieve Program manager.
+        /// 获取 Program Manager。
         /// </summary>
         public static IntPtr GetProgman()
         {
@@ -29,7 +29,7 @@ namespace Lively.Common.Helpers.Shell
         }
 
         /// <summary>
-        /// Retrieves the original WorkerW window that hosts the desktop icons (SHELLDLL_DefView).
+        /// 获取承载桌面图标（SHELLDLL_DefView）的原始 WorkerW 窗口。
         /// </summary>
         public static IntPtr GetDesktopWorkerW()
         {
@@ -38,14 +38,14 @@ namespace Lively.Common.Helpers.Shell
             var folderView = NativeMethods.FindWindowEx(progman, IntPtr.Zero, "SHELLDLL_DefView", null);
             if (folderView == IntPtr.Zero)
             {
-                //If the desktop isn't under Progman, cycle through the WorkerW handles and find the correct one
+                //如果桌面不在 Progman 下，则遍历 WorkerW 句柄并找到正确的那个
                 do
                 {
                     workerWOrig = NativeMethods.FindWindowEx(NativeMethods.GetDesktopWindow(), workerWOrig, "WorkerW", null);
                     folderView = NativeMethods.FindWindowEx(workerWOrig, IntPtr.Zero, "SHELLDLL_DefView", null);
                 } while (folderView == IntPtr.Zero && workerWOrig != IntPtr.Zero);
             }
-            /// Newer versions of Windows 11 (with layered ShellView.)
+            /// 较新版本的 Windows 11（带有分层 ShellView。）
             return workerWOrig != IntPtr.Zero ? workerWOrig : progman;
         }
 
@@ -57,16 +57,16 @@ namespace Lively.Common.Helpers.Shell
             var hProgman = NativeMethods.FindWindow("Progman", "Program Manager");
             var hDesktopWnd = NativeMethods.GetDesktopWindow();
 
-            // If the main Program Manager window is found
+            // 如果找到主 Program Manager 窗口
             if (hProgman != IntPtr.Zero)
             {
-                // Get and load the main List view window containing the icons.
+                // 获取并加载包含图标的主 List view 窗口。
                 hShellViewWin = NativeMethods.FindWindowEx(hProgman, IntPtr.Zero, "SHELLDLL_DefView", null);
                 if (hShellViewWin == IntPtr.Zero)
                 {
-                    // When this fails (picture rotation is turned ON), then look for the WorkerW windows list to get the
-                    // correct desktop list handle.
-                    // As there can be multiple WorkerW windows, iterate through all to get the correct one
+                    // 当此操作失败时（图片旋转已开启），则查找 WorkerW 窗口列表以获取
+                    // 正确的桌面列表句柄。
+                    // 由于可能存在多个 WorkerW 窗口，需遍历所有窗口以找到正确的那个
                     do
                     {
                         hWorkerW = NativeMethods.FindWindowEx(hDesktopWnd, hWorkerW, "WorkerW", null);

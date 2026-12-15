@@ -72,7 +72,7 @@ namespace Lively.Core.Wallpapers
             this.Model = model;
             this.Screen = display;
 
-            //for logging purpose
+            //用于日志记录
             uniqueId = globalCount++;
         }
 
@@ -115,7 +115,7 @@ namespace Lively.Core.Wallpapers
         {
             if (!isInitialized)
             {
-                //Exited with no error and without even firing OutputDataReceived; probably some external factor.
+                //未报错退出且甚至未触发 OutputDataReceived；可能是某些外部因素导致。
                 tcsProcessWait.TrySetResult(new InvalidOperationException(Properties.Resources.LivelyExceptionGeneral));
             }
             process.OutputDataReceived -= Proc_OutputDataReceived;
@@ -126,7 +126,7 @@ namespace Lively.Core.Wallpapers
 
         private void Proc_OutputDataReceived(object sender, DataReceivedEventArgs e)
         {
-            //When the redirected stream is closed, a null line is sent to the event handler.
+            //当重定向流关闭时，会向事件处理程序发送一个 null 行。
             if (!string.IsNullOrEmpty(e.Data))
             {
                 Logger.Info($"Wmf{uniqueId}: {e.Data}");
@@ -213,7 +213,7 @@ namespace Lively.Core.Wallpapers
             {
                 Proc.Refresh();
                 Proc.StandardInput.WriteLine("lively:terminate");
-                //TODO: Make it Async function.
+                //TODO: 改为异步函数。
                 if (!Proc.WaitForExit(4000))
                 {
                     Terminate();
@@ -233,12 +233,12 @@ namespace Lively.Core.Wallpapers
 
         public void SetMute(bool mute)
         {
-            //todo
+            //待办
         }
 
         public void SetPlaybackPos(float pos, PlaybackPosType type)
         {
-            //todo
+            //待办
         }
 
         public async Task ScreenCapture(string filePath)
@@ -250,7 +250,7 @@ namespace Lively.Core.Wallpapers
 
         public void Dispose()
         {
-            // Process object is disposed in Exit event.
+            // Process 对象在 Exit 事件中释放。
             Terminate();
         }
     }

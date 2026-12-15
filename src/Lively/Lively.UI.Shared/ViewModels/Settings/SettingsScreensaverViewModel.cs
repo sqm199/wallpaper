@@ -23,9 +23,9 @@ namespace Lively.UI.Shared.ViewModels
             IsLockOnResume = userSettings.Settings.ScreensaverLockOnResume;
             Volume = userSettings.Settings.ScreensaverGlobalVolume;
             SelectedScreensaverWaitIndex = (int)userSettings.Settings.ScreensaverIdleDelay;
-            // Comply with 10.1.5 Software Distribution
-            // Ref: https://learn.microsoft.com/en-us/windows/apps/publish/store-policies
-            // Latest version has built-in screensaver idle check, do not prompt user.
+            // 遵循 10.1.5 Software Distribution
+            // 参考：https://learn.microsoft.com/en-us/windows/apps/publish/store-policies
+            // 最新版本已内置屏幕保护程序空闲检查，无需提示用户。
             IsScreensaverPluginNotify = false;
             //IsScreensaverPluginNotify = !PackageUtil.IsRunningAsPackaged && !ScreensaverUtil.IsScreensaverSelected("Lively");
         }
@@ -98,7 +98,7 @@ namespace Lively.UI.Shared.ViewModels
         {
             try
             {
-                // Ref: https://help.ivanti.com/res/help/en_us/iwc/2021/help/Content/20030.htm
+                // 参考：https://help.ivanti.com/res/help/en_us/iwc/2021/help/Content/20030.htm
                 Process.Start(new ProcessStartInfo()
                 {
                     FileName = "rundll32.exe",
@@ -106,7 +106,7 @@ namespace Lively.UI.Shared.ViewModels
                     UseShellExecute = true
                 });
             }
-            catch { /* Nothing to do */ }
+            catch { /* 无需处理 */ }
         }
 
         private void UpdateSettingsConfigFile()

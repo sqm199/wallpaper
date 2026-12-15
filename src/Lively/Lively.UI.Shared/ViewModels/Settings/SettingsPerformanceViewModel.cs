@@ -39,7 +39,7 @@ namespace Lively.UI.Shared.ViewModels
             SelectedPowerSaveModeIndex = (int)userSettings.Settings.PowerSaveModePause;
             SelectedDisplayPauseRuleIndex = (int)userSettings.Settings.DisplayPauseSettings;
             SelectedPauseAlgorithmIndex = (int)userSettings.Settings.ProcessMonitorAlgorithm;
-            //Only pause rules are shown to user, rest is internal use.
+            //仅向用户显示暂停规则，其余规则供内部使用。
             AppRules = new ObservableCollection<ApplicationRulesModel>(userSettings.AppRules.Where(x => x.Rule == Models.Enums.AppRules.pause));
         }
 
@@ -200,7 +200,7 @@ namespace Lively.UI.Shared.ViewModels
                 AppRules.Add(rule);
                 UpdateAppRulesConfigFile();
             }
-            catch { /* Failed to parse program information, ignore. */ }
+            catch { /* 解析程序信息失败，忽略。 */ }
         }
 
         [RelayCommand(CanExecute = nameof(CanRemoveAppRule))]

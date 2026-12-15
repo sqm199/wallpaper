@@ -9,10 +9,10 @@ using System.Threading.Tasks;
 
 namespace Lively.Core.Wallpapers
 {
-    //Problems:
-    //Screensaver won't work since hwnd is zero.
-    //Preview wallpaper won't work since hwnd is zero.
-    //Restore wallpaper dont work properly since show() sets it even before core!
+    //问题：
+    //截屏器无法工作，因为 hwnd 为零。
+    //预览壁纸无法工作，因为 hwnd 为零。
+    //恢复壁纸无法正常工作，因为 show() 在 core 之前就设置了它！
     public class PictureWinApi : IWallpaper
     {
         private class WinWallpaper
@@ -61,10 +61,10 @@ namespace Lively.Core.Wallpapers
             WallpaperArrangement arrangement,
             WallpaperScaler scaler = WallpaperScaler.fill)
         {
-            //Has transition animation if enabled in os settings..
+            //如果操作系统设置中启用，则有过渡动画..
             wallpapersToRestore = new List<WinWallpaper>();
             desktop = (IDesktopWallpaper)new DesktopWallpaperClass();
-            //Keeping track of system wallpapers..
+            //记录系统壁纸..
             if (arrangement == WallpaperArrangement.span)
             {
                 for (uint i = 0; i < desktop.GetMonitorDevicePathCount(); i++)
@@ -77,13 +77,13 @@ namespace Lively.Core.Wallpapers
             {
                 wallpapersToRestore.Add(new WinWallpaper(display.DeviceId, desktop.GetWallpaper(display.DeviceId)));
             }
-            //lively scaler != win scaler
+            //lively 缩放器 != Windows 缩放器
             desktopScaler = scaler switch
             {
                 WallpaperScaler.none => DesktopWallpaperPosition.Center,
                 WallpaperScaler.fill => DesktopWallpaperPosition.Stretch,
                 WallpaperScaler.uniform => DesktopWallpaperPosition.Fit,
-                WallpaperScaler.uniformFill => DesktopWallpaperPosition.Fill, //not the same, here uniform fill pivot is topleft whereas for windows its center.
+                WallpaperScaler.uniformFill => DesktopWallpaperPosition.Fill, //不完全相同，这里 uniform fill 的基准点位于左上角，而 Windows 的位于中心。
                 WallpaperScaler.auto => DesktopWallpaperPosition.Fill, //todo
                 _ => DesktopWallpaperPosition.Fill,
             };
@@ -96,12 +96,12 @@ namespace Lively.Core.Wallpapers
 
         public void Pause()
         {
-            //nothing
+            //无操作
         }
 
         public void Play()
         {
-            //nothing
+            //无操作
         }
 
         public Task ScreenCapture(string filePath)
@@ -111,7 +111,7 @@ namespace Lively.Core.Wallpapers
 
         public void SetPlaybackPos(float pos, PlaybackPosType type)
         {
-            //nothing
+            //无操作
         }
 
         public void SetScreen(DisplayMonitor display)
@@ -121,12 +121,12 @@ namespace Lively.Core.Wallpapers
 
         public void SetVolume(int volume)
         {
-            //nothing
+            //无操作
         }
 
         public void SetMute(bool mute)
         {
-            //nothing
+            //无操作
         }
 
         public async Task ShowAsync()
@@ -150,7 +150,7 @@ namespace Lively.Core.Wallpapers
             Close();
         }
 
-        //restore original wallpaper (if possible.)
+        //恢复原始壁纸（如果可能。）
         private void RestoreWallpaper()
         {
             /*
@@ -163,7 +163,7 @@ namespace Lively.Core.Wallpapers
 
         public void SendMessage(IpcMessage obj)
         {
-            //nothing
+            //无操作
         }
 
         public void Dispose()

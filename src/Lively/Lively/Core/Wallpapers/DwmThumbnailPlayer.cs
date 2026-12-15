@@ -96,9 +96,9 @@ namespace Lively.Core.Wallpapers
         private void Window_Loaded(object sender, System.Windows.RoutedEventArgs e)
         {
             Handle = new WindowInteropHelper(window).Handle;
-            //ShowInTaskbar = false : causing issue with windows10 Taskview.
+            //ShowInTaskbar = false：会导致 Windows 10 任务视图出现问题。
             WindowUtil.RemoveWindowFromTaskbar(Handle);
-            //this hides the window from taskbar and also fixes crash when win10 taskview is launched. 
+            //这会从任务栏隐藏窗口，并修复启动 Win10 任务视图时的崩溃。 
             window.ShowInTaskbar = false;
             window.ShowInTaskbar = true;
 
@@ -113,12 +113,12 @@ namespace Lively.Core.Wallpapers
 
         public void Play()
         {
-            //nothing
+            //空操作
         }
 
         public void Pause()
         {
-            //nothing
+            //空操作
         }
 
         public void Close()
@@ -149,22 +149,22 @@ namespace Lively.Core.Wallpapers
 
         public void SendMessage(IpcMessage obj)
         {
-            //nothing
+            //空操作
         }
 
         public void SetMute(bool mute)
         {
-            //nothing
+            //空操作
         }
 
         public void SetPlaybackPos(float pos, PlaybackPosType type)
         {
-            //nothing
+            //空操作
         }
 
         public void SetVolume(int volume)
         {
-            //nothing
+            //空操作
         }
 
         public void Dispose()

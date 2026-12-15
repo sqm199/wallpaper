@@ -94,12 +94,12 @@ namespace Lively.UI.Shared.ViewModels
                     if (userCancelled)
                         switchCts.Cancel();
 
-                    // Still need to await the switchTask so that any exception is observed
+                    // 仍需要等待 switchTask，以便观察到任何异常
                     await switchTask;
                 }
                 else
                 {
-                    // Propagate any exception
+                    // 传播任何异常
                     await switchTask;
                 }
             }

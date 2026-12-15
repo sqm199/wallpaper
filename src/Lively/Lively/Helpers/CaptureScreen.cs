@@ -15,7 +15,7 @@ namespace Lively.Helpers
     public static class CaptureScreen
     {
         /// <summary>
-        /// Captures screen foreground image.
+        /// 捕获屏幕前景图像。
         /// </summary>
         /// <param name="savePath"></param>
         /// <param name="x"></param>
@@ -45,9 +45,9 @@ namespace Lively.Helpers
         }
 
         /// <summary>
-        /// Capture window, can work if not foreground.
+        /// 捕获窗口，即使不在前台也能工作。
         /// </summary>
-        /// <param name="hWnd">Window handle</param>
+        /// <param name="hWnd">窗口句柄</param>
         /// <returns></returns>
         public static Bitmap CaptureWindow(IntPtr hWnd)
         {
@@ -89,17 +89,17 @@ namespace Lively.Helpers
         }
 
         /// <summary>
-        /// Screen capture and create animated gif.
+        /// 屏幕捕获并创建动态 gif。
         /// </summary>
-        /// <param name="savePath">File location</param>
-        /// <param name="x">capture x offset</param>
-        /// <param name="y">capture y offset</param>
-        /// <param name="width">capture width</param>
-        /// <param name="height">capture height</param>
-        /// <param name="captureDelay">delay between capture frames</param>
-        /// <param name="animeDelay">delay between saved frames</param>
-        /// <param name="totalFrames">total number of frames to capture</param>
-        /// <param name="progress">current progress</param>
+        /// <param name="savePath">文件位置</param>
+        /// <param name="x">捕获 x 偏移</param>
+        /// <param name="y">捕获 y 偏移</param>
+        /// <param name="width">捕获宽度</param>
+        /// <param name="height">捕获高度</param>
+        /// <param name="captureDelay">捕获帧之间的延迟</param>
+        /// <param name="animeDelay">保存帧之间的延迟</param>
+        /// <param name="totalFrames">要捕获的总帧数</param>
+        /// <param name="progress">当前进度</param>
         /// <returns></returns>
         public static async Task CaptureGif(string savePath, int x, int y, int width, int height,
             int captureDelay, int animeDelay, int totalFrames, IProgress<int> progress)
@@ -127,16 +127,16 @@ namespace Lively.Helpers
                             collection[i].AnimationDelay = (uint)animeDelay;
                         }
 
-                        // Optionally reduce colors
+                        // 可选：减少颜色数量
                         QuantizeSettings settings = new QuantizeSettings
                         {
                             Colors = 256,
                         };
                         collection.Quantize(settings);
 
-                        // Optionally optimize the images (images should have the same size).
+                        // 可选：优化图像（图像应具有相同大小）。
                         collection.Optimize();
-                        // Save image to disk.
+                        // 将图像保存到磁盘。
                         collection.Write(savePath);
                     }
                 }
@@ -152,7 +152,7 @@ namespace Lively.Helpers
 
         #region helpers
 
-        //ref: https://github.com/dlemstra/Magick.NET/issues/543
+        //参考：https://github.com/dlemstra/Magick.NET/issues/543
         public static MagickImage ToMagickImage(Bitmap bmp)
         {
             MagickImage mi = new MagickImage();
@@ -167,25 +167,25 @@ namespace Lively.Helpers
 
         public static void ResizeAnimatedGif(string srcFile, string destFile, int width, int height)
         {
-            // Read from file
+            // 从文件读取
             using (var collection = new MagickImageCollection(srcFile))
             {
-                // This will remove the optimization and change the image to how it looks at that point
-                // during the animation. More info here: http://www.imagemagick.org/Usage/anim_basics/#coalesce
+                // 这将取消优化并更改为动画中该时间点图像的外观。
+                // 更多信息：http://www.imagemagick.org/Usage/anim_basics/#coalesce
                 collection.Coalesce();
 
-                // Resize each image in the collection to a width of 200. When zero is specified for the height
-                // the height will be calculated with the aspect ratio.
+                // 将集合中的每张图像缩放到宽度 200。当高度指定为零时，
+                // 高度将按宽高比计算。
                 foreach (var image in collection)
                 {
                     image.Resize((uint)width, (uint)height);
                 }
 
-                // Save the result
+                // 保存结果
                 collection.Write(destFile);
             }
         }
 
-        #endregion //helpers
+        #endregion //辅助方法
     }
 }

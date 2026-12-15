@@ -1,36 +1,36 @@
 ﻿namespace Lively.Models.Enums;
 
 /// <summary>
-/// Represents suggested stream quality levels.
+/// 表示建议的流媒体质量级别。
 /// </summary>
 public enum StreamQualitySuggestion
 {
     /// <summary>
-    /// Lowest stream quality (144p).
+    /// 最低流媒体质量 (144p)。
     /// </summary>
     Lowest,
     /// <summary>
-    /// Low stream quality (240p).
+    /// 低流媒体质量 (240p)。
     /// </summary>
     Low,
     /// <summary>
-    /// Low-medium stream quality (360p).
+    /// 中低流媒体质量 (360p)。
     /// </summary>
     LowMedium,
     /// <summary>
-    /// Medium stream quality (480p).
+    /// 中等流媒体质量 (480p)。
     /// </summary>
     Medium,
     /// <summary>
-    /// Medium-high stream quality (720p).
+    /// 中高流媒体质量 (720p)。
     /// </summary>
     MediumHigh,
     /// <summary>
-    /// High stream quality (1080p).
+    /// 高流媒体质量 (1080p)。
     /// </summary>
     High,
     /// <summary>
-    /// Highest stream quality (1081p).
+    /// 最高流媒体质量 (1081p)。
     /// </summary>
     Highest
 }

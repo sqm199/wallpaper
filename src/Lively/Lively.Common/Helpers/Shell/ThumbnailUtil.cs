@@ -8,7 +8,7 @@ using System.Text;
 
 namespace Lively.Common.Helpers.Shell
 {
-    //Ref: https://stackoverflow.com/questions/21751747/extract-thumbnail-for-any-file-in-windows/21752100
+    // 参考：https://stackoverflow.com/questions/21751747/extract-thumbnail-for-any-file-in-windows/21752100
     public static class ThumbnailUtil
     {
         private const string IShellItem2Guid = "7E9FB0D3-919F-4307-AB2E-9B1860310C93";
@@ -16,7 +16,7 @@ namespace Lively.Common.Helpers.Shell
         [DllImport("shell32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         internal static extern int SHCreateItemFromParsingName(
             [MarshalAs(UnmanagedType.LPWStr)] string path,
-            // The following parameter is not used - binding context.
+            // 以下参数未使用 - 绑定上下文。
             IntPtr pbc,
             ref Guid riid,
             [MarshalAs(UnmanagedType.Interface)] out IShellItem shellItem);
@@ -107,12 +107,12 @@ namespace Lively.Common.Helpers.Shell
 
             try
             {
-                // return a System.Drawing.Bitmap from the hBitmap
+                // 从 hBitmap 返回 System.Drawing.Bitmap
                 return GetBitmapFromHBitmap(hBitmap);
             }
             finally
             {
-                // delete HBitmap to avoid memory leaks
+                // 删除 HBitmap 以避免内存泄漏
                 DeleteObject(hBitmap);
             }
         }

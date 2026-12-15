@@ -189,7 +189,7 @@ namespace Lively.UI.WinUI.Services
                 if (e.Result == ContentDialogResult.Primary)
                     e.Cancel = true;
             };
-            //binding canExecute not working
+            //绑定 canExecute 不起作用
             vm.RunCommand.CanExecuteChanged += (_, _) =>
             {
                 depthDialog.IsPrimaryButtonEnabled = !vm.IsRunning;
@@ -239,7 +239,7 @@ namespace Lively.UI.WinUI.Services
             if (filePath is null)
                 return await InnerShowWallpaperCreateDialog(null);
 
-            //For now only pictures..
+            //目前仅支持图片..
             var filter = FileTypes.GetFileType(filePath);
             if (filter != WallpaperType.picture)
                 return WallpaperCreateType.none;
@@ -262,7 +262,7 @@ namespace Lively.UI.WinUI.Services
                 SecondaryButtonText = i18n.GetString("Cancel/Content"),
                 XamlRoot = App.Services.GetRequiredService<MainWindow>().Content.XamlRoot,
             };
-            vm.WallpaperCategoriesFiltered.Filter = _ => true; //reset
+            vm.WallpaperCategoriesFiltered.Filter = _ => true; //重置
             if (filter is not null)
                 vm.WallpaperCategoriesFiltered.Filter = x => ((AddWallpaperCreateModel)x).TypeSupported == filter;
             else
@@ -318,7 +318,7 @@ namespace Lively.UI.WinUI.Services
                     else
                     {
                         isDialogVisible = true;
-                        // Re-open the dialog
+                        // 重新打开对话框
                         await dialog.ShowAsyncQueue();
                     }
                 }

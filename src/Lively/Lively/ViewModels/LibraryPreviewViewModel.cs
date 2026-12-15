@@ -21,8 +21,8 @@ namespace Lively.ViewModels
         private readonly IUserSettingsService userSettings;
         private readonly IWallpaperLibraryFactory wallpaperLibraryFactory;
 
-        // Animated preview parameters, ref: 1. 30c,120s 2. 15c, 90s
-        private readonly int previewAnimationDelay = 1000 * 1 / 30; //in milliseconds (1/fps)
+        // 动画预览参数，参考：1. 30c,120s 2. 15c, 90s
+        private readonly int previewAnimationDelay = 1000 * 1 / 30; //单位为毫秒 (1/fps)
         private readonly int previewSaveAnimationDelay = 1000 * 1 / 120;
         private readonly int previewTotalFrames = 60;
 
@@ -70,7 +70,7 @@ namespace Lively.ViewModels
                 var destPath = Wallpaper.Model.LivelyInfoFolderPath;
                 var thumbnailPath = Path.Combine(destPath, Path.GetRandomFileName() + ".jpg");
                 var previewPath = Path.Combine(destPath, Path.GetRandomFileName() + ".gif");
-                // Finalise the changes to disk.
+                // 将更改最终写入磁盘。
                 UpdateWallpaperFiles(Wallpaper.Model,
                     Title,
                     Author,
@@ -79,7 +79,7 @@ namespace Lively.ViewModels
                     thumbnailPath,
                     previewPath);
 
-                // Start capturing wallpaper preview in-memory.
+                // 开始在内存中捕获壁纸预览。
                 var createPreviewTask = CreateThumbnailAndPreview(CaptureArea,
                     CapturePosition,
                     thumbnailPath,
@@ -90,10 +90,10 @@ namespace Lively.ViewModels
                     userSettings.Settings.GifCapture && Wallpaper.Category != WallpaperType.picture,
                     new Progress<int>(percent => CurrentProgress = percent - 1));
 
-                // Copy files to destination, ie Absolute path -> Relative path.
-                // If editing existing wallpaper, convertion also takes place.
-                // Important: Ensure project directory is confirmed by the user before this step,
-                // especially to avoid converting critical system/root paths like "C:\index.html".
+                // 将文件复制到目标位置，即绝对路径 -> 相对路径。
+                // 如果正在编辑现有壁纸，也会进行转换。
+                // 重要：请确保用户已确认项目目录后再执行此步骤，
+                // 尤其要避免转换 "C:\index.html" 之类的关键系统/根路径。
                 var absoluteToRelativePathConvertionTask =
                     wallpaperLibraryFactory.ConvertAbsoluteToRelativePathAsync(Wallpaper.Model.LivelyInfo, destPath);
 
@@ -132,7 +132,7 @@ namespace Lively.ViewModels
             bool isCreatePreview,
             IProgress<int>? progress)
         {
-            // Thumbnail art
+            // 缩略图
             CaptureScreen.CopyScreen(
                thumbnailFilePath,
                (int)pos.Left,
@@ -140,10 +140,10 @@ namespace Lively.ViewModels
                (int)area.Width,
                (int)area.Height);
 
-            // Animated preview art
+            // 动画预览
             if (isCreatePreview)
             {
-                // Window is locked in position during capture, capture position does not need to be updated.
+                // 捕获期间窗口位置已锁定，无需更新捕获位置。
                 await CaptureScreen.CaptureGif(
                        previewFilePath,
                        (int)pos.Left,
@@ -168,22 +168,22 @@ namespace Lively.ViewModels
         {
             try
             {
-                // Delete previous thumbnail/preview if any.
+                // 如果存在先前的缩略图/预览，则将其删除。
                 if (File.Exists(model.ThumbnailPath))
                     File.Delete(model.ThumbnailPath);
                 if (File.Exists(model.PreviewClipPath))
                     File.Delete(model.PreviewClipPath);
             }
-            catch { /* Nothing to do */ }
+            catch { /* 无需操作 */ }
 
-            // Update metadata.
+            // 更新元数据。
             model.LivelyInfo.Title = title;
             model.LivelyInfo.Author = author;
             model.LivelyInfo.Desc = description;
             model.LivelyInfo.Contact = url;
             model.LivelyInfo.Thumbnail = model.LivelyInfo.IsAbsolutePath ? thumbnailPath : Path.GetFileName(thumbnailPath);
             model.LivelyInfo.Preview = model.LivelyInfo.IsAbsolutePath ? previewPath : Path.GetFileName(previewPath);
-            // Update metadata file.
+            // 更新元数据文件。
             JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(model.LivelyInfoFolderPath, "LivelyInfo.json"), model.LivelyInfo);
         }
     }

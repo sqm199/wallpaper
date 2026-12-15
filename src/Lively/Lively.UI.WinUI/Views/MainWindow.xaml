@@ -41,7 +41,7 @@
             <customConverters:UriToBitmapImageConverter x:Key="UriToBitmapImageConverter" />
             <customConverters:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
 
-            <!--  Why? Setting FontIcon Visibility to Collapsed still leaves empty space.  -->
+            <!--  为什么？将 FontIcon 的 Visibility 设置为 Collapsed 仍会留下空白空间。  -->
             <DataTemplate x:Key="NavigationMainMenuItemTemplate">
                 <NavigationViewItem
                     Content="{Binding Name}"
@@ -68,13 +68,13 @@
         </Grid.Resources>
 
         <Interactivity:Interaction.Behaviors>
-            <!--  Wait for INavigator.Frame to be initialized  -->
+            <!--  等待 INavigator.Frame 初始化  -->
             <Interactivity:EventTriggerBehavior EventName="Loaded">
                 <Interactivity:InvokeCommandAction Command="{Binding OpenHomeCommand}" />
             </Interactivity:EventTriggerBehavior>
         </Interactivity:Interaction.Behaviors>
 
-        <!--  Custom background  -->
+        <!--  自定义背景  -->
         <Image
             x:Name="backgroundImage"
             Grid.RowSpan="2"
@@ -157,9 +157,9 @@
                     <Interactivity:InvokeCommandAction Command="{Binding OpenHomeCommand}" />
                 </Interactivity:EventTriggerBehavior>
             </Interactivity:Interaction.Behaviors>
-            <!--  Footer  -->
+            <!--  页脚  -->
             <NavigationView.PaneFooter>
-                <!--  Add Wallpaper  -->
+                <!--  添加壁纸  -->
                 <CommandBar
                     Name="navCommandBar"
                     DefaultLabelPosition="Right"
@@ -179,7 +179,7 @@
                             <FontIcon Glyph="&#xE710;" />
                         </AppBarButton.Icon>
                     </AppBarButton>
-                    <!--  Control Panel  -->
+                    <!--  控制面板  -->
                     <AppBarButton
                         x:Name="controlPanelLabel"
                         x:Uid="ActiveWallpapers"
@@ -209,7 +209,7 @@
                         </AppBarButton.Icon>
                     </AppBarButton>
                     <AppBarSeparator />
-                    <!--  Gallery Authorized  -->
+                    <!--  Gallery 已授权  -->
                     <!--  Visibility="{Binding IsLoggedIn, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}}"  -->
                     <AppBarButton
                         MaxWidth="50"
@@ -229,8 +229,8 @@
                                         Padding="0"
                                         HorizontalAlignment="Center"
                                         Orientation="Vertical">
-                                        <!--  Avatar  -->
-                                        <!--  PersonPicture control not updating sometimes  -->
+                                        <!--  头像  -->
+                                        <!--  PersonPicture 控件有时不会更新  -->
                                         <Border MaxWidth="100" CornerRadius="50">
                                             <Image Source="{Binding DisplayAvatar, Mode=OneWay, Converter={StaticResource UriToBitmapImageConverter}}" Stretch="Fill" />
                                         </Border>
@@ -250,8 +250,8 @@
                             </Flyout>
                         </AppBarButton.Flyout>
                         <AppBarButton.Content>
-                            <!--  Avatar  -->
-                            <!--  Same animated image(?) for multiple PersonPicture control causes flicker(?)  -->
+                            <!--  头像  -->
+                            <!--  同一个动态图像(?) 用于多个 PersonPicture 控件会导致闪烁(?)  -->
                             <Border
                                 MaxWidth="100"
                                 Margin="-22"
@@ -260,7 +260,7 @@
                             </Border>
                         </AppBarButton.Content>
                     </AppBarButton>
-                    <!--  Gallery Unauthorized  -->
+                    <!--  Gallery 未授权  -->
                     <!--  Visibility="{Binding IsLoggedIn, Mode=OneWay, Converter={StaticResource BoolToVisibilityConverter}, ConverterParameter=Reverse}"  -->
                     <AppBarButton Padding="0,0,0,0" Visibility="Collapsed">
                         <AppBarButton.Icon>
@@ -288,7 +288,7 @@
                             </Flyout>
                         </AppBarButton.Flyout>
                     </AppBarButton>
-                    <!--  Settings  -->
+                    <!--  设置  -->
                     <AppBarButton
                         MaxWidth="50"
                         Command="{Binding OpenSettingsCommand}"
@@ -297,9 +297,9 @@
                             <FontIcon Glyph="&#xE713;" />
                         </AppBarButton.Icon>
                     </AppBarButton>
-                    <!--  Secondary Menu  -->
+                    <!--  次级菜单  -->
                     <CommandBar.SecondaryCommands>
-                        <!--  Issue: Language culture not changing?  -->
+                        <!--  问题：语言区域设置没有变化？  -->
                         <AppBarButton x:Uid="Theme" Command="{Binding OpenAppThemeCommand}">
                             <AppBarButton.Icon>
                                 <FontIcon Glyph="&#xE790;" />
@@ -318,10 +318,10 @@
                     </CommandBar.SecondaryCommands>
                 </CommandBar>
             </NavigationView.PaneFooter>
-            <!--  content  -->
+            <!--  内容  -->
             <Frame x:Name="contentFrame" />
         </NavigationView>
-        <!--  Show Errors  -->
+        <!--  显示错误  -->
         <InfoBar
             Title="{Binding ErrorNotification.Title}"
             Grid.Row="1"
@@ -336,7 +336,7 @@
                 </HyperlinkButton>
             </StackPanel>
         </InfoBar>
-        <!--  WebView2 Installation  -->
+        <!--  WebView2 安装  -->
         <InfoBar
             x:Uid="WebViewRequired"
             Grid.Row="1"
@@ -352,8 +352,8 @@
                 IsIndeterminate="True"
                 Visibility="{Binding IsWebView2Installing, Mode=OneWay}" />
         </InfoBar>
-        <!--  Show Wallpaper Import Progress  -->
-        <!--  Setting background because default Information infobar style color is transparent now.  -->
+        <!--  显示壁纸导入进度  -->
+        <!--  设置背景，因为默认的 Information infobar 样式颜色现在为透明。  -->
         <InfoBar
             Title="{Binding ImportNotification.Title}"
             Grid.Row="1"
@@ -396,7 +396,7 @@
                     Duration="0:0:0.5" />
             </animations:Implicit.HideAnimations>
         </InfoBar>
-        <!--  Updated notification.  -->
+        <!--  更新通知。  -->
         <TeachingTip
             Grid.Row="1"
             BorderBrush="{ThemeResource SystemControlBackgroundAccentBrush}"

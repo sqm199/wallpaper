@@ -11,7 +11,7 @@ namespace Lively.Core
     {
         IntPtr DesktopWorkerW { get; }
         /// <summary>
-        /// Running wallpapers.
+        /// 正在运行的壁纸。
         /// </summary>
         ReadOnlyCollection<IWallpaper> Wallpapers { get; }
         void CloseAllWallpapers();
@@ -26,20 +26,20 @@ namespace Lively.Core
         void SendMessageWallpaper(DisplayMonitor display, string info_path, IpcMessage msg);
         Task SetWallpaperAsync(LibraryModel wallpaper, DisplayMonitor display);
 
-        // Screensaver
+        // 屏幕保护程序
         void StartScreensaverIdleTimer(uint idleTime);
         void StopScreensaverIdleTimer();
 
         /// <summary>
-        /// Wallpaper set/removed.
+        /// 壁纸已设置/移除。
         /// </summary>
         public event EventHandler WallpaperChanged;
         /// <summary>
-        /// Error occured in wallpaper core.
+        /// 壁纸核心发生错误。
         /// </summary>
         public event EventHandler<Exception> WallpaperError;
         /// <summary>
-        /// Wallpaper core services restarted.
+        /// 壁纸核心服务已重启。
         /// </summary>
         public event EventHandler WallpaperReset;
     }

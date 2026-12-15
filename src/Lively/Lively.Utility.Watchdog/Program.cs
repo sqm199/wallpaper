@@ -9,10 +9,10 @@ using System.Threading.Tasks;
 namespace Lively.Utility.Watchdog
 {
     /// <summary>
-    /// Kills external application type wallpapers in the event lively main pgm is killed by taskmanager/other programs.
-    /// <br>Commands:</br> 
-    /// <br>ADD/RMV {pid} - Add/remove program from watchlist.</br>
-    /// <br>CLR - Clear watchlist.</br>
+    /// 当 Lively 主程序被任务管理器或其他程序终止时，结束外部应用程序类型的壁纸。
+    /// <br>命令：</br>
+    /// <br>ADD/RMV {pid} - 从监视列表中添加/移除程序。</br>
+    /// <br>CLR - 清空监视列表。</br>
     /// </summary>
     public class Program
     {
@@ -31,7 +31,7 @@ namespace Lively.Utility.Watchdog
                 }
                 catch
                 {
-                    //ERROR: converting toint
+                    //错误：转换为 int 失败
                     return;
                 }
             }
@@ -47,7 +47,7 @@ namespace Lively.Utility.Watchdog
             }
             catch
             {
-                //getting processname failure!
+                //获取进程名称失败！
                 return;
             }
 
@@ -72,13 +72,13 @@ namespace Lively.Utility.Watchdog
                 catch { }
             }
 
-            //force refresh desktop.
+            //强制刷新桌面。
             _ = SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, null, SPIF_UPDATEINIFILE);
         }
 
 
         /// <summary>
-        /// std I/O redirect.
+        /// 标准 I/O 重定向。
         /// </summary>
         private static async void StdInListener()
         {

@@ -18,7 +18,7 @@ namespace Lively.Extensions
             var sourceHwnd = new WindowInteropHelper(window).Handle;
             NativeMethods.GetWindowRect(targetHwnd, out NativeMethods.RECT crt);
             NativeMethods.GetWindowRect(sourceHwnd, out NativeMethods.RECT prt);
-            //Assigning left, top to window directly not working correctly with display scaling..
+            //直接将 left、top 赋值给窗口在显示缩放时无法正常工作..
             NativeMethods.SetWindowPos(sourceHwnd,
                 0,
                 crt.Left + (crt.Right - crt.Left) / 2 - (prt.Right - prt.Left) / 2,
@@ -44,7 +44,7 @@ namespace Lively.Extensions
         }
 
         /// <summary>
-        /// makes program window handle child of window ui framework element.
+        /// 将程序窗口句柄设为窗口 UI 框架元素的子级。
         /// </summary>
         /// <param name="window"></param>
         /// <param name="pgmHandle"></param>
@@ -60,11 +60,11 @@ namespace Lively.Extensions
                 throw new Win32Exception(LogUtil.GetWin32Error("Failed to set parent (1)"));
             }
 
-            //ScreentoClient is no longer used, this supports windows mirrored mode also, calculate new relative position of window w.r.t parent.
+            //不再使用 ScreentoClient，这里也支持 Windows 镜像模式，计算窗口相对于父窗口的新相对位置。
             NativeMethods.MapWindowPoints(pgmHandle, previewHwnd, ref prct, 2);
             WindowUtil.TrySetParent(pgmHandle, previewHwnd);
 
-            //Position the wp window relative to the new parent window(workerw).
+            //将 wp 窗口相对于新的父窗口 (workerw) 定位。
             if (!NativeMethods.SetWindowPos(pgmHandle, 1, prct.Left, prct.Top, (int)reviewPanel.Width, (int)reviewPanel.Height, 0 | 0x0010))
             {
                 throw new Win32Exception(LogUtil.GetWin32Error("Failed to set parent (2)"));
@@ -73,17 +73,17 @@ namespace Lively.Extensions
 
         //https://stackoverflow.com/questions/386731/get-absolute-position-of-element-within-the-window-in-wpf
         /// <summary>
-        /// Get UI Framework element position.
+        /// 获取 UI Framework 元素的位置。
         /// </summary>
         /// <param name="element"></param>
-        /// <param name="relativeToScreen">false: w.r.t application</param>
+        /// <param name="relativeToScreen">false：相对于应用程序</param>
         /// <returns></returns>
         public static Rect GetAbsolutePlacement(this FrameworkElement element, bool relativeToScreen = false)
         {
             var absolutePos = element.PointToScreen(new System.Windows.Point(0, 0));
             if (relativeToScreen)
             {
-                //taking display dpi into account..
+                //考虑显示器的 dpi..
                 var pixelSize = GetElementPixelSize(element);
                 return new Rect(absolutePos.X, absolutePos.Y, pixelSize.Width, pixelSize.Height);
             }
@@ -94,7 +94,7 @@ namespace Lively.Extensions
 
         //https://stackoverflow.com/questions/3286175/how-do-i-convert-a-wpf-size-to-physical-pixels
         /// <summary>
-        /// Retrieves pixel size of UI element, taking display scaling into account.
+        /// 获取 UI 元素的像素大小，考虑显示缩放。
         /// </summary>
         /// <param name="element"></param>
         /// <returns></returns>

@@ -18,13 +18,13 @@ namespace Lively.UI.WinUI.Extensions
     {
         public static void SetIconEx(this Window window, string iconName)
         {
-            //Issue: https://github.com/microsoft/microsoft-ui-xaml/issues/4056
+            //问题：https://github.com/microsoft/microsoft-ui-xaml/issues/4056
             LoadIcon(iconName, window);
         }
 
         public static void SetWindowSizeEx(this Window window, int width, int height)
         {
-            //Issue: https://github.com/microsoft/microsoft-ui-xaml/issues/6353
+            //问题：https://github.com/microsoft/microsoft-ui-xaml/issues/6353
             //IntPtr hWnd = WinRT.Interop.WindowNative.GetWindowHandle(m_window);
             //var windowId = Microsoft.UI.Win32Interop.GetWindowIdFromWindow(hWnd);
             //var appWindow = Microsoft.UI.Windowing.AppWindow.GetFromWindowId(windowId);
@@ -46,7 +46,7 @@ namespace Lively.UI.WinUI.Extensions
             return windowNative.WindowHandle;
         }
 
-        //References:
+        //参考：
         //https://github.com/microsoft/WindowsAppSDK/issues/41
         //https://docs.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute
         public static bool UseImmersiveDarkModeEx(this Window window, bool enabled)
@@ -132,7 +132,7 @@ namespace Lively.UI.WinUI.Extensions
             DisplayArea displayArea = DisplayArea.GetFromWindowId(wndId, DisplayAreaFallback.Primary);
             IntPtr hMonitor = Win32Interop.GetMonitorFromDisplayId(displayArea.DisplayId);
 
-            // Get DPI.
+            // 获取 DPI。
             int result = GetDpiForMonitor(hMonitor, Monitor_DPI_Type.MDT_Default, out uint dpiX, out uint _);
             if (result != 0)
             {
@@ -159,7 +159,7 @@ namespace Lively.UI.WinUI.Extensions
 
         private static void LoadIcon(string iconName, Window window)
         {
-            //Get the Window's HWND
+            //获取窗口的 HWND
             var hwnd = window.As<IWindowNative>().WindowHandle;
             nint hIcon = NativeMethods.LoadImage(nint.Zero, iconName,
                       IMAGE_ICON, 32, 32, LR_LOADFROMFILE);

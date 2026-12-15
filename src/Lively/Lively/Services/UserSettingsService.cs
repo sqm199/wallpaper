@@ -29,34 +29,34 @@ namespace Lively.Services
             Load<List<ApplicationRulesModel>>();
             Load<List<WallpaperLayoutModel>>();
 
-            // Fallback incase player plugin is changed/missing.
+            // 播放器插件被更改/缺失时的回退处理。
             Settings.VideoPlayer = GetAvailableVideoPlayerOrDefault(Settings.VideoPlayer);
             Settings.GifPlayer = GetAvailableGifPlayerOrDefault(Settings.GifPlayer);
             Settings.WebBrowser = GetAvailableWebPlayerOrDefault(Settings.WebBrowser);
             Settings.PicturePlayer = GetAvailablePicturePlayerOrDefault(Settings.PicturePlayer);
-            // Fallback incase display disconnected or not set.
+            // 显示器断开连接或未设置时的回退处理。
             Settings.SelectedAudioOutputDisplay = ResolveDisplay(Settings.SelectedAudioOutputDisplay);
             Settings.SelectedDisplay = ResolveDisplay(Settings.SelectedDisplay);
 
-            // Previous installed version is different from current instance.  
+            // 先前安装的版本与当前实例不同。  
             if (!Settings.AppVersion.Equals(Assembly.GetExecutingAssembly().GetName().Version.ToString(), StringComparison.OrdinalIgnoreCase))
             {
                 Settings.AppPreviousVersion = Settings.AppVersion;
                 Settings.AppVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
                 Settings.IsUpdated = true;
-                // This flag is set to false once UI program closes after notifying user.
+                // 通知用户后，UI 程序关闭时将此标志设为 false。
                 Settings.IsUpdatedNotify = true;
-                // Save the new AppVersion.
+                // 保存新的 AppVersion。
                 Save<SettingsModel>();
             }
             else if (Settings.IsUpdated)
             {
-                // IsUpdated is set only once after each update.
+                // 每次更新后 IsUpdated 仅设置一次。
                 Settings.IsUpdated = false;
                 Save<SettingsModel>();
             }
 
-            // Reject unsupported language.
+            // 拒绝不支持的语言。
             Settings.Language = Languages.SupportedLanguages.FirstOrDefault(x => x.Code == Settings.Language)?.Code ?? string.Empty;
         }
 
@@ -141,16 +141,16 @@ namespace Lively.Services
         {
             var isAvailable  = mp switch
             {
-                LivelyMediaPlayer.libvlc => false, //depreciated
-                LivelyMediaPlayer.libmpv => false, //depreciated
+                LivelyMediaPlayer.libvlc => false, //已弃用
+                LivelyMediaPlayer.libmpv => false, //已弃用
                 LivelyMediaPlayer.wmf => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.WmfPath)),
                 LivelyMediaPlayer.libvlcExt => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
-                LivelyMediaPlayer.libmpvExt => false, //depreciated
+                LivelyMediaPlayer.libmpvExt => false, //已弃用
                 LivelyMediaPlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
                 LivelyMediaPlayer.vlc => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.VlcPath)),
                 _ => false,
             };
-            // Assume default is always available.
+            // 假定默认项始终可用。
             return isAvailable ? mp : Constants.AppDefaults.VideoPlayer;
         }
 
@@ -159,7 +159,7 @@ namespace Lively.Services
             var isAvailable = gp switch
             {
                 LivelyGifPlayer.win10Img => false, //xaml island
-                LivelyGifPlayer.libmpvExt => false, //depreciated
+                LivelyGifPlayer.libmpvExt => false, //已弃用
                 LivelyGifPlayer.mpv => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
                 LivelyGifPlayer.libvlcExt => File.Exists(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
                 _ => false,

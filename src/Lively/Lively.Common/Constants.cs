@@ -11,7 +11,7 @@ namespace Lively.Common
         {
             public static string AppDataDir { get; } = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), ApplicationType.Name);
             public static string LogDir { get; } = Path.Combine(AppDataDir, "logs");
-            public static string LogDirUI { get; } = Path.Combine(AppDataDir, "UI"); //temp use..
+            public static string LogDirUI { get; } = Path.Combine(AppDataDir, "UI"); //临时使用..
             public static string TempDir { get; } = Path.Combine(AppDataDir, "temp");
             public static string TempCefDir { get; } = Path.Combine(AppDataDir, "Cef");
             public static string TempWebView2Dir { get; } = Path.Combine(AppDataDir, "WebView2");
@@ -30,7 +30,7 @@ namespace Lively.Common
         }
 
         /// <summary>
-        /// To be combined with dynamic path Settings.WallpaperDir
+        /// 需与动态路径 Settings.WallpaperDir 组合使用
         /// </summary>
         public static class CommonPartialPaths
         {
@@ -40,7 +40,7 @@ namespace Lively.Common
         }
 
         /// <summary>
-        /// To be combined with Core base directory.
+        /// 需与 Core 基础目录组合使用。
         /// </summary>
         public static class PlayerPartialPaths
         {
@@ -71,7 +71,7 @@ namespace Lively.Common
         public static class SingleInstance
         {
             public static string UniqueAppName { get; } = "LIVELY:DESKTOPWALLPAPERSYSTEM";
-            public static string PipeServerName { get; } = UniqueAppName + Environment.UserName; //backward compatibility < v1.9
+            public static string PipeServerName { get; } = UniqueAppName + Environment.UserName; //向后兼容 < v1.9
             public static string GrpcPipeServerName { get; } = "Grpc_" + PipeServerName;
         }
         
@@ -83,7 +83,7 @@ namespace Lively.Common
 
         public static class Weather
         {
-            //todo: make compile-time flag.
+            //todo: 改为编译期标志。
             public static string OpenWeatherMapAPIKey = string.Empty;
         }
 

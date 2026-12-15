@@ -20,7 +20,7 @@
     <Grid>
         <ScrollViewer>
             <StackPanel Margin="10,25,10,5" Spacing="{StaticResource SettingGroupControlSpacing}">
-                <!--  Appearance and Behaviour  -->
+                <!--  外观与行为  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="AppearanceBehaviour"
@@ -107,7 +107,7 @@
                     </InfoBar>
                 </StackPanel>
 
-                <!--  Audio  -->
+                <!--  音频  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="AudioGroup"
@@ -147,7 +147,7 @@
                 </StackPanel>
 
                 <!--  Icon="&#xF12B;"  -->
-                <!--  Wallpaper Directory  -->
+                <!--  壁纸目录  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="WallpaperDirGroup"

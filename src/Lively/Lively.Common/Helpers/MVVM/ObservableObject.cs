@@ -7,21 +7,21 @@ using System.Text;
 
 namespace Lively.Common.Helpers.MVVM
 {
-    //ref: https://rachel53461.wordpress.com/2011/05/08/simplemvvmexample/
+    //参考：https://rachel53461.wordpress.com/2011/05/08/simplemvvmexample/
     [Obsolete("Use CommunityToolkit source generator instead.")]
     public abstract class ObservableObject : INotifyPropertyChanged
     {
         #region INotifyPropertyChanged Members
 
         /// <summary>
-        /// Raised when a property on this object has a new value.
+        /// 当此对象上的属性具有新值时引发。
         /// </summary>
         public event PropertyChangedEventHandler PropertyChanged;
 
         /// <summary>
-        /// Raises this object's PropertyChanged event.
+        /// 引发此对象的 PropertyChanged 事件。
         /// </summary>
-        /// <param name="propertyName">The property that has a new value.</param>
+        /// <param name="propertyName">具有新值的属性。</param>
         protected virtual void OnPropertyChanged([CallerMemberName]string propertyName = "")
         {
             this.VerifyPropertyName(propertyName);
@@ -33,16 +33,16 @@ namespace Lively.Common.Helpers.MVVM
         #region Debugging Aides
 
         /// <summary>
-        /// Warns the developer if this object does not have
-        /// a public property with the specified name. This
-        /// method does not exist in a Release build.
+        /// 如果此对象没有具有指定名称的
+        /// 公共属性，则警告开发者。此
+        /// 方法在 Release 构建中不存在。
         /// </summary>
         [Conditional("DEBUG")]
         [DebuggerStepThrough]
         public virtual void VerifyPropertyName(string propertyName)
         {
-            // Verify that the property name matches a real,
-            // public, instance property on this object.
+            // 验证属性名与此对象上真实的、
+            // 公共实例属性匹配。
             if (TypeDescriptor.GetProperties(this)[propertyName] == null)
             {
                 string msg = "Invalid property name: " + propertyName;
@@ -55,10 +55,10 @@ namespace Lively.Common.Helpers.MVVM
         }
 
         /// <summary>
-        /// Returns whether an exception is thrown, or if a Debug.Fail() is used
-        /// when an invalid property name is passed to the VerifyPropertyName method.
-        /// The default value is false, but subclasses used by unit tests might
-        /// override this property's getter to return true.
+        /// 返回当向 VerifyPropertyName 方法传递无效属性名时，
+        /// 是引发异常还是使用 Debug.Fail()。
+        /// 默认值为 false，但单元测试使用的子类可能会
+        /// 重写此属性的 getter 以返回 true。
         /// </summary>
         protected virtual bool ThrowOnInvalidPropertyName { get; private set; }
 

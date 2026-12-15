@@ -56,7 +56,7 @@ namespace Lively.UI.WinUI
             navigator.Frame = contentFrame;
             this.SystemBackdrop = new MicaBackdrop();
 
-            // Ref: https://learn.microsoft.com/en-us/windows/apps/develop/title-bar?tabs=wasdk
+            // 参考：https://learn.microsoft.com/en-us/windows/apps/develop/title-bar?tabs=wasdk
             if (AppWindowTitleBar.IsCustomizationSupported())
             {
                 var titleBar = this.AppWindow.TitleBar;
@@ -83,14 +83,14 @@ namespace Lively.UI.WinUI
         {
             _ = this.DispatcherQueue.TryEnqueue(() =>
             {
-                // If its duplicate mode fire the animation more than once.
+                // 如果是复制模式，则多次触发动画。
                 if (userSettings.Settings.WallpaperArrangement != WallpaperArrangement.duplicate || desktopCore.Wallpapers.Count < 2)
                     activeWallpaperOffsetAnimation.Start();
             });
         }
 
-        // This is actually WindowClosing, called before window closed.
-        // Issue: https://github.com/microsoft/microsoft-ui-xaml/issues/5454
+        // 这实际上是 WindowClosing，在窗口关闭之前调用。
+        // 问题：https://github.com/microsoft/microsoft-ui-xaml/issues/5454
         private async void Window_Closed(object sender, WindowEventArgs args)
         {
             if (userSettings.Settings.IsFirstRun)
@@ -116,7 +116,7 @@ namespace Lively.UI.WinUI
             {
                 args.Handled = true;
 
-                //Option 1: Show user prompt with choice to cancel.
+                //选项 1：向用户显示提示，可选择取消。
                 var result = await dialogService.ShowDialogAsync(i18n.GetString("TextConfirmCancel/Text"),
                                                             i18n.GetString("TitleDownloadProgress/Text"),
                                                             i18n.GetString("TextYes"),
@@ -132,13 +132,13 @@ namespace Lively.UI.WinUI
                     this.Close();
                 }
 
-                //Option 2: Keep UI client running and close after work completed.
+                //选项 2：保持 UI 客户端运行，在工作完成后关闭。
                 //contentFrame.Visibility = Visibility.Collapsed; //drop resource usage.
                 //NativeMethods.ShowWindow(this.GetWindowHandleEx(), (uint)NativeMethods.SHOWWINDOW.SW_HIDE);
             }
             else if (dialogService.IsWorking)
             {
-                // Wait for user to close the dialog and try again manually.
+                // 等待用户关闭对话框，然后手动重试。
                 args.Handled = true;
             }
             else
@@ -149,7 +149,7 @@ namespace Lively.UI.WinUI
         }
 
         /// <summary>
-        /// std I/O redirect.
+        /// std I/O 重定向。
         /// </summary>
         private async Task StdInListener()
         {
@@ -162,7 +162,7 @@ namespace Lively.UI.WinUI
                         var msg = await Console.In.ReadLineAsync();
                         if (string.IsNullOrEmpty(msg))
                         {
-                            //When the redirected stream is closed, a null line is sent to the event handler. 
+                            //当重定向流关闭时，会向事件处理程序发送一个空行。 
                             break;
                         }
                         var args = msg.Split(' ');
@@ -172,7 +172,7 @@ namespace Lively.UI.WinUI
                             {
                                 if (args[1].Equals("SHOW", StringComparison.OrdinalIgnoreCase))
                                 {
-                                    contentFrame.Visibility = Visibility.Visible; //undo drop resource usage.
+                                    contentFrame.Visibility = Visibility.Visible; //撤销降低资源占用的操作。
                                     NativeMethods.ShowWindow(this.GetWindowHandleEx(), (uint)NativeMethods.SHOWWINDOW.SW_SHOW);
                                 }
                             }
@@ -238,7 +238,7 @@ namespace Lively.UI.WinUI
                 (SolidColorBrush)App.Current.Resources["WindowCaptionForegroundDisabled"] : (SolidColorBrush)App.Current.Resources["WindowCaptionForeground"];
         }
 
-        // Ref: https://learn.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.autosuggestbox?view=winrt-22621
+        // 参考：https://learn.microsoft.com/en-us/uwp/api/windows.ui.xaml.controls.autosuggestbox?view=winrt-22621
         private void AutoSuggestBox_TextChanged(AutoSuggestBox sender, AutoSuggestBoxTextChangedEventArgs args)
         {
             switch (args.Reason)
@@ -255,7 +255,7 @@ namespace Lively.UI.WinUI
 
         private void AutoSuggestBox_SuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
         {
-            // Set sender.Text. You can use args.SelectedItem to build your text string.
+            // 设置 sender.Text。可以使用 args.SelectedItem 构造文本字符串。
         }
 
         private void AutoSuggestBox_QuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs args) => Search();
@@ -268,7 +268,7 @@ namespace Lively.UI.WinUI
             }
             else
             {
-                libraryVm.LibraryItemsFiltered.Filter = _ => true; //reset
+                libraryVm.LibraryItemsFiltered.Filter = _ => true; //重置
                 libraryVm.LibraryItemsFiltered.Filter = x =>
                 {
                     var item = x as LibraryModel; 

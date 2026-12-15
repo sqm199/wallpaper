@@ -37,13 +37,13 @@
                         CornerRadius="5">
 
                         <Grid.ColumnDefinitions>
-                            <!--  picture  -->
+                            <!--  图片  -->
                             <ColumnDefinition Width="150" />
-                            <!--  data  -->
+                            <!--  数据  -->
                             <ColumnDefinition Width="*" />
-                            <!--  download progress  -->
+                            <!--  下载进度  -->
                             <ColumnDefinition Width="Auto" />
-                            <!--  actions  -->
+                            <!--  操作  -->
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
@@ -83,7 +83,7 @@
                             Margin="30,0,10,0"
                             HorizontalAlignment="Right"
                             Orientation="Horizontal">
-                            <!--  Installed  -->
+                            <!--  已安装  -->
                             <Button
                                 MinWidth="100"
                                 MaxWidth="100"
@@ -106,7 +106,7 @@
                                     </ResourceDictionary>
                                 </Button.Resources>
                             </Button>
-                            <!--  Not installed  -->
+                            <!--  未安装  -->
                             <Grid Margin="0,0,5,0" Visibility="{Binding IsInstalled, Converter={StaticResource VisibilityConverter}, Mode=OneWay, ConverterParameter=Reverse}">
                                 <Button
                                     MinWidth="100"

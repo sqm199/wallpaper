@@ -31,11 +31,11 @@
                         <Grid MinHeight="50" MaxHeight="50">
 
                             <Grid.ColumnDefinitions>
-                                <!--  picture  -->
+                                <!--  图片  -->
                                 <ColumnDefinition Width="50" />
-                                <!--  details  -->
+                                <!--  详情  -->
                                 <ColumnDefinition Width="*" />
-                                <!--  user actions  -->
+                                <!--  用户操作  -->
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 

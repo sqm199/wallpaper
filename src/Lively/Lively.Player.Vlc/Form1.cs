@@ -80,8 +80,8 @@ namespace Lively.Player.Vlc
             }
         }
 
-        // Hide from taskview and taskbar.
-        // ShowInTaskbar = true does not create TOOLWINDOW.
+        // 从任务视图和任务栏中隐藏。
+        // ShowInTaskbar = true 不会创建 TOOLWINDOW。
         protected override CreateParams CreateParams
         {
             get
@@ -99,13 +99,13 @@ namespace Lively.Player.Vlc
                 string.Join(Environment.NewLine, errs).SendError(SendToParent, "Error parsing launch arguments");
 
             // ERROR_INVALID_PARAMETER
-            // Ref: <https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
+            // 参考：<https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
             Environment.Exit(87);
         }
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            // We are initializing Vlc in Shown() to avoid blocking.
+            // 我们在 Shown() 中初始化 Vlc 以避免阻塞。
         }
 
         private async void Form1_Shown(object sender, EventArgs e)
@@ -127,7 +127,7 @@ namespace Lively.Player.Vlc
             catch (Exception ex)
             {
                 ex.SendError(SendToParent, "Failed to initialize player");
-                // Exit or display custom error page.
+                // 退出或显示自定义错误页面。
                 Environment.Exit(1);
             }
             finally
@@ -138,13 +138,13 @@ namespace Lively.Player.Vlc
 
         private async Task InitializeVlc()
         {
-            // Blocking operation, give time for the loading picturebox to be visible.
+            // 阻塞操作，留出时间让加载 picturebox 可见。
             await Task.Delay(100);
             Core.Initialize();
 
-            // "--no-disable-screensaver" : Enable monitor sleep.
-            // "--no-stats" : Disable locally collect statistics.
-            // Ref: https://wiki.videolan.org/VLC_command-line_help
+            // "--no-disable-screensaver" : 启用显示器休眠。
+            // "--no-stats" : 禁用本地收集统计信息。
+            // 参考：https://wiki.videolan.org/VLC_command-line_help
             libVLC = new LibVLC("no-disable-screensaver",
                 "no-stats",
                 "no-osd",
@@ -169,8 +169,8 @@ namespace Lively.Player.Vlc
 
         private void MediaPlayer_EndReached(object sender, EventArgs e)
         {
-            // --loop, --inpur-repeat does not work.
-            // Alternatively reset position after threshold.
+            // --loop, --inpur-repeat 不起作用。
+            // 或者可以在达到阈值后重置位置。
             ThreadPool.QueueUserWorkItem(_ => mediaPlayer.Play(media));
         }
 
@@ -209,7 +209,7 @@ namespace Lively.Player.Vlc
 
         private void SetImageOption(VideoAdjustOption option, float value)
         {
-            // Crash with post-processing with disabled.
+            // 禁用后处理时会崩溃。
             if (!mediaPlayer.EnableHardwareDecoding)
                 return;
 
@@ -220,9 +220,9 @@ namespace Lively.Player.Vlc
         {
             try
             {
-                // Issue: Solid green image.
-                // Issue: Unable to remove thumbnail.
-                // Ref: https://forum.videolan.org/viewtopic.php?f=14&t=144069&p=546844
+                // 问题：纯绿色图像。
+                // 问题：无法移除缩略图。
+                // 参考：https://forum.videolan.org/viewtopic.php?f=14&t=144069&p=546844
                 // https://forum.videolan.org/viewtopic.php?f=32&t=146793
                 EnableImageOptions(false);
                 return mediaPlayer.TakeSnapshot(0, filePath, 0, 0);
@@ -246,29 +246,29 @@ namespace Lively.Player.Vlc
             switch (scaler)
             {
                 case WallpaperScaler.none:
-                    // Original size, no scaling
+                    // 原始大小，不缩放
                     mediaPlayer.Scale = 1.0f;
                     mediaPlayer.AspectRatio = null;
                     mediaPlayer.CropGeometry = null;
                     break;
                 case WallpaperScaler.fill:
-                    // Stretch to fill window (may distort)
-                    mediaPlayer.Scale = 0f;           // Auto-scale to window
+                    // 拉伸以填充窗口（可能变形）
+                    mediaPlayer.Scale = 0f;           // 自动缩放到窗口
                     mediaPlayer.AspectRatio = GetAspectRatio();
                     mediaPlayer.CropGeometry = null;
                     break;
                 case WallpaperScaler.uniformFill:
-                    // Fill window keeping aspect ratio (crop sides)
-                    mediaPlayer.Scale = 0f;           // Auto-scale to window
-                    mediaPlayer.AspectRatio = null;   // Keep original aspect ratio  
-                    mediaPlayer.CropGeometry = GetAspectRatio(); // Crop to window ratio
+                    // 保持宽高比填充窗口（裁剪两侧）
+                    mediaPlayer.Scale = 0f;           // 自动缩放到窗口
+                    mediaPlayer.AspectRatio = null;   // 保持原始宽高比  
+                    mediaPlayer.CropGeometry = GetAspectRatio(); // 裁剪为窗口比例
                     break;
                 case WallpaperScaler.uniform:
                 case WallpaperScaler.auto:
-                    // Fit inside window keeping aspect ratio (letterbox)
-                    mediaPlayer.Scale = 0f;           // Auto-scale to window
-                    mediaPlayer.AspectRatio = null;   // Keep original aspect ratio
-                    mediaPlayer.CropGeometry = null;  // No cropping
+                    // 保持宽高比适应窗口内部（加黑边）
+                    mediaPlayer.Scale = 0f;           // 自动缩放到窗口
+                    mediaPlayer.AspectRatio = null;   // 保持原始宽高比
+                    mediaPlayer.CropGeometry = null;  // 不裁剪
                     break;
             }
             CurrentScaler = scaler;
@@ -292,14 +292,14 @@ namespace Lively.Player.Vlc
                 {
                     while (true)
                     {
-                        // Since UTF8 is backward compatible, will work without this reader for non unicode characters.
+                        // 由于 UTF8 向后兼容，对于非 Unicode 字符，没有此读取器也能正常工作。
                         string text = await reader.ReadLineAsync();
                         if (startArgs.VerboseLog)
                             Console.WriteLine(text);
 
                         if (string.IsNullOrEmpty(text))
                         {
-                            // When the redirected stream is closed, a null line is sent to the event handler. 
+                            // 当重定向流关闭时，会向事件处理程序发送一个 null 行。 
                             break;
                         }
                         else
@@ -381,7 +381,7 @@ namespace Lively.Player.Vlc
         {
             try
             {
-                // Disable video adjust filter to prevent state corruption during bulk property updates.
+                // 禁用视频调整滤镜，以防止批量更新属性期间状态损坏。
                 EnableImageOptions(false);
                 await LivelyPropertyUtil.LoadProperty(propertyPath, Path.GetDirectoryName(startArgs.FilePath), async (key, value) =>
                 {
@@ -394,37 +394,37 @@ namespace Lively.Player.Vlc
             }
             finally
             {
-                // Re-enable the filter after all properties are set.
+                // 所有属性设置完成后重新启用滤镜。
                 EnableImageOptions(true);
             }
         }
 
         private void SetLivelyProperty(string key, object value)
         {
-            // Image properties filter(adjust)
+            // 图像属性滤镜（调整）
             // --contrast =< float[0.000000..2.000000] >
-            //                           Image contrast(0 - 2)
-            //     Set the image contrast, between 0 and 2.Defaults to 1.
+            //                           图像对比度(0 - 2)
+            //     设置图像对比度，范围 0 到 2。默认为 1。
             // --brightness =< float[0.000000..2.000000] >
-            //                            Image brightness(0 - 2)
-            //     Set the image brightness, between 0 and 2.Defaults to 1.
+            //                            图像亮度(0 - 2)
+            //     设置图像亮度，范围 0 到 2。默认为 1。
             // --hue =< float[-180.000000..180.000000] >
-            //                            Image hue(-180..180)
-            //     Set the image hue, between -180 and 180.Defaults to 0.
+            //                            图像色相(-180..180)
+            //     设置图像色相，范围 -180 到 180。默认为 0。
             // --saturation =< float[0.000000..3.000000] >
-            //                            Image saturation(0 - 3)
-            //     Set the image saturation, between 0 and 3.Defaults to 1.
+            //                            图像饱和度(0 - 3)
+            //     设置图像饱和度，范围 0 到 3。默认为 1。
             // --gamma =< float[0.010000..10.000000] >
-            //                            Image gamma(0 - 10)
-            //     Set the image gamma, between 0.01 and 10.Defaults to 1.
-            // Ref: https://wiki.videolan.org/VLC_command-line_help
+            //                            图像伽马(0 - 10)
+            //     设置图像伽马，范围 0.01 到 10。默认为 1。
+            // 参考：https://wiki.videolan.org/VLC_command-line_help
 
             switch (key.ToLower())
             {
                 case "saturation":
                     {
                         float inputValue = Convert.ToSingle(value);
-                        // Map -100..100 to VLC range 0.0..3.0 (default 1.0)
+                        // 将 -100..100 映射到 VLC 范围 0.0..3.0（默认 1.0）
                         float saturation = MapWithPivot(inputValue, -100f, 100f, 0f, 0f, 3f, 1f);
                         SetImageOption(VideoAdjustOption.Saturation, saturation);
                     }
@@ -432,7 +432,7 @@ namespace Lively.Player.Vlc
                 case "brightness":
                     {
                         float inputValue = Convert.ToSingle(value);
-                        // Map -100..100 to VLC range 0.0..2.0 (default 1.0)
+                        // 将 -100..100 映射到 VLC 范围 0.0..2.0（默认 1.0）
                         float brightness = MapWithPivot(inputValue, -100f, 100f, 0f, 0f, 2f, 1f);
                         SetImageOption(VideoAdjustOption.Brightness, brightness);
                     }
@@ -440,7 +440,7 @@ namespace Lively.Player.Vlc
                 case "contrast":
                     {
                         float inputValue = Convert.ToSingle(value);
-                        // Map -100..100 to VLC range 0.0..2.0 (default 1.0)
+                        // 将 -100..100 映射到 VLC 范围 0.0..2.0（默认 1.0）
                         float contrast = MapWithPivot(inputValue, -100f, 100f, 0f, 0f, 2f, 1f);
                         SetImageOption(VideoAdjustOption.Contrast, contrast);
                     }
@@ -448,12 +448,12 @@ namespace Lively.Player.Vlc
                 case "hue":
                     {
                         float inputValue = Convert.ToSingle(value);
-                        // Map -100..100 to VLC range -180..180 (default 0)
+                        // 将 -100..100 映射到 VLC 范围 -180..180（默认 0）
                         float hue = MapWithPivot(inputValue, -100f, 100f, 0f, -180f, 180f, 0f);
                         SetImageOption(VideoAdjustOption.Hue, hue);
                     }
                     break;
-                // This filter is not working?
+                // 此滤镜不起作用？
                 //case "gamma":
                 //    {
                 //        float inputValue = Convert.ToSingle(value);
@@ -465,7 +465,7 @@ namespace Lively.Player.Vlc
                 case "speed":
                     {
                         float inputValue = Convert.ToSingle(value);
-                        // Speed is already in correct range (0.25 - 5.0).
+                        // 速度已在正确范围内（0.25 - 5.0）。
                         //  --rate=<float [-340282346638528859811704183484516925440.000000 .. 340282346638528859811704183484516925440.000000]>
                         SetPlaybackSpeed(inputValue);
                     }
@@ -512,7 +512,7 @@ namespace Lively.Player.Vlc
             float targetMax,
             float targetPivot)
         {
-            // Clamp so we don't extrapolate
+            // 限制范围以避免外推
             if (value < sourceMin) 
                 value = sourceMin;
             else if (value > sourceMax) 
@@ -520,13 +520,13 @@ namespace Lively.Player.Vlc
 
             if (value >= sourcePivot)
             {
-                // Upper half
+                // 上半部分
                 return targetPivot + (value - sourcePivot) /
                        (sourceMax - sourcePivot) * (targetMax - targetPivot);
             }
             else
             {
-                // Lower half
+                // 下半部分
                 return targetPivot + (value - sourcePivot) /
                        (sourceMin - sourcePivot) * (targetMin - targetPivot);
             }

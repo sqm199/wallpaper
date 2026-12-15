@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 namespace Lively.Views
 {
     /// <summary>
-    /// Interaction logic for SplashWindow.xaml
+    /// SplashWindow.xaml 的交互逻辑
     /// </summary>
     public partial class SplashWindow : Window
     {

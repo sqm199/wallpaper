@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Lively.UI.WinUI.Extensions
 {
-    // Ref: https://github.com/WinUICommunity/WinUICommunity/blob/main/dev/Core/Extensions/ContentDialogEx.cs
+    // 参考：https://github.com/WinUICommunity/WinUICommunity/blob/main/dev/Core/Extensions/ContentDialogEx.cs
     // MIT License
     // Copyright(c) 2023 Mahdi Hosseini
     public static class ContentDialogExtensions

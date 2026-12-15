@@ -8,20 +8,20 @@ namespace Lively.UI.WinUI.Views.LivelyProperty
     {
         private CustomiseWallpaperViewModel viewModel;
 
-        // Default constructor for Frame.
+        // Frame 的默认构造函数。
         public LivelyPropertiesView()
         {
             this.InitializeComponent();
         }
 
-        // Dialog constructor.
+        // 对话框构造函数。
         public LivelyPropertiesView(CustomiseWallpaperViewModel viewModel) : this()
         {
             this.viewModel = viewModel;
             this.DataContext = this.viewModel;
         }
 
-        // Frame constructor.
+        // Frame 构造函数。
         protected override void OnNavigatedTo(NavigationEventArgs e)
         {
             this.viewModel = e.Parameter as CustomiseWallpaperViewModel;

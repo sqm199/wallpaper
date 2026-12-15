@@ -10,94 +10,94 @@ namespace Lively.Core
     public interface IWallpaper : IDisposable
     {
         /// <summary>
-        /// Wallpaper exit event fired
+        /// 壁纸退出事件已触发
         /// </summary>
         bool IsExited { get; }
         /// <summary>
-        /// Wallpaper loading complete status (includes LivelyProperties restoration.)
+        /// 壁纸加载完成状态（包括 LivelyProperties 恢复。）
         /// </summary>
         /// <returns></returns>
         bool IsLoaded { get; }
         /// <summary>
-        /// Get lively wallpaper type.
+        /// 获取 lively 壁纸类型。
         /// </summary>
         /// <returns></returns>
         WallpaperType Category { get; }
         /// <summary>
-        /// Get wallpaper metadata.
+        /// 获取壁纸元数据。
         /// </summary>
         /// <returns></returns>
         LibraryModel Model { get; }
         /// <summary>
-        /// Get window handle.
+        /// 获取窗口句柄。
         /// </summary>
         /// <returns></returns>
         IntPtr Handle { get; }
         /// <summary>
-        /// Get handle to input window.
+        /// 获取输入窗口的句柄。
         /// </summary>
         /// <returns></returns>
         IntPtr InputHandle { get; }
         /// <summary>
-        /// Process Id.
+        /// 进程 Id。
         /// </summary>
-        /// <returns>null if not a program wallpaper.</returns>
+        /// <returns>如果不是程序类型壁纸则返回 null。</returns>
         int? Pid { get; }
         /// <summary>
-        /// Start wallpaper.
+        /// 启动壁纸。
         /// </summary>
         Task ShowAsync();
         /// <summary>
-        /// Pause wallpaper playback.
+        /// 暂停壁纸播放。
         /// </summary>
         void Pause();
         /// <summary>
-        /// Start/resume wallpaper playback.
+        /// 启动/恢复壁纸播放。
         /// </summary>
         void Play();
         /// <summary>
-        /// Close wallpaper gracefully.
+        /// 正常关闭壁纸。
         /// </summary>
         void Close();
         /// <summary>
-        /// Immediately kill wallpaper.
-        /// Only have effect if Program wallpaper, otherwise same as Close().
+        /// 立即终止壁纸。
+        /// 仅对程序类型壁纸有效，否则与 Close() 相同。
         /// </summary>
         void Terminate();
         /// <summary>
-        /// Get display device in which wallpaper is currently running.
+        /// 获取壁纸当前运行的显示设备。
         /// </summary>
         /// <returns></returns>
         DisplayMonitor Screen { get; set; }
         /// <summary>
-        /// Send ipc message to program wallpaper.
+        /// 向程序类型壁纸发送 ipc 消息。
         /// </summary>
         /// <param name="msg"></param>
         void SendMessage(IpcMessage obj);
         /// <summary>
-        /// Get location of LivelyProperties.json copy file in Savedata/wpdata.
-        /// This will be a copy of the original file (different screens will have different copy.)
+        /// 获取 Savedata/wpdata 中 LivelyProperties.json 副本文件的位置。
+        /// 这是原始文件的副本（不同屏幕将拥有不同的副本。）
         /// </summary>
-        /// <returns>null if no file.</returns>
+        /// <returns>如果没有文件则返回 null。</returns>
         string LivelyPropertyCopyPath { get; }
         /// <summary>
-        /// Set wallpaper volume.
+        /// 设置壁纸音量。
         /// </summary>
-        /// <param name="volume">Range 0 - 100</param>
+        /// <param name="volume">范围 0 - 100</param>
         void SetVolume(int volume);
         /// <summary>
-        /// Mute/disable audio track.
+        /// 静音/禁用音轨。
         /// </summary>
-        /// <param name="mute">true: mute audio</param>
+        /// <param name="mute">true：静音</param>
         void SetMute(bool mute);
         /// <summary>
-        /// Sets wallpaper position in timeline. <br>
-        /// Only value 0 works for non-video wallpapers.</br>
+        /// 设置壁纸在时间轴中的位置。 <br>
+        /// 对于非视频壁纸，只有值 0 有效。</br>
         /// </summary>
-        /// <param name="pos">Range 0 - 100</param>
+        /// <param name="pos">范围 0 - 100</param>
         void SetPlaybackPos(float pos, PlaybackPosType type);
         /// <summary>
-        /// Capture wallpaper view and save as image (.jpg)
+        /// 捕获壁纸视图并保存为图像（.jpg）
         /// </summary>
         /// <param name="filePath"></param>
         /// <returns></returns>

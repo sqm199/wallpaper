@@ -73,14 +73,14 @@ namespace Lively.Common.Services
                             case MediaPlaybackState.Opened:
                             case MediaPlaybackState.Paused:
                                 {
-                                    //ignore if title is missing
+                                    //如果缺少标题则忽略
                                     if (string.IsNullOrEmpty(media.Title))
                                         break;
 
-                                    //Media playback started.
-                                    //Rough media changed check.
-                                    //Thumbnail available (stream becomes available.)
-                                    //Thumbnail updated (stream updated to latest art.)
+                                    //媒体播放已开始。
+                                    //粗略检查媒体是否发生变化。
+                                    //缩略图可用（流变为可用）。
+                                    //缩略图已更新（流已更新为最新封面）。
                                     if (model is null
                                         || media.Title != model.Title || media.Artist != model.Artist
                                         || model.Thumbnail is null && thumbnailString != null
@@ -132,7 +132,7 @@ namespace Lively.Common.Services
             stream.CopyTo(ms);
             if (!isWindows11_OrGreater)
             {
-                //In Win10 there is transparent borders for some apps
+                //在 Win10 中某些应用存在透明边框
                 using var bmp = new Bitmap(ms);
                 if (IsPixelAlpha(bmp, 0, 0))
                     return CropImage(bmp, 34, 1, 233, 233);

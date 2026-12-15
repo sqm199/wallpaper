@@ -17,12 +17,12 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp.DevTools
 
         private static int LastMessageId = 600000;
         /// <summary>
-        /// Calls Page.captureScreenshot without any optional params
-        /// (Results in PNG image of default viewport)
+        /// 调用 Page.captureScreenshot，不传入任何可选参数
+        /// （结果为默认视口的 PNG 图像）
         /// https://chromedevtools.github.io/devtools-protocol/tot/Page/#method-captureScreenshot
         /// </summary>
-        /// <param name="browser">the ChromiumWebBrowser</param>
-        /// <returns>png encoded image as byte[]</returns>
+        /// <param name="browser">ChromiumWebBrowser 实例</param>
+        /// <returns>PNG 编码的图像，以 byte[] 表示</returns>
         public static async Task<byte[]> CaptureScreenshot(this IWebBrowser chromiumWebBrowser, ScreenshotFormat format)
         {
             if (chromiumWebBrowser is null)
@@ -49,13 +49,13 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp.DevTools
 
             var observer = new TaskMethodDevToolsMessageObserver(msgId);
 
-            //Make sure to dispose of our observer registration when done
-            //TODO: Create a single observer that maps tasks to Id's
-            //Or at least create one for each type, events and method
+            //确保完成后释放观察者注册
+            //TODO: 创建一个将任务映射到 Id 的单一观察者
+            //或者至少为每种类型、事件和方法各创建一个
             using (var observerRegistration = host.AddDevToolsMessageObserver(observer))
             {
-                //Page.captureScreenshot defaults to PNG, all params are optional
-                //for this DevTools method
+                //Page.captureScreenshot 默认使用 PNG，所有参数均为可选
+                //对于此 DevTools 方法
                 int id = 0;
                 const string methodName = "Page.captureScreenshot";
                 Dictionary<string, object> param = null;
@@ -65,18 +65,18 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp.DevTools
                         param = new Dictionary<string, object> { { "format", "jpeg" } };
                         break;
                     case ScreenshotFormat.png:
-                        param = null; // Default
+                        param = null; // 默认
                         break;
                     case ScreenshotFormat.webp:
                         param = new Dictionary<string, object> { { "format", "webp" } };
                         break;
                     case ScreenshotFormat.bmp:
-                        // CEF unsupported
-                        param = null; // Default
+                        // CEF 不支持
+                        param = null; // 默认
                         break;
                 }
 
-                //TODO: Simplify this, we can use an Func to reduce code duplication
+                //TODO: 简化此处，我们可以使用 Func 来减少代码重复
                 if (Cef.CurrentlyOnThread(CefThreadIds.TID_UI))
                 {
                     id = host.ExecuteDevToolsMethod(msgId, methodName, param);
@@ -100,7 +100,7 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp.DevTools
 
                 dynamic response = JsonConvert.DeserializeObject<dynamic>(Encoding.UTF8.GetString(result.Item2));
 
-                //Success
+                //成功
                 if (success)
                 {
                     return Convert.FromBase64String((string)response.data);
@@ -125,13 +125,13 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp.DevTools
                 case ScreenshotFormat.png:
                 case ScreenshotFormat.webp:
                     {
-                        // Write to disk
+                        // 写入磁盘
                         File.WriteAllBytes(filePath, imageBytes);
                     }
                     break;
                 case ScreenshotFormat.bmp:
                     {
-                        // Convert byte[] to Image
+                        // 将 byte[] 转换为 Image
                         using var ms = new MemoryStream(imageBytes, 0, imageBytes.Length);
                         using var image = Image.FromStream(ms, true);
                         image.Save(filePath, ImageFormat.Bmp);

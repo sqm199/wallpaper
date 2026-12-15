@@ -89,7 +89,7 @@ namespace Lively.UI.Shared.ViewModels
             }
 
             LibrarySelectionMode = userSettings.Settings.RememberSelectedScreen ? "Single" : "None";
-            //Select already running item when UI program is started again..
+            //当 UI 程序再次启动时，选中已在运行的项目..
             UpdateSelectedWallpaper();
 
             desktopCore.WallpaperChanged += DesktopCore_WallpaperChanged;
@@ -125,10 +125,10 @@ namespace Lively.UI.Shared.ViewModels
                                 }
                                 break;
                             case WallpaperArrangement.span:
-                                //Wallpaper already set!
+                                //壁纸已设置!
                                 break;
                             case WallpaperArrangement.duplicate:
-                                //Wallpaper already set!
+                                //壁纸已设置!
                                 break;
                         }
                     }
@@ -171,7 +171,7 @@ namespace Lively.UI.Shared.ViewModels
                 if (!value && userSettings.Settings.RememberSelectedScreen)
                 {
                     LibrarySelectionMode = "Single";
-                    //Updating library selected item.
+                    //更新库中选中的项目。
                     UpdateSelectedWallpaper();
                 }
                 else
@@ -222,7 +222,7 @@ namespace Lively.UI.Shared.ViewModels
         }
 
         /// <summary>
-        /// Update library selected item based on selected display.
+        /// 根据选中的显示器更新库中选中的项目。
         /// </summary>
         public void UpdateSelectedWallpaper()
         {
@@ -240,8 +240,8 @@ namespace Lively.UI.Shared.ViewModels
         #region public methods
 
         /// <summary>
-        /// Stop if running and delete wallpaper from library and disk.<br>
-        /// (To be called from UI thread.)</br>
+        /// 如果正在运行则停止，并从库和磁盘中删除壁纸。<br>
+        /// (应从 UI 线程调用。)</br>
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
@@ -255,9 +255,9 @@ namespace Lively.UI.Shared.ViewModels
                     return;
                 }
 
-                //close if running.
+                //如果正在运行则关闭。
                 await desktopCore.CloseWallpaper(obj);
-                //delete wp folder.      
+                //删除壁纸文件夹。      
                 var success = await FileUtil.TryDeleteDirectoryAsync(obj.LivelyInfoFolderPath, 1000, 4000);
 
                 if (success)
@@ -266,14 +266,14 @@ namespace Lively.UI.Shared.ViewModels
                     {
                         SelectedItem = null;
                     }
-                    //remove from library.
+                    //从库中移除。
                     LibraryItems.Remove(obj);
                     WallpaperDeleted?.Invoke(this, obj.LivelyInfo.Id);
                     try
                     {
                         if (!string.IsNullOrEmpty(obj.LivelyPropertyPath))
                         {
-                            //Delete LivelyProperties.json backup folder.
+                            //删除 LivelyProperties.json 备份文件夹。
                             string[] wpdataDir = Directory.GetDirectories(Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperSettingsDir));
                             var wpFolderName = new DirectoryInfo(obj.LivelyInfoFolderPath).Name;
                             for (int i = 0; i < wpdataDir.Length; i++)
@@ -313,8 +313,8 @@ namespace Lively.UI.Shared.ViewModels
         {
             await Task.Run(() =>
             {
-                //title ending with '.' can have diff extension (example: parallax.js) or
-                //user made a custom filename with diff extension.
+                //以 '.' 结尾的 title 可能带有不同的扩展名（例如：parallax.js），或者
+                //用户自定义了带有不同扩展名的文件名。
                 if (Path.GetExtension(saveFile) != ".zip")
                 {
                     saveFile += ".zip";
@@ -323,7 +323,7 @@ namespace Lively.UI.Shared.ViewModels
                 if (libraryItem.LivelyInfo.Type == WallpaperType.videostream
                     || libraryItem.LivelyInfo.Type == WallpaperType.url)
                 {
-                    //no wallpaper file on disk, only wallpaper metadata.
+                    //磁盘上没有壁纸文件，只有壁纸元数据。
                     var tmpDir = Path.Combine(Constants.CommonPaths.TempDir, Path.GetRandomFileName());
                     try
                     {
@@ -333,7 +333,7 @@ namespace Lively.UI.Shared.ViewModels
                             IsAbsolutePath = false
                         };
 
-                        //..changing absolute filepaths to relative, FileName is not modified since its url.
+                        //..将绝对文件路径改为相对路径，FileName 不修改，因为它是 url。
                         if (libraryItem.ThumbnailPath != null)
                         {
                             File.Copy(libraryItem.ThumbnailPath, Path.Combine(tmpDir, Path.GetFileName(libraryItem.ThumbnailPath)));
@@ -355,7 +355,7 @@ namespace Lively.UI.Shared.ViewModels
                 }
                 else if (libraryItem.LivelyInfo.IsAbsolutePath)
                 {
-                    //livelyinfo.json only contains the absolute filepath of the file; file is in different location.
+                    //livelyinfo.json 仅包含文件的绝对路径；文件位于其他位置。
                     var tmpDir = Path.Combine(Constants.CommonPaths.TempDir, Path.GetRandomFileName());
                     try
                     {
@@ -378,7 +378,7 @@ namespace Lively.UI.Shared.ViewModels
                         };
                         info.FileName = Path.GetFileName(info.FileName);
 
-                        //..changing absolute filepaths to relative.
+                        //..将绝对文件路径改为相对路径。
                         if (libraryItem.ThumbnailPath != null)
                         {
                             File.Copy(libraryItem.ThumbnailPath, Path.Combine(tmpDir, Path.GetFileName(libraryItem.ThumbnailPath)));
@@ -408,7 +408,7 @@ namespace Lively.UI.Shared.ViewModels
                 }
                 else
                 {
-                    //installed lively wallpaper.
+                    //已安装的 lively 壁纸。
                     ZipCreate.CreateZip(saveFile, new List<string>() { Path.GetDirectoryName(libraryItem.FilePath) });
                 }
             });
@@ -478,7 +478,7 @@ namespace Lively.UI.Shared.ViewModels
                 var installed = await AddWallpaperFileGallery(downloadFile, libItem.LivelyInfo.Id);
                 if (isSelected)
                 {
-                    //Apply wallpaper
+                    //应用壁纸
                     SelectedItem = (LibraryModel)installed;
                 }
 
@@ -502,18 +502,18 @@ namespace Lively.UI.Shared.ViewModels
                 libItem.DownloadingProgressText = "-/- MB";
                 downloading.Remove(downloadItem);
 
-                //Remove visual only item from user library
+                //从用户库中移除仅用于显示的项
                 if (LibraryItems.Contains(libItem))
                     LibraryItems.Remove(libItem);
 
-                //Delete temp file(s)
+                //删除临时文件
                 if (File.Exists(downloadFile))
                 {
                     try
                     {
                         File.Delete(downloadFile);
                     }
-                    catch { /* Core will empty temp directory next time app is started */ }
+                    catch { /* Core 会在下次应用启动时清空临时目录 */ }
                 }
             }
         }
@@ -565,7 +565,7 @@ namespace Lively.UI.Shared.ViewModels
                     {
                         installDir = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperInstallDir, Path.GetRandomFileName());
                         await Task.Run(() => ZipExtract.ZipExtractFile(filePath, installDir, false));
-                        // We do not autoSetWallpaper for .zip
+                        // 对 .zip 不执行 autoSetWallpaper
                         return AddWallpaper(installDir);
                     }
                     catch (Exception)
@@ -574,7 +574,7 @@ namespace Lively.UI.Shared.ViewModels
                         {
                             Directory.Delete(installDir, true);
                         }
-                        catch { /* Nothing to do */ }
+                        catch { /* 无需处理 */ }
                     }
                     finally
                     {
@@ -607,7 +607,7 @@ namespace Lively.UI.Shared.ViewModels
                     await dialogService.ShowTextInputDialogAsync(i18n.GetString("TextWallpaperCommandlineArgs"), "Examples: --myarguments1 -myargument2") : 
                     string.Empty;
 
-                // Show and confirm project files.
+                // 显示并确认项目文件。
                 if (fileType.IsDirectoryProject() && !await dialogService.ShowWallpaperProjectDirectoryDialogAsync(Path.GetDirectoryName(filePath)))
                     return null;
 
@@ -623,11 +623,11 @@ namespace Lively.UI.Shared.ViewModels
         }
 
         /// <summary>
-        /// Bulk import wallpapers; Only supports local media files and wallpaper package format.
+        /// 批量导入壁纸；仅支持本地媒体文件和壁纸包格式。
         /// </summary>
         public async Task AddWallpapers(List<string> files, CancellationToken cancellationToken, IProgress<int> progress)
         {
-            // Bulk import only supports wallpaper package and media files.
+            // 批量导入仅支持壁纸包和媒体文件。
             files.RemoveAll(x => !FileTypes.IsWallpaperPackageExtension(x) && !FileTypes.GetFileType(x).IsMediaWallpaper());
             for (int i = 0; i < files.Count; i++)
             {
@@ -691,7 +691,7 @@ namespace Lively.UI.Shared.ViewModels
         }
 
         /// <summary>
-        /// Rescans wallpaper directory and update library.
+        /// 重新扫描壁纸目录并更新库。
         /// </summary>
         public void UpdateWallpaperDirectory(string newDir)
         {
@@ -741,10 +741,10 @@ namespace Lively.UI.Shared.ViewModels
         }
 
         /// <summary>
-        /// Load wallpapers from the given parent folder(), only top directory is scanned.
+        /// 从给定的父文件夹加载壁纸，仅扫描顶层目录。
         /// </summary>
-        /// <param name="folderPaths">Parent folders to search for subdirectories.</param>
-        /// <returns>Sorted(based on Title) wallpaper data.</returns>
+        /// <param name="folderPaths">要搜索子目录的父文件夹。</param>
+        /// <returns>按 Title 排序的壁纸数据。</returns>
         private IEnumerable<LibraryModel> ScanWallpaperFolders(List<string> folderPaths)
         {
             var dir = new List<string[]>();
@@ -798,7 +798,7 @@ namespace Lively.UI.Shared.ViewModels
         private static void LocalizeModel(LibraryModel model, string langCode)
         {
             var localized = LivelyInfoUtil.GetLocalized(model.LivelyInfoLocalizationPath, langCode);
-            // We are only changing the display data, keep the original LivelyInfo for restore.
+            // 我们只修改显示数据，保留原始 LivelyInfo 以便恢复。
             model.Title = localized?.Title ?? model.LivelyInfo.Title;
             model.Desc = localized?.Desc ?? model.LivelyInfo.Desc;
             model.Author = localized?.Author ?? model.LivelyInfo.Author;

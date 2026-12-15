@@ -13,7 +13,7 @@ using System.Threading;
 
 namespace Lively.Services
 {
-    //ref:
+    //参考：
     //https://gist.github.com/riverar/fd6525579d6bbafc6e48
     public class TranslucentTBService : ITransparentTbService
     {
@@ -28,7 +28,7 @@ namespace Lively.Services
         private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
         private readonly static IDictionary<string, string> incompatiblePrograms = new Dictionary<string, string>() {
             {"TranslucentTB", "344635E9-9AE4-4E60-B128-D53E25AB70A7"},
-            {"TaskbarX", null}, //don't have mutex
+            {"TaskbarX", null}, //没有 mutex
         };
 
         public TranslucentTBService()
@@ -102,7 +102,7 @@ namespace Lively.Services
                     accentPolicyRegular.AccentState = AccentState.ACCENT_ENABLE_BLURBEHIND;
                     break;
                 case TaskbarTheme.color:
-                    //todo
+                    //待办
                     break;
                 case TaskbarTheme.fluent:
                     accentPolicyRegular.GradientColor = 167772160; //A000000
@@ -160,7 +160,7 @@ namespace Lively.Services
                 }
                 finally
                 {
-                    //not required for this structure..
+                    //此结构不需要..
                     //Marshal.DestroyStructure(accentPtr, typeof(AccentPolicy));
                     Marshal.FreeHGlobal(accentPtr);
                 }
@@ -176,8 +176,8 @@ namespace Lively.Services
                     Stop();
                 }
 
-                // TODO: free unmanaged resources (unmanaged objects) and override finalizer
-                // TODO: set large fields to null
+                // TODO: 释放非托管资源（非托管对象）并重写终结器
+                // TODO: 将大型字段设置为 null
                 disposedValue = true;
             }
         }
@@ -191,7 +191,7 @@ namespace Lively.Services
 
         public void Dispose()
         {
-            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            // 请勿修改此代码。将清理代码放入 'Dispose(bool disposing)' 方法中
             Dispose(disposing: true);
             GC.SuppressFinalize(this);
         }
@@ -202,12 +202,12 @@ namespace Lively.Services
         {
             IntPtr taskbar;
             var taskbars = new List<IntPtr>(2);
-            //main taskbar..
+            //主任务栏..
             if ((taskbar = NativeMethods.FindWindow("Shell_TrayWnd", null)) != IntPtr.Zero)
             {
                 taskbars.Add(taskbar);
             }
-            //secondary taskbar(s)..
+            //副任务栏..
             if ((taskbar = NativeMethods.FindWindow("Shell_SecondaryTrayWnd", null)) != IntPtr.Zero)
             {
                 taskbars.Add(taskbar);
@@ -251,7 +251,7 @@ namespace Lively.Services
                             mutex?.Dispose();
                         }
                     }
-                    catch { } //skipping
+                    catch { } //跳过
                 }
                 else
                 {
@@ -263,36 +263,36 @@ namespace Lively.Services
                             return item.Key;
                         }
                     }
-                    catch { } //skipping
+                    catch { } //跳过
                 }
             }
             return null;
         }
 
         /// <summary>
-        /// Quickly computes the average color of image file.
+        /// 快速计算图像文件的平均颜色。
         /// </summary>
-        /// <param name="imgPath">Image file path.</param>
+        /// <param name="imgPath">图像文件路径。</param>
         /// <returns></returns>
         public Color GetAverageColor(string imgPath)
         {
-            //avg of colors by resizing to 1x1..
+            //通过缩放到 1x1 计算颜色平均值..
             using var image = new MagickImage(imgPath);
-            //same as resize with box filter, Sample(1,1) was unreliable although faster..
+            //与使用盒式滤波缩放相同，Sample(1,1) 虽然更快但不可靠..
             image.Scale(1, 1);
 
-            //take the new pixel..
+            //获取新像素..
             using var pixels = image.GetPixels();
             var color = pixels.GetPixel(0, 0).ToColor();
 
-            //ImageMagick Q16 color range is 0 - 65535.
-            //ImageMagick Q8 color range is 0 - 255.
+            //ImageMagick Q16 颜色范围为 0 - 65535。
+            //ImageMagick Q8 颜色范围为 0 - 255。
             return Color.FromArgb(255 * color.R / 255, 255 * color.G / 255, 255 * color.B / 255);
         }
 
         private static bool IsSupportedWindows11 => Environment.OSVersion.Version < new Version(10, 0, 22621, 1343);
 
-        #endregion //helpers
+        #endregion //辅助方法
 
         #region pinvoke {undocumented}
 
@@ -320,7 +320,7 @@ namespace Lively.Services
             ACCENT_ENABLE_GRADIENT = 1,
             ACCENT_ENABLE_TRANSPARENTGRADIENT = 2,
             ACCENT_ENABLE_BLURBEHIND = 3,
-            ACCENT_ENABLE_FLUENT = 4 //don't like alpha = 0
+            ACCENT_ENABLE_FLUENT = 4 //不喜欢 alpha = 0
         }
 
         [StructLayout(LayoutKind.Sequential)]

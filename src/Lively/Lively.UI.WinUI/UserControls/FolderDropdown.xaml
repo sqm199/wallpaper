@@ -19,7 +19,7 @@
             <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
 
-        <!--  Using ListView, ComboBox has issue: SelectionChanged is firing when closing it if an item above the selecteditem is deleted.  -->
+        <!--  使用 ListView，因为 ComboBox 存在一个问题：如果删除选中项上方的项，关闭时会触发 SelectionChanged。  -->
         <DropDownButton
             Grid.Column="0"
             Margin="0,0,5,0"
@@ -82,7 +82,7 @@
                                         <ColumnDefinition Width="200" />
                                         <ColumnDefinition Width="Auto" />
                                     </Grid.ColumnDefinitions>
-                                    <!--  File preview  -->
+                                    <!--  文件预览  -->
                                     <Border
                                         Grid.Column="0"
                                         Width="75"
@@ -94,7 +94,7 @@
                                         CornerRadius="5">
                                         <Image Source="{Binding ImagePath, Mode=OneWay}" Stretch="UniformToFill" />
                                     </Border>
-                                    <!--  File title  -->
+                                    <!--  文件标题  -->
                                     <TextBlock
                                         Grid.Column="1"
                                         Margin="0,0,5,0"
@@ -102,7 +102,7 @@
                                         Text="{Binding FileName, Mode=OneWay}"
                                         TextTrimming="CharacterEllipsis"
                                         TextWrapping="NoWrap" />
-                                    <!--  File delete  -->
+                                    <!--  删除文件  -->
                                     <Button
                                         Grid.Column="2"
                                         Margin="0,-5,0,-5"
@@ -130,7 +130,7 @@
                 </Flyout>
             </DropDownButton.Flyout>
         </DropDownButton>
-        <!--  Add file  -->
+        <!--  添加文件  -->
         <Button
             Grid.Column="1"
             VerticalAlignment="Stretch"

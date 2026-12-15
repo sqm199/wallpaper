@@ -6,15 +6,15 @@ namespace Lively.Common.Helpers
     public static class DpiUtil
     {
         /// <summary>
-        /// Attempts to get the DPI scaling factor for the given monitor.
-        /// This method will fail if the current thread not is running in a Per-Monitor DPI-aware context.
+        /// 尝试获取指定显示器的 DPI 缩放因子。
+        /// 如果当前线程未运行在 Per-Monitor DPI 感知上下文中，此方法将失败。
         /// </summary>
         public static bool TryGetDisplayScale(IntPtr hmonitor, out double scale)
         {
             scale = 1d;
 
-            // GetDpiForMonitor or GetDpiForWindow works correctly only if the calling process has DPI_AWARENESS_PER_MONITOR_AWARE.
-            // Ref: https://learn.microsoft.com/en-us/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiformonitor
+            // 只有调用进程具有 DPI_AWARENESS_PER_MONITOR_AWARE 时，GetDpiForMonitor 或 GetDpiForWindow 才能正常工作。
+            // 参考：https://learn.microsoft.com/en-us/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiformonitor
             if (GetThreadDpiAwareness() != NativeMethods.DPI_AWARENESS.PER_MONITOR_AWARE)
                 return false;
 
@@ -33,8 +33,8 @@ namespace Lively.Common.Helpers
         {
             scale = 1d;
 
-            // GetDpiForMonitor or GetDpiForWindow works correctly only if the calling process has DPI_AWARENESS_PER_MONITOR_AWARE.
-            // Ref: https://learn.microsoft.com/en-us/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiformonitor
+            // 只有调用进程具有 DPI_AWARENESS_PER_MONITOR_AWARE 时，GetDpiForMonitor 或 GetDpiForWindow 才能正常工作。
+            // 参考：https://learn.microsoft.com/en-us/windows/win32/api/shellscalingapi/nf-shellscalingapi-getdpiformonitor
             if (GetThreadDpiAwareness() != NativeMethods.DPI_AWARENESS.PER_MONITOR_AWARE)
                 return false;
 

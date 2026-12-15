@@ -28,7 +28,7 @@ namespace Lively.Services
 
             if (UAC.IsElevated)
             {
-                //Ref: https://github.com/rocksdanister/lively/issues/1060
+                //参考：https://github.com/rocksdanister/lively/issues/1060
                 Logger.Warn("Process is running elevated, UI may not function properly.");
             }
 
@@ -56,7 +56,7 @@ namespace Lively.Services
 
         public void ShowCustomisWallpaperePanel()
         {
-            // We want a simpler impl here since this has only one specific use.
+            // 我们在这里想要一个更简单的实现，因为这只有一个特定用途。
             if (processUI is null)
             {
                 try
@@ -180,7 +180,7 @@ namespace Lively.Services
                     processUI.Exited += Proc_UI_Exited;
                     processUI.OutputDataReceived += Proc_OutputDataReceived;
                     processUI.Start();
-                    //winui writing debug information into output stream :/
+                    //winui 会将调试信息写入输出流 :/
                     //processUI.BeginOutputReadLine();
                     //processUI.BeginErrorReadLine();
                 }
@@ -211,10 +211,10 @@ namespace Lively.Services
 
         private void Proc_OutputDataReceived(object sender, DataReceivedEventArgs e)
         {
-            //When the redirected stream is closed, a null line is sent to the event handler.
+            //当重定向流关闭时，会向事件处理程序发送一个 null 行。
             if (!string.IsNullOrEmpty(e.Data))
             {
-                //Ref: https://github.com/cyanfish/grpc-dotnet-namedpipes/issues/8
+                //参考：https://github.com/cyanfish/grpc-dotnet-namedpipes/issues/8
                 Logger.Info($"UI: {e.Data}");
             }
         }
@@ -247,7 +247,7 @@ namespace Lively.Services
                 (rect.Bottom - rect.Top),
                 (int)NativeMethods.SetWindowPosFlags.SWP_SHOWWINDOW);
 
-            //Display disconnected fallback.
+            //显示器断开连接时的后备处理。
             if (!IsOnScreen(proc.MainWindowHandle))
             {
                 NativeMethods.SetWindowPos(proc.MainWindowHandle,
@@ -261,7 +261,7 @@ namespace Lively.Services
         }
 
         /// <summary>
-        /// Checks if Window is fully outside screen region.
+        /// 检查窗口是否完全位于屏幕区域之外。
         /// </summary>
         private bool IsOnScreen(IntPtr hwnd)
         {
@@ -294,8 +294,8 @@ namespace Lively.Services
                     catch { }
                 }
 
-                // TODO: free unmanaged resources (unmanaged objects) and override finalizer
-                // TODO: set large fields to null
+                // TODO: 释放非托管资源（非托管对象）并重写终结器
+                // TODO: 将大字段设为 null
                 disposedValue = true;
             }
         }
@@ -309,7 +309,7 @@ namespace Lively.Services
 
         public void Dispose()
         {
-            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            // 不要更改此代码。将清理代码放入 'Dispose(bool disposing)' 方法中
             Dispose(disposing: true);
             GC.SuppressFinalize(this);
         }

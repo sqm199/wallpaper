@@ -14,7 +14,7 @@ using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices;
 
-// Ref:
+// 参考：
 // https://github.com/micdenny/WpfScreenHelper
 // http://referencesource.microsoft.com/#System.Windows.Forms/ndp/fx/src/winforms/Managed/System/WinForms/Screen.cs
 // http://msdn.microsoft.com/en-us/library/windows/desktop/dd145072.aspx
@@ -27,15 +27,14 @@ namespace Lively.Core.Display
 
         public ObservableCollection<DisplayMonitor> DisplayMonitors { get; } = new ObservableCollection<DisplayMonitor>();
 
-        // This identifier is just for us, so that we don't try to call the multimon
-        // functions if we just need the primary monitor... this is safer for
-        // non-multimon OSes.
+        // 此标识符仅供内部使用，这样在我们只需要主显示器时就不会调用 multimon
+        // 函数……这对于非多显示器操作系统更安全。
         private const int PRIMARY_MONITOR = unchecked((int)0xBAADF00D);
         private const int MONITORINFOF_PRIMARY = 0x00000001;
         private const int MONITOR_DEFAULTTONEAREST = 0x00000002;
         private const string defaultDisplayDeviceName = "DISPLAY";
 
-        // Indicates if we have more than one monitor.
+        // 指示是否有多台显示器。
         private bool multiMonitorSupport;
 
         private Rectangle virtualScreenBounds = Rectangle.Empty;
@@ -261,7 +260,7 @@ namespace Lively.Core.Display
             var isRemote = NativeMethods.GetSystemMetrics((int)NativeMethods.SystemMetric.SM_REMOTESESSION) != 0;
             var boundsString = $"{displayBounds.X}-{displayBounds.Y}-{displayBounds.Width}-{displayBounds.Height}";
 
-            // Calculate SHA-256 hash
+            // 计算 SHA-256 哈希
             var hashBytes = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(boundsString));
             var hashString = BitConverter.ToString(hashBytes).Replace("-", string.Empty).ToLowerInvariant();
             var prefix = isRemote ? "\\\\?\\DISPLAY#REMOTEDISPLAY#" : "\\\\?\\DISPLAY#LOCALDISPLAY#";

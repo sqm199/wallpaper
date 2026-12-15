@@ -19,7 +19,7 @@
     <Grid>
         <ScrollViewer>
             <StackPanel Margin="10,25,10,5" Spacing="{StaticResource SettingGroupControlSpacing}">
-                <!--  Appearnace and Behaviour  -->
+                <!--  外观与行为  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="AppearanceBehaviour"
@@ -62,7 +62,7 @@
                     </controls:SettingsCard>
                 </StackPanel>
 
-                <!--  Audio  -->
+                <!--  音频  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="AudioGroup"

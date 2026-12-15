@@ -4,9 +4,9 @@ using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 using System.Windows;
 
-// General Information about an assembly is controlled through the following
-// set of attributes. Change these attribute values to modify the information
-// associated with an assembly.
+// 有关程序集的常规信息通过以下
+// 特性集进行控制。更改这些特性值可修改
+// 与程序集关联的信息。
 [assembly: AssemblyTitle("Lively.MediaPlayerWmf")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
@@ -16,40 +16,39 @@ using System.Windows;
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
-// Setting ComVisible to false makes the types in this assembly not visible
-// to COM components.  If you need to access a type in this assembly from
-// COM, set the ComVisible attribute to true on that type.
+// 将 ComVisible 设置为 false 会使此程序集中的类型
+// 对 COM 组件不可见。如果需要从 COM 访问此程序集中的某个类型，
+// 请将该类型的 ComVisible 特性设置为 true。
 [assembly: ComVisible(false)]
 
-//In order to begin building localizable applications, set
-//<UICulture>CultureYouAreCodingWith</UICulture> in your .csproj file
-//inside a <PropertyGroup>.  For example, if you are using US english
-//in your source files, set the <UICulture> to en-US.  Then uncomment
-//the NeutralResourceLanguage attribute below.  Update the "en-US" in
-//the line below to match the UICulture setting in the project file.
+//要开始生成本地化应用程序，请在 .csproj 文件中的 <PropertyGroup> 内
+//设置 <UICulture>CultureYouAreCodingWith</UICulture>。例如，如果源文件中
+//使用美式英语，请将 <UICulture> 设置为 en-US。然后取消注释下面的
+//NeutralResourceLanguage 特性。将下面一行的 "en-US" 更新为
+//与项目文件中的 UICulture 设置一致。
 
 //[assembly: NeutralResourcesLanguage("en-US", UltimateResourceFallbackLocation.Satellite)]
 
 
 [assembly: ThemeInfo(
-    ResourceDictionaryLocation.None, //where theme specific resource dictionaries are located
-                                     //(used if a resource is not found in the page,
-                                     // or application resource dictionaries)
-    ResourceDictionaryLocation.SourceAssembly //where the generic resource dictionary is located
-                                              //(used if a resource is not found in the page,
-                                              // app, or any theme specific resource dictionaries)
+    ResourceDictionaryLocation.None, //主题特定资源字典所在的位置
+                                     //（如果页面中找不到资源时使用，
+                                     // 或应用程序资源字典）
+    ResourceDictionaryLocation.SourceAssembly //通用资源字典所在的位置
+                                              //（如果页面中找不到资源时使用，
+                                              // 应用，或任何主题特定的资源字典）
 )]
 
 
-// Version information for an assembly consists of the following four values:
+// 程序集的版本信息由以下四个值组成：
 //
-//      Major Version
-//      Minor Version
-//      Build Number
-//      Revision
+//      主版本
+//      次版本
+//      内部版本号
+//      修订号
 //
-// You can specify all the values or you can default the Build and Revision Numbers
-// by using the '*' as shown below:
+// 你可以指定全部这些值，也可以使用默认的内部版本号和修订号
+// 通过在下面使用 '*' 如下所示：
 // [assembly: AssemblyVersion("1.0.*")]
 [assembly: AssemblyVersion("1.0.0.0")]
 [assembly: AssemblyFileVersion("1.0.0.0")]

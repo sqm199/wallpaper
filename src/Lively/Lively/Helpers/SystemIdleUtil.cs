@@ -16,7 +16,7 @@ public static class SystemIdleUtil
     private static readonly NLog.Logger Logger = NLog.LogManager.GetCurrentClassLogger();
 
     /// <summary>
-    /// Fails after 50 days (uint limit.)
+    /// 约 50 天后失效（uint 上限）。
     /// </summary>
     public static uint GetLastInputTime()
     {
@@ -62,7 +62,7 @@ public static class SystemIdleUtil
     {
         try
         {
-            // GlobalSystemMediaTransportControlsSessionManager.RequestAsync() can hang due to system instability.
+            // 系统不稳定时 GlobalSystemMediaTransportControlsSessionManager.RequestAsync() 可能挂起。
             using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
             var manager = await GlobalSystemMediaTransportControlsSessionManager.RequestAsync().AsTask(cts.Token);
 

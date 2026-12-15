@@ -14,7 +14,7 @@ namespace Lively.Common.Helpers
     public static class LogUtil
     {
         /// <summary>
-        /// Returns data stored in class object file.
+        /// 返回存储在类对象文件中的数据。
         /// </summary>
         /// <param name="obj"></param>
         /// <returns></returns>
@@ -37,7 +37,7 @@ namespace Lively.Common.Helpers
         }
 
         /// <summary>
-        /// Get hardware information
+        /// 获取硬件信息
         /// </summary>
         public static string GetHardwareInfo()
         {
@@ -48,7 +48,7 @@ namespace Lively.Common.Helpers
         }
 
         /// <summary>
-        /// Return string representation of win32 error.
+        /// 返回 win32 错误的字符串表示形式。
         /// </summary>
         /// <param name="message"></param>
         /// <param name="memberName"></param>
@@ -65,7 +65,7 @@ namespace Lively.Common.Helpers
         }
 
         /// <summary>
-        /// Let user create archive file with all the relevant diagnostic files.
+        /// 让用户创建包含所有相关诊断文件的归档文件。
         /// </summary>
         public static void ExtractLogFiles(string savePath)
         {

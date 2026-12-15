@@ -40,19 +40,19 @@ namespace Lively.Views
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            // Move to target screen first to find scale value.
+            // 先移动到目标屏幕以获取缩放值。
             this.Left = targetDisplay.WorkingArea.Left;
             this.Top = targetDisplay.WorkingArea.Top;
-            // Calculate scale.
+            // 计算缩放比例。
             var hwnd = new WindowInteropHelper(this).Handle;
             var dpi = NativeMethods.GetDpiForWindow(hwnd);
             scaleFactor = 1f / (dpi / 96f);
-            // Resize with scale in mind.
+            // 考虑缩放比例调整大小。
             this.Width = targetDisplay.WorkingArea.Width * scaleFactor;
             this.Height = targetDisplay.WorkingArea.Height * scaleFactor;
-            // Make window click through.
+            // 使窗口可点击穿透。
             WindowUtil.SetWindowExStyle(hwnd, NativeMethods.WindowStyles.WS_EX_TRANSPARENT | NativeMethods.WindowStyles.WS_EX_TOOLWINDOW);
-            // Start drawing.
+            // 开始绘制。
             dispatcherTimer.Start();
         }
 
@@ -88,7 +88,7 @@ namespace Lively.Views
                     Bottom = (int)(rect.Bottom * scaleFactor)
                 };
 
-                // Find overlapping tile indices
+                // 查找重叠的瓦片索引
                 int xStart = Math.Max(0, (rect.Left - screenRect.Left) / tileSize);
                 int xEnd = Math.Min(cols - 1, (rect.Right - screenRect.Left - 1) / tileSize);
                 int yStart = Math.Max(0, (rect.Top - screenRect.Top) / tileSize);

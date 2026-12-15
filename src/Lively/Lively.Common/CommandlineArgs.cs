@@ -5,8 +5,8 @@ using System.Text;
 
 namespace Lively.Common
 {
-    //Note: Nullable bool is used because commandlineparser sets bool to true if argument is present regardless of user input.
-    //Issue: https://github.com/commandlineparser/commandline/issues/702
+    //注意：使用可空 bool 是因为 commandlineparser 只要参数存在就会将其设为 true，无论用户输入如何。
+    //问题：https://github.com/commandlineparser/commandline/issues/702
     public static class CommandlineArgs
     {
         [Verb("app", isDefault: true, HelpText = "Application controls.")]

@@ -10,7 +10,7 @@ namespace Lively.Factories
     {
         public string CreateLivelyPropertyFolder(LibraryModel model, DisplayMonitor display, WallpaperArrangement arrangement, IUserSettingsService userSettings)
         {
-            // Customisation not supported.
+            // 不支持自定义。
             if (model.LivelyPropertyPath is null)
                 return null;
 
@@ -18,8 +18,8 @@ namespace Lively.Factories
             var dataFolder = Path.Combine(userSettings.Settings.WallpaperDir, Constants.CommonPartialPaths.WallpaperSettingsDir);
             try
             {
-                // Create a directory with the wallpaper foldername in SaveData/wpdata/, copy livelyproperties.json into this.
-                // Further modifications are done to the copy file.
+                // 在 SaveData/wpdata/ 下用壁纸文件夹名创建目录，并将 livelyproperties.json 复制到其中。
+                // 后续修改针对该副本文件进行。
                 string wallpaperDataDirectoryPath = null;
                 switch (arrangement)
                 {
@@ -34,12 +34,12 @@ namespace Lively.Factories
                         break;
                 }
                 Directory.CreateDirectory(wallpaperDataDirectoryPath);
-                // Copy the original file if not found..
+                // 如果未找到副本，则复制原始文件..
                 propertyCopyPath = Path.Combine(wallpaperDataDirectoryPath, "LivelyProperties.json");
                 if (!File.Exists(propertyCopyPath))
                     File.Copy(model.LivelyPropertyPath, propertyCopyPath);
             }
-            catch { /* Ignore, file related issue so consider wallpaper uncustomisable. */ }
+            catch { /* 忽略，属于文件相关问题，视为壁纸不可自定义。 */ }
 
             return propertyCopyPath;
         }

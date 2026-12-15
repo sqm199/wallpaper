@@ -31,10 +31,10 @@ namespace Lively.Views
         {
             var windowHandle = new WindowInteropHelper(this).Handle;
             dwmThumbnail = new DwmThumbnailWrapper(thumbnailSrc, windowHandle);
-            // Resize taking display scaling into account
+            // 调整大小时考虑显示缩放
             if (AutoSizeDwmWindow && !NativeMethods.SetWindowPos(
                        windowHandle,
-                       -1, //topmost
+                       -1, //置顶
                        rectSrc.Left,
                        rectSrc.Top,
                        rectSrc.Width,
@@ -49,7 +49,7 @@ namespace Lively.Views
                 dwmThumbnail.Update(rectSrc, rectDest);
             }
 
-            // To prevent PreviewMouseMove firing immediately
+            // 防止 PreviewMouseMove 立即触发
             await Task.Delay(500);
             this.PreviewMouseMove += Window_PreviewMouseMove;
             this.PreviewMouseDown += Window_PreviewMouseDown;

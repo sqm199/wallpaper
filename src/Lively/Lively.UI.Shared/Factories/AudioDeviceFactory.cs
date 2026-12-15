@@ -42,7 +42,7 @@ public class AudioDeviceFactory : IAudioDeviceFactory
             return ToAudioDevice(device);
         }
         catch {
-            // device not found or unavailable
+            // 设备未找到或不可用
             return null;
         }
     }
@@ -67,7 +67,7 @@ public class AudioDeviceFactory : IAudioDeviceFactory
         {
             if (iconPath.Contains(","))
             {
-                // DLL with resource ID, example: "%windir%\system32\mmres.dll,-3017"
+                // 带资源 ID 的 DLL，示例："%windir%\system32\mmres.dll,-3017"
                 var parts = iconPath.Split(',');
                 string dllPath = Environment.ExpandEnvironmentVariables(parts[0]);
                 int id = int.Parse(parts[1]);
@@ -76,10 +76,10 @@ public class AudioDeviceFactory : IAudioDeviceFactory
                 var ret = NativeMethods.ExtractIconEx(dllPath, id, largeIcons, null, 1);
                 IntPtr hIcon = largeIcons[0];
 
-                // Error, ref: https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-extracticonexa
+                // 错误，参考：https://learn.microsoft.com/en-us/windows/win32/api/shellapi/nf-shellapi-extracticonexa
                 if (ret == uint.MaxValue || hIcon == IntPtr.Zero)
                 {
-                    // Fallback to small
+                    // 回退到小图标
                     IntPtr[] smallIcons = new IntPtr[1];
                     ret = NativeMethods.ExtractIconEx(dllPath, id, null, smallIcons, 1);
                     hIcon = smallIcons[0];
@@ -101,7 +101,7 @@ public class AudioDeviceFactory : IAudioDeviceFactory
             }
             else
             {
-                // Direct .ico/.exe/.dll path
+                // 直接的 .ico/.exe/.dll 路径
                 string expanded = Environment.ExpandEnvironmentVariables(iconPath);
                 using var icon = Icon.ExtractAssociatedIcon(expanded);
                 using var bmp = icon.ToBitmap();

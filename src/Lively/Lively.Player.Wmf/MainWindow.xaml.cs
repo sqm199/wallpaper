@@ -15,7 +15,7 @@ using System.Windows.Media;
 namespace Lively.Player.Wmf
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// MainWindow.xaml 的交互逻辑
     /// </summary>
     public partial class MainWindow : Window
     {
@@ -69,13 +69,13 @@ namespace Lively.Player.Wmf
         private void MediaPlayer_Loaded(object sender, RoutedEventArgs e)
         {
             IntPtr handle = new WindowInteropHelper(this).Handle;
-            //ShowInTaskbar = false : causing issue with windows10 Taskview.
+            //ShowInTaskbar = false：会导致 Windows 10 任务视图出现问题。
             WindowUtil.RemoveWindowFromTaskbar(handle);
-            //this hides the window from taskbar and also fixes crash when win10 taskview is launched. 
+            //这会从任务栏隐藏窗口，并修复启动 Win10 任务视图时的崩溃。 
             this.ShowInTaskbar = false;
             this.ShowInTaskbar = true;
 
-            //Passing hwnd to core.
+            //将 hwnd 传递给核心。
             App.WriteToParent(new LivelyMessageHwnd()
             {
                 Hwnd = handle.ToInt32(),
@@ -128,7 +128,7 @@ namespace Lively.Player.Wmf
                         var msg = await Console.In.ReadLineAsync();
                         if (string.IsNullOrEmpty(msg))
                         {
-                            //When the redirected stream is closed, a null line is sent to the event handler. 
+                            //当重定向流关闭时，会向事件处理程序发送一个 null 行。 
                             break;
                         }
                         else

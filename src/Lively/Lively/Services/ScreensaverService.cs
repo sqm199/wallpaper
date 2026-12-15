@@ -69,8 +69,8 @@ namespace Lively.Services
             startAsyncExecuting = true;
             await Application.Current.Dispatcher.BeginInvoke(DispatcherPriority.Normal, async () =>
             {
-                // Fade-in
-                // Ref: https://github.com/rocksdanister/lively/issues/2736
+                // 淡入
+                // 参考：https://github.com/rocksdanister/lively/issues/2736
                 BlankWindow fadeInWindow = null;
                 try
                 {
@@ -111,7 +111,7 @@ namespace Lively.Services
 
                     IsRunning = true;
                     startTime = DateTime.UtcNow;
-                    // Move cursor outside screen region.
+                    // 将光标移到屏幕区域之外。
                     _ = NativeMethods.SetCursorPos(int.MaxValue, 0);
                     Logger.Info("Starting screensaver..");
                     await ShowScreensavers();
@@ -138,7 +138,7 @@ namespace Lively.Services
                     Logger.Info("Stopping screensaver..");
                     StopInputListener();
 
-                    // Lock screen.
+                    // 锁定屏幕。
                     var elapsed = DateTime.UtcNow - (startTime ?? DateTime.UtcNow);
                     if (userSettings.Settings.ScreensaverLockOnResume && elapsed.TotalSeconds > userSettings.Settings.ScreensaverGracePeriod)
                         await LockWorkstationAndWaitAsync(userSettings.Settings.ScreensaverLockWaitTimeout);
@@ -222,7 +222,7 @@ namespace Lively.Services
 
             if (wallpaperLayout is null || wallpaperLayout.Count == 0)
             {
-                // Protect screen regardless wallpaper state.
+                // 无论壁纸状态如何都保护屏幕。
                 ShowBlankWindowAsScreensaver(displayManager.VirtualScreenBounds);
                 return;
             }
@@ -249,11 +249,11 @@ namespace Lively.Services
                             catch (Exception ex)
                             {
                                 Logger.Info($"Failed to load Screensaver {layout.LivelyInfoPath} | {ex}");
-                                // Protect screen regardless wallpaper state.
+                                // 无论壁纸状态如何都保护屏幕。
                                 ShowBlankWindowAsScreensaver(layout.Display);
                             }
                         }
-                        // Show black screen to protect display if no wallpaper.
+                        // 如果没有壁纸，则显示黑屏以保护显示器。
                         foreach (var display in displayManager.DisplayMonitors.Where(x => !wallpaperLayout.Exists(y => y.Display.Equals(x))))
                             ShowBlankWindowAsScreensaver(display);
                     }
@@ -268,7 +268,7 @@ namespace Lively.Services
                         catch (Exception ex)
                         {
                             Logger.Info($"Failed to load Screensaver {wallpaperLayout.FirstOrDefault()?.LivelyInfoPath} | {ex}");
-                            // Protect screen regardless wallpaper state.
+                            // 无论壁纸状态如何都保护屏幕。
                             ShowBlankWindowAsScreensaver(displayManager.VirtualScreenBounds);
                         }
                     }
@@ -286,7 +286,7 @@ namespace Lively.Services
                         catch (Exception ex)
                         {
                             Logger.Info($"Failed to load Screensaver {wallpaperLayout.FirstOrDefault()?.LivelyInfoPath} | {ex}");
-                            // Protect screen regardless wallpaper state.
+                            // 无论壁纸状态如何都保护屏幕。
                             ShowBlankWindowAsScreensaver(displayManager.VirtualScreenBounds);
                         }
                     }
@@ -413,17 +413,17 @@ namespace Lively.Services
         }
 
         /// <summary>
-        /// Attaches screensaver preview to preview region. <br>
-        /// (To be run in UI thread.)</br>
+        /// 将屏幕保护程序预览附加到预览区域。 <br>
+        /// （必须在 UI 线程中运行。）</br>
         /// </summary>
         /// <param name="hwnd"></param>
         public void CreatePreview(IntPtr hwnd)
         {
-            //Issue: Multiple display setup with diff dpi - making the window child affects DisplayMonitor offset values.
+            //问题：具有不同 DPI 的多显示器设置 - 将窗口设为子窗口会影响 DisplayMonitor 的偏移值。
             if (IsRunning || displayManager.IsMultiScreen())
                 return;
 
-            //Verify if the hwnd is screensaver demo area.
+            //验证 hwnd 是否为屏幕保护程序演示区域。
             const int maxChars = 256;
             StringBuilder className = new StringBuilder(maxChars);
             if (NativeMethods.GetClassName(hwnd, className, maxChars) > 0)
@@ -452,15 +452,15 @@ namespace Lively.Services
             };
             preview.Show();
             var previewHandle = new WindowInteropHelper(preview).Handle;
-            //Set child of target.
+            //将预览设为目标的子窗口。
             WindowUtil.TrySetParent(previewHandle, hwnd);
-            //Make this a child window so it will close when the parent dialog closes.
+            //将其设为子窗口，以便父对话框关闭时它也会关闭。
             NativeMethods.SetWindowLongPtr(new HandleRef(null, previewHandle),
                 (int)NativeMethods.GWL.GWL_STYLE,
                 new IntPtr(NativeMethods.GetWindowLong(previewHandle, (int)NativeMethods.GWL.GWL_STYLE) | NativeMethods.WindowStyles.WS_CHILD));
-            //Get size of target.
+            //获取目标的大小。
             NativeMethods.GetClientRect(hwnd, out NativeMethods.RECT prct);
-            //Update preview size and position.
+            //更新预览的大小和位置。
             if (!NativeMethods.SetWindowPos(previewHandle, 1, 0, 0, prct.Right - prct.Left, prct.Bottom - prct.Top, 0x0010))
             {
                 //TODO
@@ -502,7 +502,7 @@ namespace Lively.Services
 
             try
             {
-                // This method behaves async, ref: https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-lockworkstation
+                // 此方法的行为是异步的，参考：https://learn.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-lockworkstation
                 LockWorkStationSafe();
                 await lockTcs.Task;
             }

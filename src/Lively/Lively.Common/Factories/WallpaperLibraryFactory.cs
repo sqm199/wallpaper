@@ -37,11 +37,11 @@ namespace Lively.Common.Factories
             };
             if (metadata.IsAbsolutePath)
             {
-                //Full filepath is stored in Livelyinfo.json metadata file.
+                //完整文件路径存储在 Livelyinfo.json 元数据文件中。
                 result.FilePath = metadata.FileName;
-                //This is to keep backward compatibility with older wallpaper files.
-                //When I originally made the property all the paths where made absolute, not just wallpaper path.
-                //But previewgif and thumb are always inside the temporary lively created folder.
+                //这是为了保持与旧版壁纸文件的向后兼容性。
+                //我最初实现此属性时，所有路径都被设为绝对路径，而不仅仅是壁纸路径。
+                //但预览 gif 和缩略图始终位于临时的 lively 创建文件夹内。
                 result.PreviewClipPath = TryPathCombine(folderPath, Path.GetFileName(metadata.Preview));
                 result.ThumbnailPath = TryPathCombine(folderPath, Path.GetFileName(metadata.Thumbnail));
 
@@ -56,7 +56,7 @@ namespace Lively.Common.Factories
             }
             else
             {
-                //Only relative path is stored, this will be inside the appdata folder
+                //仅存储相对路径，该路径位于 appdata 文件夹内
                 if (metadata.Type.IsOnlineWallpaper())
                     result.FilePath = metadata.FileName;
                 else
@@ -68,12 +68,12 @@ namespace Lively.Common.Factories
                 result.ThumbnailPath = TryPathCombine(folderPath, metadata.Thumbnail);
             }
 
-            //Verify
+            //验证
             result.ThumbnailPath = File.Exists(result.ThumbnailPath) ? result.ThumbnailPath : null;
             result.PreviewClipPath = File.Exists(result.PreviewClipPath) ? result.PreviewClipPath : null;
-            //Use preview if available
+            //如果可用则使用预览
             result.ImagePath = result.PreviewClipPath ?? result.ThumbnailPath;
-            //Default video player property, otherwise verify if wallpaper is customisable
+            //默认视频播放器属性，否则验证壁纸是否可自定义
             if (metadata.Type.IsMediaWallpaper())
             {
                 result.LivelyPropertyPath = File.Exists(result.LivelyPropertyPath) ?
@@ -163,10 +163,10 @@ namespace Lively.Common.Factories
             };
 
             Directory.CreateDirectory(destDirectory);
-            // Create thumbnail, 512x512 quality is not guaranteed depending on file format and system codecs.
+            // 创建缩略图，512x512 的质量取决于文件格式和系统编解码器，不保证一致。
             using var thumbnail = ThumbnailUtil.GetThumbnail(filePath, 512, 512, ThumbnailUtil.ThumbnailOptions.None);
             thumbnail.Save(thumbnailPath, ImageFormat.Jpeg);
-            // Update metadata file.
+            // 更新元数据文件。
             JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(destDirectory, "LivelyInfo.json"), metadata);
 
             if (copyFileToDest)
@@ -186,11 +186,11 @@ namespace Lively.Common.Factories
                 case WallpaperType.gif:
                 case WallpaperType.picture:
                     {
-                        // Copy media file to destination.
+                        // 将媒体文件复制到目标位置。
                         var sourcePath = metadata.FileName;
                         var destinationPath = Path.Combine(folderPath, Path.GetFileName(sourcePath));
                         await Task.Run(() => File.Copy(sourcePath, destinationPath, false));
-                        // Change fullpath to relative.
+                        // 将完整路径改为相对路径。
                         metadata.FileName = Path.GetFileName(sourcePath);
                     }
                     break;
@@ -202,27 +202,27 @@ namespace Lively.Common.Factories
                 case WallpaperType.unity:
                 case WallpaperType.godot:
                     {
-                        // Copy the entire directory containing the file.
+                        // 复制包含该文件的整个目录。
                         var sourceDir = Path.GetDirectoryName(metadata.FileName);
                         await Task.Run(() => FileUtil.DirectoryCopy(sourceDir, folderPath, true));
-                        // Change fullpath to relative.
+                        // 将完整路径改为相对路径。
                         metadata.FileName = Path.GetFileName(metadata.FileName);
                     }
                     break;
                 case WallpaperType.url:
                 case WallpaperType.videostream:
                     {
-                        // Nothing to do
+                        // 无需操作
                     }
                     break;
             }
 
-            // Change fullpath to relative.
+            // 将完整路径改为相对路径。
             metadata.Thumbnail = File.Exists(metadata.Thumbnail) ? Path.GetFileName(metadata.Thumbnail) : null;
             metadata.Preview = File.Exists(metadata.Preview) ? Path.GetFileName(metadata.Preview) : null;
             metadata.IsAbsolutePath = false;
 
-            // Update wallpaper metadata file.
+            // 更新壁纸元数据文件。
             JsonStorage<LivelyInfoModel>.StoreData(Path.Combine(folderPath, "LivelyInfo.json"), metadata);
         }
     }

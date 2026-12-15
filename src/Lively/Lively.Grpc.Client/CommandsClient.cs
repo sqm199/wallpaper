@@ -18,7 +18,7 @@ namespace Lively.Grpc.Client
         {
             client = new CommandsService.CommandsServiceClient(new NamedPipeChannel(".", Constants.SingleInstance.GrpcPipeServerName));
             
-            //workaround: initialize to prevent startup delay..
+            //变通方案：初始化以防止启动延迟..
             //AutomationCommand(new string[] { });
         }
 

@@ -41,16 +41,16 @@ namespace Lively.Views
 
         private async void Window_Loaded(object sender, RoutedEventArgs e)
         {
-            // Update capture parameters
+            // 更新捕获参数
             viewModel.CapturePosition = PreviewBorder.GetAbsolutePlacement(true);
             viewModel.CaptureArea = PreviewBorder.GetElementPixelSize();
 
-            // Attach wp hwnd to border ui element.
+            // 将壁纸窗口句柄附加到边框 UI 元素。
             this.SetProgramToFramework(viewModel.Wallpaper.Handle, PreviewBorder);
-            // Refocus window to allow keyboard input.
+            // 重新聚焦窗口以允许键盘输入。
             this.Activate();
 
-            // Subscribing after Window loaded for framework elements to be initialized.
+            // 在 Window 加载后订阅，以确保框架元素已初始化。
             this.LocationChanged += Window_LocationChanged;
         }
 
@@ -62,9 +62,9 @@ namespace Lively.Views
                 return;
             }
 
-            // Detach wallpaper window from this dialogue.
+            // 将此壁纸窗口与此对话框分离。
             WindowUtil.TrySetParent(viewModel.Wallpaper.Handle, IntPtr.Zero);
-            // Move outside visibile region.
+            // 移到可见区域之外。
             NativeMethods.SetWindowPos(viewModel.Wallpaper.Handle, 1, -9999, 0, 0, 0, 0x0002);
         }
 
@@ -72,21 +72,21 @@ namespace Lively.Views
         {
             if (e.Key == Key.Escape)
             {
-                // To clean up resources if any.
+                // 如有资源则进行清理。
                 viewModel.CancelCommand.Execute(null);
             }
         }
 
         private void Window_LocationChanged(object sender, EventArgs e)
         {
-            // Update capture parameters
-            // Note: Framework elements needs to be initialized for these calls.
+            // 更新捕获参数
+            // 注意：这些调用需要框架元素已初始化。
             viewModel.CapturePosition = PreviewBorder.GetAbsolutePlacement(true);
             viewModel.CaptureArea = PreviewBorder.GetElementPixelSize();
         }
 
-        // Prevent window resize and move during recording.
-        // Ref: https://stackoverflow.com/questions/3419909/how-do-i-lock-a-wpf-window-so-it-can-not-be-moved-resized-minimized-maximized
+        // 在录制期间阻止窗口调整大小和移动。
+        // 参考：https://stackoverflow.com/questions/3419909/how-do-i-lock-a-wpf-window-so-it-can-not-be-moved-resized-minimized-maximized
         public IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
         {
             if (msg == (int)NativeMethods.WM.WINDOWPOSCHANGING && viewModel.IsProcessing)

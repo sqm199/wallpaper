@@ -14,7 +14,7 @@ namespace Lively.Common.Services
         private readonly HardwareUsageEventArgs perfData = new HardwareUsageEventArgs();
         private CancellationTokenSource ctsHwMonitor;
 
-        //counter variables
+        //计数器变量
         private PerformanceCounter cpuCounter = null;
         private PerformanceCounter ramCounter = null;
         private PerformanceCounter netDownCounter = null;
@@ -47,13 +47,13 @@ namespace Lively.Common.Services
         {
             try
             {
-                //hw info
+                //硬件信息
                 perfData.NameCpu = SystemInfo.GetCpu().Count != 0 ? SystemInfo.GetCpu()[0] : null;
                 perfData.NameGpu = SystemInfo.GetGpu().Count != 0 ? SystemInfo.GetGpu()[0] : null;
                 perfData.NameNetCard = GetNetworkCards().Count != 0 ? GetNetworkCards()[0] : null;
                 perfData.TotalRam = SystemInfo.GetTotalInstalledMemory();
 
-                //counters
+                //计数器
                 cpuCounter = new PerformanceCounter
                     ("Processor", "% Processor Time", "_Total");
 
@@ -62,7 +62,7 @@ namespace Lively.Common.Services
 
                 if (perfData.NameNetCard != null)
                 {
-                    //only considering the first card for now.
+                    //目前仅考虑第一块网卡。
                     netDownCounter = new PerformanceCounter("Network Interface",
                                    "Bytes Received/sec", perfData.NameNetCard);
 
@@ -92,8 +92,8 @@ namespace Lively.Common.Services
                             perfData.CurrentRamAvail = ramCounter.NextValue();
                             perfData.CurrentNetDown = netDownCounter != null ? netDownCounter.NextValue() : 0f;
                             perfData.CurrentNetUp = netUpCounter != null ? netUpCounter.NextValue() : 0f;
-                            //min 1sec wait required since some timers use pervious value for calculation.
-                            //ref: https://docs.microsoft.com/en-us/archive/blogs/bclteam/how-to-read-performance-counters-ryan-byington
+                            //需要至少等待 1 秒，因为某些计时器使用上一次的值进行计算。
+                            //参考：https://docs.microsoft.com/en-us/archive/blogs/bclteam/how-to-read-performance-counters-ryan-byington
                             perfData.CurrentGpu3D = await GetGPUUsage();
                         }
                         catch (OperationCanceledException)
@@ -104,7 +104,7 @@ namespace Lively.Common.Services
                         }
                         catch
                         {
-                            //todo: log error.
+                            //todo: 记录错误。
                         }
                         HWMonitor?.Invoke(this, perfData);
                     }
@@ -155,7 +155,7 @@ namespace Lively.Common.Services
             }
         }
 
-        //ref: https://stackoverflow.com/questions/56830434/c-sharp-get-total-usage-of-gpu-in-percentage
+        //参考：https://stackoverflow.com/questions/56830434/c-sharp-get-total-usage-of-gpu-in-percentage
         public static async Task<float> GetGPUUsage()
         {
             var gpuCounters = new List<PerformanceCounter>();
@@ -238,6 +238,6 @@ namespace Lively.Common.Services
             return result;
         }
 
-        #endregion // public regions
+        #endregion // 公共区域
     }
 }

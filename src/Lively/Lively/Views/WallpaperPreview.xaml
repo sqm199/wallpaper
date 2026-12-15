@@ -19,7 +19,7 @@
     mc:Ignorable="d">
 
     <Grid>
-        <!--  wallpaper window will be placed here!  -->
+        <!--  壁纸窗口将放置在此处！  -->
         <Rectangle
             x:Name="PreviewBorder"
             MinWidth="99999"

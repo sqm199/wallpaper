@@ -13,7 +13,7 @@ using System.Windows.Shapes;
 namespace Lively.Views
 {
     /// <summary>
-    /// Interaction logic for ScreenSaverPreview.xaml
+    /// ScreenSaverPreview.xaml 的交互逻辑
     /// </summary>
     public partial class ScreenSaverPreview : Window
     {

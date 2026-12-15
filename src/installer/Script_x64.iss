@@ -15,8 +15,8 @@ chinese.DeleteEverythigMsgBox=您要删除数据文件夹吗？
 korean.DeleteEverythigMsgBox=데이터 폴더를 삭제하시겠습니까?
 
 [Setup]
-; NOTE: The value of AppId uniquely identifies this application. Do not use the same AppId value in installers for other applications.
-; (To generate a new GUID, click Tools | Generate GUID inside the IDE.)
+; 注意：AppId 的值唯一标识此应用程序。请勿在其他应用程序的安装程序中使用相同的 AppId 值。
+; （要生成新的 GUID，请在 IDE 中点击 Tools | Generate GUID。）
 AppId={{E3E43E1B-DEC8-44BF-84A6-243DBA3F2CB1}}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
@@ -28,10 +28,10 @@ AppUpdatesURL={#MyAppURL}
 DefaultDirName={autopf}\{#MyAppName}
 ArchitecturesInstallIn64BitMode=x64
 DisableProgramGroupPage=yes
-; Remove the following line to run in administrative install mode (install for all users.)
-; lowest - AppData folder, admin - Program Files (x86) 
+; 删除以下行以在管理员安装模式下运行（为所有用户安装。）
+; lowest - AppData 文件夹，admin - Program Files (x86) 
 PrivilegesRequired=lowest
-; Ask user which PrivilegesRequired on startup.
+; 启动时询问用户选择哪种 PrivilegesRequired。
 PrivilegesRequiredOverridesAllowed=dialog
 OutputBaseFilename=lively_installer
 SetupIconFile=Icons\appicon_96.ico
@@ -39,14 +39,14 @@ Compression=lzma
 ;Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern
-;Installer/Uninstaller will stop if application is running by checking mutex.
+;如果应用程序正在运行，安装程序/卸载程序将通过检查互斥量停止。
 AppMutex=LIVELY:DESKTOPWALLPAPERSYSTEM
 ;https://jrsoftware.org/ishelp/index.php?topic=winvernotes
-;Win10 1903 or above
+;Win10 1903 或更高版本
 MinVersion=10.0.18362
 WizardSmallImageFile=Theme\wizard_small.bmp
 WizardImageFile=Theme\wizard_large.bmp
-;Default is hide the welcome page, ms guidelines
+;默认隐藏欢迎页面，微软指南
 DisableWelcomePage=no
 UninstallDisplayIcon={app}\{#MyAppExeName}
 
@@ -86,7 +86,7 @@ Name: "serbianlatin"; MessagesFile: "Languages\SerbianLatin.isl";
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}";
 
 [Registry]
-;current user only
+;仅当前用户
 Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: string; ValueName: "Lively"; ValueData: """{app}\Lively.exe"""; Flags: uninsdeletevalue;
 
 ;[UninstallDelete]
@@ -95,7 +95,7 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 Source: "VC\VC_redist.x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
 ; https://docs.microsoft.com/en-us/windows/apps/windows-app-sdk/deploy-unpackaged-apps
 ;Source: "WindowsAppRuntime\WindowsAppRuntimeInstall_x86.exe"; DestDir: {tmp}; Flags: deleteafterinstall
-; NOTE: Don't use "Flags: ignoreversion" on any shared system files
+; 注意：不要在任何共享系统文件上使用 "Flags: ignoreversion"
 Source: "Release\Lively.exe"; DestDir: "{app}"; Flags: ignoreversion;
 Source: "Release\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs;
 Source: "dotnetcore\windowsdesktop-runtime-9.0.11-win-x64.exe"; DestDir: {tmp}; Flags: deleteafterinstall
@@ -116,17 +116,17 @@ Filename: "{tmp}\windowsdesktop-runtime-9.0.11-win-x64.exe"; Parameters: /instal
 var
   isAlreadyInstalled: Boolean;
 
-// Visual C++ redistributive component install.
-// ref: https://bell0bytes.eu/inno-setup-vc/
+// Visual C++ 可再发行组件安装。
+// 参考：https://bell0bytes.eu/inno-setup-vc/
 type
   INSTALLSTATE = Longint;
 
   const
-  INSTALLSTATE_INVALIDARG = -2;  { An invalid parameter was passed to the function. }
-  INSTALLSTATE_UNKNOWN = -1;     { The product is neither advertised or installed. }
-  INSTALLSTATE_ADVERTISED = 1;   { The product is advertised but not installed. }
-  INSTALLSTATE_ABSENT = 2;       { The product is installed for a different user. }
-  INSTALLSTATE_DEFAULT = 5;      { The product is installed for the current user. }
+  INSTALLSTATE_INVALIDARG = -2;  { 向函数传递了无效参数。 }
+  INSTALLSTATE_UNKNOWN = -1;     { 产品既未通告也未安装。 }
+  INSTALLSTATE_ADVERTISED = 1;   { 产品已通告但未安装。 }
+  INSTALLSTATE_ABSENT = 2;       { 产品是为其他用户安装的。 }
+  INSTALLSTATE_DEFAULT = 5;      { 产品是为当前用户安装的。 }
 
 #IFDEF UNICODE
   #DEFINE AW "W"
@@ -137,7 +137,7 @@ type
 function MsiQueryProductState(szProduct: string): INSTALLSTATE; 
   external 'MsiQueryProductState{#AW}@msi.dll stdcall';
 
-//ref: https://github.com/DomGries/InnoDependencyInstaller
+//参考：https://github.com/DomGries/InnoDependencyInstaller
 function VCVersionInstalled(const ProductID: string): Boolean;
 begin
   Result := MsiQueryProductState(ProductID) = INSTALLSTATE_DEFAULT;
@@ -149,37 +149,37 @@ begin
 end;
 
 
-// event fired when the uninstall step is changed: https://stackoverflow.com/revisions/12645836/1
+// 卸载步骤更改时触发的事件：https://stackoverflow.com/revisions/12645836/1
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
-  // if we reached the post uninstall step (uninstall succeeded), then...
+  // 如果已到达卸载后步骤（卸载成功），则...
   if CurUninstallStep = usPostUninstall then
   begin
-    // query user to confirm deletion; if user chose "Yes", then...
+    // 询问用户确认删除；如果用户选择 "是"，则...
     if SuppressibleMsgBox(ExpandConstant('{cm:DeleteEverythigMsgBox}')+ ' ' + ExpandConstant('{localappdata}\Lively Wallpaper') + ' ?',
       mbConfirmation, MB_YESNO, IDNO) = IDYES
     then
-      // deletion confirmed by user.
+      // 用户已确认删除。
       begin
-        // Delete the directory "C:\Users\<UserName>\AppData\Local\Lively Wallpaper" and everything inside it
+        // 删除目录 "C:\Users\<UserName>\AppData\Local\Lively Wallpaper" 及其中的所有内容
         DelTree(ExpandConstant('{localappdata}\Lively Wallpaper'), True, True, True);
       end;
   end;
 end;
 
-//Uninstall previous install: https://stackoverflow.com/questions/2000296/inno-setup-how-to-automatically-uninstall-previous-installed-version
-//note: Inno does not delete files, it just overwrites & keeps the old ones if they have different name..it can get accumulated when program structure change!
+//卸载之前的安装：https://stackoverflow.com/questions/2000296/inno-setup-how-to-automatically-uninstall-previous-installed-version
+//注意：Inno 不会删除文件，它只是覆盖并在文件名不同时保留旧文件..当程序结构变化时可能会累积！
 function GetUninstallString(): String;
 var
   sUnInstPath: String;
   sUnInstallString: String;
 begin
-  // Check the 64-bit registry location first
+  // 先检查 64 位注册表位置
   sUnInstPath := ExpandConstant('Software\Microsoft\Windows\CurrentVersion\Uninstall\{#emit SetupSetting("AppId")}_is1');
   if not RegQueryStringValue(HKLM, sUnInstPath, 'UninstallString', sUnInstallString) then
     RegQueryStringValue(HKCU, sUnInstPath, 'UninstallString', sUnInstallString);
 
-  // If not found, check the 32-bit registry location
+  // 如果未找到，检查 32 位注册表位置
   if sUnInstallString = '' then
   begin
     sUnInstPath := ExpandConstant('Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\{#emit SetupSetting("AppId")}_is1');
@@ -204,14 +204,14 @@ var
   sUnInstallString: String;
   iResultCode: Integer;
 begin
-// Return Values:
-// 1 - uninstall string is empty
-// 2 - error executing the UnInstallString
-// 3 - successfully executed the UnInstallString
+// 返回值：
+// 1 - 卸载字符串为空
+// 2 - 执行 UnInstallString 出错
+// 3 - 成功执行 UnInstallString
 
-  // default return value
+  // 默认返回值
   Result := 0;
-  // get the uninstall string of the old app
+  // 获取旧应用的卸载字符串
   sUnInstallString := GetUninstallString();
   if sUnInstallString <> '' then begin
     sUnInstallString := RemoveQuotes(sUnInstallString);
@@ -248,7 +248,7 @@ begin
 end;
 
 //////////////////////////////////////////////////////////////////////
-// Uninstaller promts user whether to close lively if running before proceeding.
+// 卸载程序提示用户是否在继续之前关闭正在运行的 lively。
 function InitializeUninstall(): Boolean;
 var
   ErrorCode: Integer;
@@ -263,17 +263,17 @@ begin
   Result := True;
 end;
 //////////////////////////////////////////////////////////////////////
-// Credits: https://github.com/domgho/InnoDependencyInstaller
-// NetCoreCheck tool is necessary for detecting if a specific version of .NET Core/.NET 5.0 is installed: https://github.com/dotnet/runtime/issues/36479
-// Source code: https://github.com/dotnet/deployment-tools/tree/master/src/clickonce/native/projects/NetCoreCheck
-// Download netcorecheck.exe: https://go.microsoft.com/fwlink/?linkid=2135256
-// Download netcorecheck_x64.exe: https://go.microsoft.com/fwlink/?linkid=2135504
+// 致谢：https://github.com/domgho/InnoDependencyInstaller
+// NetCoreCheck 工具用于检测是否安装了特定版本的 .NET Core/.NET 5.0：https://github.com/dotnet/runtime/issues/36479
+// 源代码：https://github.com/dotnet/deployment-tools/tree/master/src/clickonce/native/projects/NetCoreCheck
+// 下载 netcorecheck.exe：https://go.microsoft.com/fwlink/?linkid=2135256
+// 下载 netcorecheck_x64.exe：https://go.microsoft.com/fwlink/?linkid=2135504
 function NetCoreNeedsInstall(version: String): Boolean;
 var
 	netcoreRuntime: String;
 	resultCode: Integer;
 begin
-  // Example: 'Microsoft.NETCore.App', 'Microsoft.AspNetCore.App', 'Microsoft.WindowsDesktop.App'
+  // 示例：'Microsoft.NETCore.App', 'Microsoft.AspNetCore.App', 'Microsoft.WindowsDesktop.App'
   netcoreRuntime := 'Microsoft.WindowsDesktop.App'
 	Result := not(Exec(ExpandConstant('{tmp}{\}') + 'netcorecheck.exe', netcoreRuntime + ' ' + version, '', SW_HIDE, ewWaitUntilTerminated, resultCode) and (resultCode = 0));
 end;

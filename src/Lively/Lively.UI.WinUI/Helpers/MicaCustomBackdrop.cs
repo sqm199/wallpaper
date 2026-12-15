@@ -10,7 +10,7 @@ using Microsoft.UI.Xaml.Media;
 
 namespace Lively.UI.WinUI.Helpers
 {
-    //refs:
+    // 参考：
     //https://github.com/dotMorten/WinUIEx/blob/main/src/WinUIEx/SystemBackdrop.cs
     //https://learn.microsoft.com/en-us/windows/windows-app-sdk/api/winrt/microsoft.ui.xaml.media.systembackdrop?view=windows-app-sdk-1.3
     public class MicaCustomBackdrop : SystemBackdrop

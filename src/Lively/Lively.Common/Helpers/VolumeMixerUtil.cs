@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Lively.Common.Helpers
 {
-    //credit: https://stackoverflow.com/questions/14306048/controlling-volume-mixer
+    //致谢：https://stackoverflow.com/questions/14306048/controlling-volume-mixer
     public class VolumeMixerUtil
     {
         public static float? GetApplicationVolume(int pid)
@@ -58,25 +58,25 @@ namespace Lively.Common.Helpers
 
         private static ISimpleAudioVolume GetVolumeObject(int pid)
         {
-            // get the speakers (1st render + multimedia) device
+            // 获取扬声器（第一个渲染 + 多媒体）设备
             IMMDeviceEnumerator deviceEnumerator = (IMMDeviceEnumerator)new MMDeviceEnumerator();
             IMMDevice speakers;
             deviceEnumerator.GetDefaultAudioEndpoint(EDataFlow.eRender, ERole.eMultimedia, out speakers);
 
-            // activate the session manager. we need the enumerator
+            // 激活会话管理器。我们需要枚举器
             Guid IID_IAudioSessionManager2 = typeof(IAudioSessionManager2).GUID;
             object o;
             speakers.Activate(ref IID_IAudioSessionManager2, 0, IntPtr.Zero, out o);
             IAudioSessionManager2 mgr = (IAudioSessionManager2)o;
 
-            // enumerate sessions for on this device
+            // 枚举此设备上的会话
             IAudioSessionEnumerator sessionEnumerator;
             mgr.GetSessionEnumerator(out sessionEnumerator);
             int count;
             sessionEnumerator.GetCount(out count);
 
-            // search for an audio session with the required name
-            // NOTE: we could also use the process id instead of the app name (with IAudioSessionControl2)
+            // 搜索具有所需名称的音频会话
+            // 注意：我们也可以使用进程 ID 代替应用名称（通过 IAudioSessionControl2）
             ISimpleAudioVolume volumeControl = null;
             for (int i = 0; i < count; i++)
             {
@@ -130,7 +130,7 @@ namespace Lively.Common.Helpers
         [PreserveSig]
         int GetDefaultAudioEndpoint(EDataFlow dataFlow, ERole role, out IMMDevice ppDevice);
 
-        // the rest is not implemented
+        // 其余部分未实现
     }
 
     [Guid("D666063F-1587-4E43-81F1-B948E807363F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -139,7 +139,7 @@ namespace Lively.Common.Helpers
         [PreserveSig]
         int Activate(ref Guid iid, int dwClsCtx, IntPtr pActivationParams, [MarshalAs(UnmanagedType.IUnknown)] out object ppInterface);
 
-        // the rest is not implemented
+        // 其余部分未实现
     }
 
     [Guid("77AA99A0-1BD6-484F-8BC7-2C654C9A9B6F"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
@@ -151,7 +151,7 @@ namespace Lively.Common.Helpers
         [PreserveSig]
         int GetSessionEnumerator(out IAudioSessionEnumerator SessionEnum);
 
-        // the rest is not implemented
+        // 其余部分未实现
     }
 
     [Guid("E2F5BB11-0570-40CA-ACDD-3AA01277DEE8"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]

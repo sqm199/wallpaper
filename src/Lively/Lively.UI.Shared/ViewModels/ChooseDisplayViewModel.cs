@@ -55,7 +55,7 @@ namespace Lively.UI.Shared.ViewModels
             ScreenItems.Clear();
             foreach (var item in displayManager.DisplayMonitors)
             {
-                // Only used for per display wallpaper arrangement.
+                // 仅用于按显示器排列壁纸。
                 var wallpaper = desktopCore.Wallpapers.FirstOrDefault(x => item.Equals(x.Display));
                 ScreenItems.Add(new ScreenLayoutModel(item,
                     string.IsNullOrEmpty(wallpaper?.PreviewPath) ? wallpaper?.ThumbnailPath : wallpaper.PreviewPath,

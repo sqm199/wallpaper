@@ -26,13 +26,13 @@ namespace Lively.Services
             CultureInfo culture;
             try
             {
-                // CultureInfo.CurrentUICulture is no longer reliable since we are changing DefaultThreadCurrentUICulture, so we use win32 to retrive system culture.
+                // 由于我们会更改 DefaultThreadCurrentUICulture，CultureInfo.CurrentUICulture 不再可靠，因此我们使用 win32 获取系统区域设置。
                 culture = string.IsNullOrEmpty(name) ?
                     GetSystemDefaultUICulture() : new CultureInfo(name);
             }
             catch
             {
-                // Invalid culture, just keep using system default.
+                // 无效的区域性，继续使用系统默认值。
                 return;
             }
 
@@ -41,7 +41,7 @@ namespace Lively.Services
 
             CultureInfo.DefaultThreadCurrentCulture = culture;
             CultureInfo.DefaultThreadCurrentUICulture = culture;
-            // Force UI refresh
+            // 强制刷新 UI
             foreach (Window window in Application.Current.Windows)
                 window.Language = XmlLanguage.GetLanguage(culture.Name);
 
@@ -55,8 +55,8 @@ namespace Lively.Services
 
         public string GetString(string resource)
         {
-            // Compatibility with UWP .resw shared classes.
-            // Compatibility with WPF Xaml.
+            // 兼容 UWP .resw 共享类。
+            // 兼容 WPF Xaml。
             var formattedResource = resource.Replace("/", ".").Replace("_", ".");
             var culture = CultureInfo.DefaultThreadCurrentCulture;
             return culture != null ? 
@@ -85,7 +85,7 @@ namespace Lively.Services
             };
         }
 
-        // Ref: https://pinvoke.net/default.aspx/kernel32.GetUserPreferredUILanguages
+        // 参考：https://pinvoke.net/default.aspx/kernel32.GetUserPreferredUILanguages
         private static CultureInfo GetSystemDefaultUICulture()
         {
             StringBuilder languagesBuffer = new();
@@ -112,7 +112,7 @@ namespace Lively.Services
             return CultureInfo.InvariantCulture;
         }
 
-        const uint MUI_LANGUAGE_NAME = 0x8; // Use ISO language (culture) name convention
+        const uint MUI_LANGUAGE_NAME = 0x8; // 使用 ISO 语言（区域性）名称约定
 
         [DllImport("Kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
         static extern bool GetUserPreferredUILanguages(

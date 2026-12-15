@@ -51,7 +51,7 @@ namespace Lively.Common.Helpers
             }
         }
 
-        // Ref: https://stackoverflow.com/questions/39777659/extract-the-video-id-from-youtube-url-in-net
+        // 参考：https://stackoverflow.com/questions/39777659/extract-the-video-id-from-youtube-url-in-net
         public static bool TryParseYouTubeVideoIdFromUrl(string url, ref string id)
         {
             Uri uri;
@@ -63,7 +63,7 @@ namespace Lively.Common.Helpers
                 }
                 catch
                 {
-                    // invalid url
+                    // 无效的 url
                     return false;
                 }
             }
@@ -81,13 +81,13 @@ namespace Lively.Common.Helpers
             }
             else if (query.AllKeys.Contains("u"))
             {
-                // some urls have something like "u=/watch?v=AAAAAAAAA16"
+                // 有些 url 形如 "u=/watch?v=AAAAAAAAA16"
                 id = Regex.Match(query["u"], @"/watch\?v=([a-zA-Z0-9_-]{11})").Groups[1].Value;
                 return id != string.Empty;
             }
             else
             {
-                // remove a trailing forward space
+                // 移除末尾的正斜杠
                 var last = uri.Segments.Last().Replace("/", "");
                 if (Regex.IsMatch(last, @"^v=[a-zA-Z0-9_-]{11}$"))
                 {

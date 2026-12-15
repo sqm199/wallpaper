@@ -24,7 +24,7 @@
                     x:Uid="GalleryPageCollection"
                     Icon="Library"
                     Tag="library" />
-                <!--  navView selection not visible to user  -->
+                <!--  navView 选中项对用户不可见  -->
                 <NavigationViewItem Tag="login" Visibility="Collapsed" />
             </NavigationView.MenuItems>
             <NavigationView.FooterMenuItems>

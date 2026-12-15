@@ -9,7 +9,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyVersion>2.2.1.5</AssemblyVersion>
     <Platforms>AnyCPU;x64</Platforms>
-    <!-- .NET 9 Win10 issue, ref: https://github.com/rocksdanister/lively/issues/3028 -->
+    <!-- .NET 9 Win10 问题，参考：https://github.com/rocksdanister/lively/issues/3028 -->
     <CETCompat>false</CETCompat>
   </PropertyGroup>
 

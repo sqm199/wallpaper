@@ -7,13 +7,13 @@ namespace Lively.Player.WebView2
     internal static class Program
     {
         /// <summary>
-        /// The main entry point for the application.
+        /// 应用程序的主入口点。
         /// </summary>
         [STAThread]
         static void Main()
         {
             // ERROR_FILE_NOT_FOUND
-            // Ref: <https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
+            // 参考：<https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
             if (!IsWebView2Available())
                 Environment.Exit(2);
 

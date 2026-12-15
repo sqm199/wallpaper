@@ -16,7 +16,7 @@ using UAC = UACHelper.UACHelper;
 
 namespace Lively.UI.WinUI.Services
 {
-    //References:
+    //参考资料：
     //https://github.com/microsoft/WindowsAppSDK/issues/2504
     //https://learn.microsoft.com/en-us/previous-versions/dotnet/netframework-4.0/w5tyztk9(v=vs.100)
     //https://gist.github.com/gotmachine/4ffaf7837f9fbb0ab4a648979ee40609
@@ -163,11 +163,11 @@ namespace Lively.UI.WinUI.Services
 
         private static string GetFilterNative(IEnumerable<(string label, string[] extensions)> filters)
         {
-            // Format: "label1\0*.ext1;*.ext2\0Label2\0*.ext3\0\0"
+            // 格式："label1\0*.ext1;*.ext2\0Label2\0*.ext3\0\0"
             var sb = new StringBuilder();
             foreach (var (label, extList) in filters)
             {
-                // Uwp -> native.
+                // UWP -> 原生。
                 var pattern = string.Join(";", extList.Select(ext => ext == "*" ? "*.*" : $"*{ext}"));
                 if (string.IsNullOrWhiteSpace(pattern))
                     continue;

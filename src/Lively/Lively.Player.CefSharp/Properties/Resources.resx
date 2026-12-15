@@ -1,18 +1,17 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <root>
   <!-- 
-    Microsoft ResX Schema 
-    
-    Version 2.0
-    
-    The primary goals of this format is to allow a simple XML format 
-    that is mostly human readable. The generation and parsing of the 
-    various data types are done through the TypeConverter classes 
-    associated with the data types.
-    
-    Example:
-    
-    ... ado.net/XML headers & schema ...
+    Microsoft ResX 架构
+
+    版本 2.0
+
+    此格式的主要目标是提供一种简单的 XML 格式，
+    其大部分内容易于人工阅读。各种数据类型的生成和解析
+    由与数据类型关联的 TypeConverter 类完成。
+
+    示例：
+
+    ... ado.net/XML 标头与架构 ...
     <resheader name="resmimetype">text/microsoft-resx</resheader>
     <resheader name="version">2.0</resheader>
     <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
@@ -26,38 +25,38 @@
         <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
         <comment>This is a comment</comment>
     </data>
-                
-    There are any number of "resheader" rows that contain simple 
-    name/value pairs.
-    
-    Each data row contains a name, and value. The row also contains a 
-    type or mimetype. Type corresponds to a .NET class that support 
-    text/value conversion through the TypeConverter architecture. 
-    Classes that don't support this are serialized and stored with the 
-    mimetype set.
-    
-    The mimetype is used for serialized objects, and tells the 
-    ResXResourceReader how to depersist the object. This is currently not 
-    extensible. For a given mimetype the value must be set accordingly:
-    
-    Note - application/x-microsoft.net.object.binary.base64 is the format 
-    that the ResXResourceWriter will generate, however the reader can 
-    read any of the formats listed below.
-    
+
+    可以有任意数量的 "resheader" 行，其中包含简单的
+    名称/值对。
+
+    每个数据行包含一个名称和值。该行还包含一个
+    类型或 mimetype。类型对应于通过 TypeConverter 架构
+    支持文本/值转换的 .NET 类。
+    不支持此功能的类会被序列化并存储时
+    设置 mimetype。
+
+    mimetype 用于序列化对象，并告知
+    ResXResourceReader 如何反序列化对象。目前此内容
+    不可扩展。对于给定的 mimetype，必须相应地设置值：
+
+    注意 - application/x-microsoft.net.object.binary.base64 是
+    ResXResourceWriter 将生成的格式，不过读取器可以
+    读取下面列出的任何格式。
+
     mimetype: application/x-microsoft.net.object.binary.base64
-    value   : The object must be serialized with 
-            : System.Serialization.Formatters.Binary.BinaryFormatter
-            : and then encoded with base64 encoding.
-    
+    value   : 对象必须使用以下序列化程序进行序列化
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : 然后使用 base64 编码。
+
     mimetype: application/x-microsoft.net.object.soap.base64
-    value   : The object must be serialized with 
+    value   : 对象必须使用以下序列化程序进行序列化
             : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
-            : and then encoded with base64 encoding.
+            : 然后使用 base64 编码。
 
     mimetype: application/x-microsoft.net.object.bytearray.base64
-    value   : The object must be serialized into a byte array 
-            : using a System.ComponentModel.TypeConverter
-            : and then encoded with base64 encoding.
+    value   : 对象必须序列化为字节数组
+            : 使用 System.ComponentModel.TypeConverter
+            : 然后使用 base64 编码。
     -->
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:element name="root" msdata:IsDataSet="true">

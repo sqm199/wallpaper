@@ -16,10 +16,10 @@ namespace Lively.Factories
         {
             var assemblyName = Path.GetFileNameWithoutExtension(Constants.PlayerPartialPaths.WebView2Path);
             var baseDir = Constants.CommonPaths.TempWebView2Dir;
-            // If same UserData folder with same parameters is used WebView2 shares process.
-            // If same UserData with different parameter then WebView2 initialization fail.
-            // Ref: https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder?tabs=win32
-            // Ref: https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/process-model?tabs=csharp
+            // 如果使用相同的参数和相同的 UserData 文件夹，WebView2 会共享进程。
+            // 如果 UserData 相同但参数不同，WebView2 初始化会失败。
+            // 参考：https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder?tabs=win32
+            // 参考：https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/process-model?tabs=csharp
             var subFolder = arrangement switch
             {
                 WallpaperArrangement.per => Path.Combine("PerScreen", $"Monitor_{display.Index}"),
@@ -32,8 +32,8 @@ namespace Lively.Factories
             {
                 try
                 {
-                    // WebView2 runs outside the packaged sandbox, so we must redirect paths to the packaged LocalCache if it exists.
-                    // This workaround addresses a known issue on Windows 10 22H2, where WebView2 does not automatically pick up the redirected path.
+                    // WebView2 在打包沙盒之外运行，因此如果打包的 LocalCache 存在，我们必须将路径重定向到那里。
+                    // 此变通方案解决 Windows 10 22H2 上的一个已知问题：WebView2 不会自动识别重定向后的路径。
                     baseDir = PackageUtil.ValidateAndResolvePath(Constants.CommonPaths.TempWebView2Dir);
                 }
                 catch (Exception ex)

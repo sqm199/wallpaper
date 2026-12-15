@@ -34,7 +34,7 @@
                         PointerEntered="Grid_PointerEntered"
                         PointerExited="Grid_PointerExited"
                         PointerPressed="Grid_PointerPressed">
-                        <!--  Hover animation, issue: Not working until layout is changed and redrawn  -->
+                        <!--  悬停动画，问题：在布局更改并重绘之前无法工作  -->
                         <!--<Interactivity:Interaction.Behaviors>
                             <Core:EventTriggerBehavior EventName="PointerEntered">
                                 <Core:ChangePropertyAction PropertyName="Background">
@@ -52,12 +52,12 @@
                             </Core:EventTriggerBehavior>
                         </Interactivity:Interaction.Behaviors>-->
 
-                        <!--  Canvas (Left, Top) not working: https://stackoverflow.com/questions/22324359/add-n-rectangles-to-canvas-with-mvvm-in-wpf  -->
-                        <!--  x:Bind have issues with null values  -->
+                        <!--  Canvas 的 (Left, Top) 不工作：https://stackoverflow.com/questions/22324359/add-n-rectangles-to-canvas-with-mvvm-in-wpf  -->
+                        <!--  x:Bind 处理 null 值时存在问题  -->
                         <Grid.RenderTransform>
                             <TranslateTransform X="{Binding NormalizedBounds.Left, Mode=OneWay}" Y="{Binding NormalizedBounds.Top, Mode=OneWay}" />
                         </Grid.RenderTransform>
-                        <!--  Information  -->
+                        <!--  信息  -->
                         <ToolTipService.ToolTip>
                             <StackPanel Spacing="5">
                                 <TextBlock Foreground="{ThemeResource SystemAccentColorLight1}">
@@ -72,7 +72,7 @@
                                 <TextBlock Text="{Binding Screen.DeviceId}" TextTrimming="CharacterEllipsis" />
                             </StackPanel>
                         </ToolTipService.ToolTip>
-                        <!--  Wallpaper preview  -->
+                        <!--  壁纸预览  -->
                         <Image
                             HorizontalAlignment="Center"
                             VerticalAlignment="Center"
@@ -84,7 +84,7 @@
                             VerticalAlignment="Center"
                             FontSize="12"
                             Text="{Binding ScreenTitle, Mode=OneWay}" />
-                        <!--  Improve label visiblity  -->
+                        <!--  提高标签可见性  -->
                         <Rectangle>
                             <Rectangle.Fill>
                                 <LinearGradientBrush StartPoint="0,1" EndPoint="0,0">
@@ -93,13 +93,13 @@
                                 </LinearGradientBrush>
                             </Rectangle.Fill>
                         </Rectangle>
-                        <!--  Improve display visibility  -->
+                        <!--  提高显示器可见性  -->
                         <Border
                             BorderBrush="{ThemeResource SystemBaseMediumColor}"
                             BorderThickness="1"
                             CornerRadius="5"
                             Opacity="0.5" />
-                        <!--  Selection  -->
+                        <!--  选择  -->
                         <Grid Visibility="{Binding IsSelected, Mode=OneWay, Converter={StaticResource VisibilityConverter}}">
                             <Border
                                 BorderBrush="{ThemeResource SystemAccentColor}"
@@ -114,7 +114,7 @@
                                 </Rectangle.Fill>
                             </Rectangle>
                         </Grid>
-                        <!--  Labels  -->
+                        <!--  标签  -->
                         <TextBlock
                             Margin="5,0,0,0"
                             FontSize="18"

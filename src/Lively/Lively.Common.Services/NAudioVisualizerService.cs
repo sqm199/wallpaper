@@ -10,7 +10,7 @@ using System.Numerics;
 
 namespace Lively.Common.Services
 {
-    //Ref: https://github.com/Quozul/Audio-Visualizer
+    //参考：https://github.com/Quozul/Audio-Visualizer
     //MIT License Copyright (c) 2019 Erwan Le Gloannec.
     public class NAudioVisualizerService : IAudioVisualizerService, IMMNotificationClient
     {
@@ -67,7 +67,7 @@ namespace Lively.Common.Services
         {
             try
             {
-                var buffer = new WaveBuffer(e.Buffer); // save the buffer in the class variable
+                var buffer = new WaveBuffer(e.Buffer); // 将缓冲区保存到类变量中
 
                 int len = buffer.FloatBuffer.Length / 8;
 
@@ -77,7 +77,7 @@ namespace Lively.Common.Services
                     values[i] = new Complex(buffer.FloatBuffer[i], 0.0);
                 Fourier.Forward(values, FourierOptions.Default);
 
-                // shift array
+                // 平移数组
                 smooth.Add(values);
                 if (smooth.Count > vertical_smoothness)
                     smooth.RemoveAt(0);
@@ -158,7 +158,7 @@ namespace Lively.Common.Services
         {
             deviceEnum?.UnregisterEndpointNotificationCallback(this);
             Stop();
-            //Calling dispose outside hangs.
+            //在外部调用 dispose 会导致挂起。
             //capture?.Dispose();
         }
 
@@ -171,7 +171,7 @@ namespace Lively.Common.Services
             }
             catch
             {
-                // device not found or unavailable
+                // 未找到设备或设备不可用
                 return null;
             }
         }

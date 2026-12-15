@@ -61,15 +61,15 @@ namespace Lively.RPC
             {
                 try
                 {
-                    // Main user interface downloads the setup.
+                    // 主用户界面负责下载安装程序。
                     var fileName = updater.LastCheckFileName;
                     var filePath = Path.Combine(Constants.CommonPaths.TempDir, fileName);
                     if (!File.Exists(filePath))
                         throw new FileNotFoundException(filePath);
 
-                    // Run setup in silent mode.
+                    // 以静默模式运行安装程序。
                     Process.Start(filePath, "/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS");
-                    // Inno installer will auto retry, waiting for application exit.
+                    // Inno 安装程序会自动重试，等待应用程序退出。
                     App.QuitApp();
                 }
                 catch (Exception ex)
@@ -104,9 +104,9 @@ namespace Lively.RPC
                 var filePath = Path.Combine(Constants.CommonPaths.TempDir, SetupFileName);
 
                 await downloader.DownloadFile(SetupUri, filePath, null, context.CancellationToken);
-                // Run setup in silent mode.
+                // 以静默模式运行安装程序。
                 Process.Start(filePath, "/SILENT /CLOSEAPPLICATIONS /RESTARTAPPLICATIONS");
-                // Inno installer will auto retry, waiting for application exit.
+                // Inno 安装程序会自动重试，等待应用程序退出。
                 App.QuitApp();
             }
             catch (Exception ex)

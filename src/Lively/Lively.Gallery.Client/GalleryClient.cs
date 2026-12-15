@@ -232,7 +232,7 @@ namespace Lively.Gallery.Client
             return result.Data;
         }
 
-        //TODO: Make it return result instead of throwing? or remove bool return?
+        //TODO: 让它返回结果而不是抛出异常？或者移除 bool 返回值？
         public async Task<bool> SubscribeToWallpaperAsync(string id)
         {
             try
@@ -297,7 +297,7 @@ namespace Lively.Gallery.Client
 
             if (requireAuth && Tokens?.AccessToken != null)
                 message.Headers.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Bearer", Tokens.AccessToken);
-            //The request message was already sent. Cannot send the same request message multiple times.
+            //请求消息已经发送过。不能多次发送同一个请求消息。
             var clone = message.Clone();
             var httpResp = await _client.SendAsync(message, option);
             var requireRefreshingTokens = !isRetry && httpResp.StatusCode == HttpStatusCode.Unauthorized;
@@ -329,7 +329,7 @@ namespace Lively.Gallery.Client
                     var isMoreToRead = true;
                     var length = httpResp.Content.Headers.ContentLength;
                     var succ = length != 0;
-                    //Some wallpapers are downloaded as single chunk, this is to show starting animation.
+                    //有些壁纸会以单个数据块下载，这样做是为了显示开始动画。
                     progressCallback.Invoke(0, 0, (float)length);
                     do
                     {

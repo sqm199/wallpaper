@@ -88,7 +88,7 @@ namespace Lively.UI.Shared.ViewModels
                 {
                     userSettings.Settings.Language = code;
                     UpdateSettingsConfigFile();
-                    // This will reload the page and vm (transient) via INavigator.
+                    // 这将通过 INavigator 重新加载页面和 vm（瞬态）。
                     i18n.SetCulture(code);
                 }
                 SetProperty(ref _selectedLanguage, value);
@@ -250,7 +250,7 @@ namespace Lively.UI.Shared.ViewModels
             bool isDestEmptyDir = false;
             if (string.Equals(newDir, userSettings.Settings.WallpaperDir, StringComparison.OrdinalIgnoreCase))
             {
-                // Refresh request.
+                // 刷新请求。
                 libraryVm.UpdateWallpaperDirectory(userSettings.Settings.WallpaperDir);
                 return;
             }
@@ -263,14 +263,14 @@ namespace Lively.UI.Shared.ViewModels
                     if (Directory.Exists(Path.Combine(parentDir, Constants.CommonPartialPaths.WallpaperInstallDir)) &&
                         Directory.Exists(Path.Combine(parentDir, Constants.CommonPartialPaths.WallpaperSettingsDir)))
                     {
-                        //User selected wrong directory, lively needs the SaveData folder also(root).
+                        //用户选择了错误的目录，lively 还需要 SaveData 文件夹（根目录）。
                         newDir = parentDir;
                     }
                 }
 
                 WallpaperDirectoryChangeOngoing = true;
                 WallpaperDirectoryChangeCommand.NotifyCanExecuteChanged();
-                //create destination directory's if not exist.
+                //如果目标目录不存在则创建。
                 Directory.CreateDirectory(Path.Combine(newDir, Constants.CommonPartialPaths.WallpaperInstallDir));
                 Directory.CreateDirectory(Path.Combine(newDir, Constants.CommonPartialPaths.WallpaperInstallTempDir));
                 Directory.CreateDirectory(Path.Combine(newDir, Constants.CommonPartialPaths.WallpaperSettingsDir));
@@ -294,7 +294,7 @@ namespace Lively.UI.Shared.ViewModels
             }
             catch (Exception)
             {
-                //TODO: log
+                //TODO: 记录日志
                 return;
             }
             finally
@@ -303,7 +303,7 @@ namespace Lively.UI.Shared.ViewModels
                 WallpaperDirectoryChangeCommand.NotifyCanExecuteChanged();
             }
 
-            //exit all running wp's immediately
+            //立即退出所有正在运行的壁纸
             await desktopCore.CloseAllWallpapers();
 
             var previousDirectory = userSettings.Settings.WallpaperDir;
@@ -314,13 +314,13 @@ namespace Lively.UI.Shared.ViewModels
 
             if (!isDestEmptyDir)
             {
-                //not deleting the root folder, what if the user selects a folder that is not used by Lively alone!
+                //不删除根文件夹，万一用户选择的文件夹并非仅供 Lively 使用呢！
                 var result1 = await FileUtil.TryDeleteDirectoryAsync(Path.Combine(previousDirectory, Constants.CommonPartialPaths.WallpaperInstallDir), 1000, 3000);
                 var result2 = await FileUtil.TryDeleteDirectoryAsync(Path.Combine(previousDirectory, Constants.CommonPartialPaths.WallpaperInstallTempDir), 0, 1000);
                 var result3 = await FileUtil.TryDeleteDirectoryAsync(Path.Combine(previousDirectory, Constants.CommonPartialPaths.WallpaperSettingsDir), 0, 1000);
                 if (!(result1 && result2 && result3))
                 {
-                    //TODO: Dialogue
+                    //TODO: 对话框
                 }
             }
         }

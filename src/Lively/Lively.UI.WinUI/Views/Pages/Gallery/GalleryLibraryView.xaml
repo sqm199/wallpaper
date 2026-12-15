@@ -135,7 +135,7 @@
                                 Text="{Binding LivelyInfo.Desc}" />
                         </StackPanel>
 
-                        <!--  Unsubscribed  -->
+                        <!--  未订阅  -->
                         <Grid
                             Grid.Row="1"
                             Grid.Column="1"
@@ -173,7 +173,7 @@
                             </Button>
                         </Grid>
 
-                        <!--  Subscribed  -->
+                        <!--  已订阅  -->
                         <Grid
                             Grid.Row="1"
                             Grid.Column="1"

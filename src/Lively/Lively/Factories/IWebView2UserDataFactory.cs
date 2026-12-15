@@ -11,35 +11,35 @@ namespace Lively.Factories
     public interface IWebView2UserDataFactory
     {
         /// <summary>
-        /// Returns the user data folder path for a WebView2 instance based on wallpaper arrangement and monitor.
+        /// 返回基于壁纸排列方式和显示器的 WebView2 实例用户数据文件夹路径。
         /// <list type="bullet">
-        /// <item><description>Per-screen: <c>PerScreen/Monitor_{index}</c></description></item>
-        /// <item><description>Span: <c>Span</c></description></item>
-        /// <item><description>Duplicate: <c>Duplicate</c></description></item>
+        /// <item><description>每屏：<c>PerScreen/Monitor_{index}</c></description></item>
+        /// <item><description>跨屏：<c>Span</c></description></item>
+        /// <item><description>复制：<c>Duplicate</c></description></item>
         /// </list>
-        /// When running as a packaged app, attempts to resolve redirected LocalCache paths
+        /// 以打包应用运行时，尝试解析重定向后的 LocalCache 路径。
         /// </summary>
         string GetUserDataFolder(WallpaperArrangement arrangement, DisplayMonitor display);
 
         /// <summary>
-        /// Returns a temporary user data folder path for WebView2.
+        /// 返回 WebView2 的临时用户数据文件夹路径。
         /// <para>
-        /// WebView2 does not currently support an in-memory cache mode
-        /// (see: https://github.com/MicrosoftEdge/WebView2Feedback/issues/3637),
-        /// so a temporary directory is used instead to store profile data.
+        /// WebView2 目前不支持内存缓存模式
+        /// （参见：https://github.com/MicrosoftEdge/WebView2Feedback/issues/3637），
+        /// 因此改为使用临时目录来存储配置文件数据。
         /// </para>
         /// <para>
-        /// The behavior depends on packaging:
+        /// 具体行为取决于打包方式：
         /// </para>
         /// <list type="bullet">
         ///   <item>
-        ///     <description>If running unpackaged: uses <see cref="Constants.CommonPaths.CefRootCacheDir"/> as the base path.</description>
+        ///     <description>非打包运行时：使用 <see cref="Constants.CommonPaths.CefRootCacheDir"/> 作为基础路径。</description>
         ///   </item>
         ///   <item>
-        ///     <description>If running packaged (MSIX): resolves the path using <see cref="PackageUtil.ValidateAndResolvePath"/>.</description>
+        ///     <description>打包（MSIX）运行时：使用 <see cref="PackageUtil.ValidateAndResolvePath"/> 解析路径。</description>
         ///   </item>
         ///   <item>
-        ///     <description>Always returns a unique folder by appending a random name.</description>
+        ///     <description>通过追加随机名称，始终返回唯一的文件夹。</description>
         ///   </item>
         /// </list>
         /// </summary>

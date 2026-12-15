@@ -3,15 +3,15 @@
 public enum WallpaperArrangement
 {
     /// <summary>
-    /// Per display
+    /// 每个显示器
     /// </summary>
     per,
     /// <summary>
-    /// Span Across All Display(s)
+    /// 跨越所有显示器
     /// </summary>
     span,
     /// <summary>
-    /// Same wp for all Display(s)
+    /// 所有显示器使用相同壁纸
     /// </summary>
     duplicate
 }

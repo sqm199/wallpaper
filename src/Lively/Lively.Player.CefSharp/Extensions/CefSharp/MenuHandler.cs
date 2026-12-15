@@ -3,13 +3,13 @@
 namespace Lively.Player.CefSharp.Extensions.CefSharp
 {
     /// <summary>
-    /// Cef right click contextmenu disable.
+    /// 禁用 Cef 右键上下文菜单。
     /// </summary>
     class MenuHandler : IContextMenuHandler
     {
         public void OnBeforeContextMenu(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, IContextMenuParams parameters, IMenuModel model)
         {
-            //Disable right-click menu, conflicting with windows desktop contextmenu.
+            //禁用右键菜单，避免与 Windows 桌面上下文菜单冲突。
             model.Clear();
         }
 

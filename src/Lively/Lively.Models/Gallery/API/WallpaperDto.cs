@@ -12,7 +12,7 @@ namespace Lively.Models.Gallery.API
         public string License { get; set; }
         public string Contact { get; set; }
         public bool IsPreviewAvailable { get; set; }
-        //Assigned in GalleryClient.cs:SearchWallpapersAsync()
+        //在 GalleryClient.cs:SearchWallpapersAsync() 中赋值
         public string Thumbnail { get; set; }
         public string Preview { get; set; }
         public WallpaperType Type { get; set; }

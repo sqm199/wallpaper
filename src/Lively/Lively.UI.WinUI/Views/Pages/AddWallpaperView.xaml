@@ -29,7 +29,7 @@
             Grid.Row="0"
             MinWidth="400"
             Background="Transparent">
-            <!--  workaround: drop don't work with empty MinWidth  -->
+            <!--  变通方案：drop 在 MinWidth 为空时不起作用  -->
             <TextBlock />
             <Rectangle
                 Margin="1"

@@ -22,7 +22,7 @@
     </Window.Resources>
 
     <Grid>
-        <!--  animated lively icon  -->
+        <!--  动态 Lively 图标  -->
         <Image
             x:Name="livelyIcon"
             Width="70"

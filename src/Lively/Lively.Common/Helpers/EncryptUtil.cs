@@ -5,10 +5,10 @@ using System.Text;
 
 namespace Lively.Common.Helpers
 {
-    //Ref: https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.protecteddata
+    //参考：https://docs.microsoft.com/en-us/dotnet/api/system.security.cryptography.protecteddata
     public static class EncryptUtil
     {
-        // Create byte array for additional entropy when using Protect method.
+        // 使用 Protect 方法时创建用于附加熵的字节数组。
         private static readonly byte[] additionalEntropy = Encoding.UTF8.GetBytes(Constants.SingleInstance.UniqueAppName);
 
         public static byte[] Protect(byte[] data) => ProtectedData.Protect(data, additionalEntropy, DataProtectionScope.CurrentUser);

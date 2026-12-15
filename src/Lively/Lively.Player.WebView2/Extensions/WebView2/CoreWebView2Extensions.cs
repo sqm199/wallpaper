@@ -19,9 +19,9 @@ namespace Lively.Player.WebView2.Extensions.WebView2
                 throw new ArgumentNullException(nameof(filePath));
 
             var fileName = Path.GetFileName(filePath);
-            // Hex format to creates valid hostname and prevent cache conflicts between folders.
-            // Append `.localhost` to trigger immediate NXDOMAIN, bypassing DNS delay in WebView2.
-            // Issue: https://github.com/MicrosoftEdge/WebView2Feedback/issues/2381
+            // 使用十六进制格式创建有效的主机名，并防止文件夹之间的缓存冲突。
+            // 追加 `.localhost` 以触发立即 NXDOMAIN，绕过 WebView2 中的 DNS 延迟。
+            // 问题：https://github.com/MicrosoftEdge/WebView2Feedback/issues/2381
             var hostName = $"{LinkUtil.GetStableHostName(filePath)}.localhost";
             var directoryPath = Path.GetDirectoryName(filePath);
             webView.CoreWebView2.SetVirtualHostNameToFolderMapping(
@@ -32,7 +32,7 @@ namespace Lively.Player.WebView2.Extensions.WebView2
             webView.CoreWebView2.Navigate($"https://{hostName}/{fileName}");
         }
 
-        // Ref: https://stackoverflow.com/questions/62835549/equivalent-of-webbrowser-invokescriptstring-object-in-webview2
+        // 参考：https://stackoverflow.com/questions/62835549/equivalent-of-webbrowser-invokescriptstring-object-in-webview2
         public static async Task<string> ExecuteScriptFunctionAsync(this WebView webView, string functionName, params object[] parameters)
         {
             var script = new StringBuilder();
@@ -50,8 +50,8 @@ namespace Lively.Player.WebView2.Extensions.WebView2
             return await webView?.ExecuteScriptAsync(script.ToString());
         }
 
-        // No official API.
-        // Ref: https://github.com/MicrosoftEdge/WebView2Feedback/issues/3348
+        // 无官方 API。
+        // 参考：https://github.com/MicrosoftEdge/WebView2Feedback/issues/3348
         public static async Task<bool> TryPauseMedia(this WebView webView)
         {
             try
@@ -66,8 +66,8 @@ namespace Lively.Player.WebView2.Extensions.WebView2
             return true;
         }
 
-        // No official API.
-        // Ref: https://github.com/MicrosoftEdge/WebView2Feedback/issues/3348
+        // 无官方 API。
+        // 参考：https://github.com/MicrosoftEdge/WebView2Feedback/issues/3348
         public static async Task<bool> TryPlayMedia(this WebView webView)
         {
             try
@@ -111,8 +111,8 @@ namespace Lively.Player.WebView2.Extensions.WebView2
         }
 
         /// <summary>
-        /// This should be called after the WebView has finished initializing (e.g. after NavigationCompleted),
-        /// otherwise the internal Chromium window may not yet exist.
+        /// 应在 WebView 完成初始化后（例如 NavigationCompleted 之后）调用此方法，
+        /// 否则内部 Chromium 窗口可能尚不存在。
         /// </summary>
         public static bool TryGetChrome_WidgetWin_0(this WebView webView, out IntPtr chrome_WidgetWin_0)
         {
@@ -122,8 +122,8 @@ namespace Lively.Player.WebView2.Extensions.WebView2
         }
 
         /// <summary>
-        /// This should be called after the WebView has finished initializing (e.g. after NavigationCompleted),
-        /// otherwise the internal Chromium window may not yet exist.
+        /// 应在 WebView 完成初始化后（例如 NavigationCompleted 之后）调用此方法，
+        /// 否则内部 Chromium 窗口可能尚不存在。
         /// </summary>
         public static bool TryGetIntermediateD3DWindow(this WebView webView, out IntPtr intermediateD3DWindow)
         {
@@ -140,8 +140,8 @@ namespace Lively.Player.WebView2.Extensions.WebView2
         }
 
         /// <summary>
-        /// This should be called after the WebView has finished initializing (e.g. after NavigationCompleted),
-        /// otherwise the internal Chromium window may not yet exist.
+        /// 应在 WebView 完成初始化后（例如 NavigationCompleted 之后）调用此方法，
+        /// 否则内部 Chromium 窗口可能尚不存在。
         /// </summary>
         public static bool TryGetCefD3DRenderingSubProcessId(this WebView webView, out int cefD3DRenderingSubProcessId)
         {

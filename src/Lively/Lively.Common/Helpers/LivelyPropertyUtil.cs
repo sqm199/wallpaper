@@ -22,7 +22,7 @@ namespace Lively.Common.Helpers
             var controls = GetControls(propertyPath);
             foreach (var control in controls.Values) 
             {
-                // Skip, user interaction only.
+                // 跳过，仅用于用户交互。
                 if (control is ButtonModel || control is LabelModel)
                     continue;
 
@@ -50,7 +50,7 @@ namespace Lively.Common.Helpers
             var controls = GetControls(propertyPath);
             foreach (var control in controls.Values)
             {
-                // Skip, user interaction only.
+                // 跳过，仅用于用户交互。
                 if (control is ButtonModel || control is LabelModel)
                     continue;
 
@@ -81,18 +81,18 @@ namespace Lively.Common.Helpers
             if (loc?.Languages is null)
                 return;
 
-            // ApplicationLanguages.PrimaryLanguageOverride is empty when not set / use system default.
+            // 未设置时 ApplicationLanguages.PrimaryLanguageOverride 为空 / 使用系统默认值。
             languageCode = string.IsNullOrEmpty(languageCode) ? CultureInfo.CurrentUICulture.Name : languageCode;
-            // Try exact match first, eg: zh-CN
+            // 先尝试精确匹配，例如：zh-CN
             if (!loc.Languages.TryGetValue(languageCode, out var lang))
             {
-                // Try base language fallback, eg: zh
+                // 尝试回退到基础语言，例如：zh
                 var baseLang = languageCode.Split('-')[0];
                 if (!loc.Languages.TryGetValue(baseLang, out lang))
                     return;
             }
 
-            // This is faster than iterating over all controls when some controls are not localized.
+            // 当部分控件未本地化时，这比遍历所有控件更快。
             foreach (var localized in lang)
             {
                 if (!controls.TryGetValue(localized.Key, out var control))
@@ -132,7 +132,7 @@ namespace Lively.Common.Helpers
 
         private static string GetFolderDropdownValue(FolderDropdownModel fd, string rootPath)
         {
-            // It is null when no item is selected or file missing.
+            // 当未选择项目或文件缺失时为 null。
             var relativeFilePath = fd.Value is null || fd.Folder is null ? null : Path.Combine(fd.Folder, fd.Value);
             var filePath =  relativeFilePath is null ? null : Path.Combine(rootPath, relativeFilePath);
             return File.Exists(filePath) ? relativeFilePath : null;

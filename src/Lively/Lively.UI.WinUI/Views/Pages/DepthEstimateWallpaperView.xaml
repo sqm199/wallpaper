@@ -43,7 +43,7 @@
             </Grid>
         </Border>
         <Border Background="{ThemeResource AcrylicBrushCustom}" CornerRadius="5" />
-        <!--  Shadow background  -->
+        <!--  阴影背景  -->
         <Grid x:Name="BackgroundGrid" />
         <Grid Visibility="{Binding IsModelExists, Converter={StaticResource VisibilityConverter}, Mode=OneWay}">
             <Grid.RowDefinitions>
@@ -51,14 +51,14 @@
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="25" />
             </Grid.RowDefinitions>
-            <!--  Center UniformToFill  -->
+            <!--  居中 UniformToFill  -->
             <Viewbox
                 Grid.Row="0"
                 Width="384"
                 Height="216"
                 Shadow="{StaticResource BackgroundGridShadow}"
                 Translation="0,0,32">
-                <!--  Sometimes do not work  -->
+                <!--  有时不起作用  -->
                 <!--<ui:Effects.Shadow>
                     <media:AttachedCardShadow Offset="4" Color="{ThemeResource SystemAltMediumColor}" />
                 </ui:Effects.Shadow>-->
@@ -82,7 +82,7 @@
                 IsIndeterminate="True"
                 Visibility="{Binding IsRunning, Converter={StaticResource VisibilityConverter}, Mode=OneWay}" />
         </Grid>
-        <!--  Crashing sometimes  -->
+        <!--  有时会崩溃  -->
         <!--<InfoBar
             Title="Download Required"
             Margin="-1.25"
@@ -104,7 +104,7 @@
                 </StackPanel>
             </InfoBar.Content>
         </InfoBar>-->
-        <!--  Model download  -->
+        <!--  模型下载  -->
         <Border
             Background="{ThemeResource SystemAltMediumColor}"
             CornerRadius="5"
@@ -136,13 +136,13 @@
             </StackPanel>
             <Button x:Uid="TitleDownload" Command="{Binding DownloadModelCommand}" />
         </StackPanel>
-        <!--  Error message  -->
+        <!--  错误消息  -->
         <StackPanel Margin="5" Visibility="{Binding ErrorText, Converter={StaticResource StringVisibilityConverter}, Mode=OneWay}">
             <TextBlock Foreground="Red" Text="{Binding ErrorText}" />
             <HyperlinkButton Content="https://github.com/rocksdanister/lively/wiki/machine-learning" NavigateUri="https://github.com/rocksdanister/lively/wiki/machine-learning" />
         </StackPanel>
 
-        <!--  ref: https://github.com/huynhsontung/Screenbox/blob/main/Screenbox/Pages/PlayerPage.xaml  -->
+        <!--  参考：https://github.com/huynhsontung/Screenbox/blob/main/Screenbox/Pages/PlayerPage.xaml  -->
         <VisualStateManager.VisualStateGroups>
             <VisualStateGroup>
                 <VisualState>

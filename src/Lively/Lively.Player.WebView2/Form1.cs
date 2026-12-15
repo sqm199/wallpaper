@@ -31,7 +31,7 @@ namespace Lively.Player.WebView2
         private bool isVideoStream = false;
         private int cefD3DRenderingSubProcessId;
 
-        private bool initializedServices = false; //delay API init till loaded page
+        private bool initializedServices = false; //延迟 API 初始化直到页面加载完成
         private IAudioVisualizerService visualizerService;
         private IHardwareUsageService hardwareUsageService;
         private INowPlayingService nowPlayingService;
@@ -45,11 +45,11 @@ namespace Lively.Player.WebView2
             {
                 startArgs = new StartArgs
                 {
-                    // .html fullpath
+                    // .html 完整路径
                     Url = "https://google.com/",
-                    //online or local(file)
+                    //在线或本地（文件）
                     Type = WebPageType.online,
-                    // LivelyProperties.json path if any
+                    // LivelyProperties.json 路径（如果有）
                     Properties = @"",
                     SysInfo = false,
                     NowPlaying = false,
@@ -101,13 +101,13 @@ namespace Lively.Player.WebView2
             (err) =>
             {
                 err.SendError(SendToParent, "Failed to initialize WebView2");
-                // Exit or display custom error page.
+                // 退出或显示自定义错误页面。
                 Environment.Exit(1);
             });
         }
 
-        // Hide from taskview and taskbar.
-        // ShowInTaskbar = true does not create TOOLWINDOW.
+        // 从任务视图和任务栏中隐藏。
+        // ShowInTaskbar = true 不会创建 TOOLWINDOW。
         protected override CreateParams CreateParams
         {
             get
@@ -125,7 +125,7 @@ namespace Lively.Player.WebView2
                 string.Join(Environment.NewLine, errs).SendError(SendToParent, "Error parsing launch arguments");
 
             // ERROR_INVALID_PARAMETER
-            // Ref: <https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
+            // 参考：<https://learn.microsoft.com/en-us/windows/win32/debug/system-error-codes--0-499->
             Environment.Exit(87);
         }
 
@@ -137,18 +137,18 @@ namespace Lively.Player.WebView2
             webView.NavigationCompleted += WebView_NavigationCompleted;
 
             var webViewStartArgs =
-                // Allow media autoplay even if not muted.
+                // 允许媒体自动播放，即使未静音。
                 "--autoplay-policy=no-user-gesture-required " +
-                // Disable SMTC.
+                // 禁用 SMTC。
                 "--disable-features=HardwareMediaKeyHandling ";
             CoreWebView2EnvironmentOptions options = new CoreWebView2EnvironmentOptions(webViewStartArgs);
-            // WebView2 does not have in-memory mode, ref: https://github.com/MicrosoftEdge/WebView2Feedback/issues/3637
-            // Custom user data folder, ref: https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder
+            // WebView2 没有内存模式，参考：https://github.com/MicrosoftEdge/WebView2Feedback/issues/3637
+            // 自定义用户数据文件夹，参考：https://docs.microsoft.com/en-us/microsoft-edge/webview2/concepts/user-data-folder
             $"Setting UserData path: {startArgs.UserDataPath}".SendLog(SendToParent);
             var env = await CoreWebView2Environment.CreateAsync(null, startArgs.UserDataPath, options);
             await webView.EnsureCoreWebView2Async(env);
 
-            // Defaults
+            // 默认值
             webView.CoreWebView2.IsMuted = startArgs.Volume == 0;
             webView.CoreWebView2.Profile.PreferredColorScheme = startArgs.Theme.GetPreferredColorScheme();
             if (startArgs.Scale != null)
@@ -156,7 +156,7 @@ namespace Lively.Player.WebView2
                 $"Attempt to set scale: {startArgs.Scale.Value}".SendLog(SendToParent);
                 try
                 {
-                    // RasterizationScale is better choice than ZoomFactor since it is not affected by system text size but not exposed in .NET, ref:
+                    // RasterizationScale 比 ZoomFactor 是更好的选择，因为它不受系统文本大小影响，但未在 .NET 中公开，参考：
                     // https://github.com/MicrosoftEdge/WebView2Feedback/issues/4775
                     // https://github.com/MicrosoftEdge/WebView2Feedback/issues/3839
                     // https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.webview2.core.corewebview2controller.rasterizationscale
@@ -164,7 +164,7 @@ namespace Lively.Player.WebView2
                     if (field?.GetValue(webView) is CoreWebView2Controller controller)
                     {
                         controller.ShouldDetectMonitorScaleChanges = false;
-                        // Bug: Initial value is always 1, ref: https://github.com/MicrosoftEdge/WebView2Feedback/issues/5329
+                        // Bug：初始值始终为 1，参考：https://github.com/MicrosoftEdge/WebView2Feedback/issues/5329
                         $"Current scale: {controller.RasterizationScale}".SendLog(SendToParent);
                         controller.RasterizationScale = startArgs.Scale.Value;
                         $"Updated scale: {controller.RasterizationScale}".SendLog(SendToParent);
@@ -182,14 +182,14 @@ namespace Lively.Player.WebView2
 
             if (!IsDebugging)
             {
-                // Don't allow contextmenu and devtools.
+                // 不允许右键菜单和开发者工具。
                 webView.CoreWebView2.Settings.AreBrowserAcceleratorKeysEnabled = false;
                 webView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
             }
 
             if (!string.IsNullOrWhiteSpace(startArgs.DebugPort) && int.TryParse(startArgs.DebugPort, out int _))
             {
-                // In WebView2 --remote-debugging-port=XXXX is not opening up a direct connection, we will just ignore port and open DevTools instead.
+                // 在 WebView2 中 --remote-debugging-port=XXXX 不会建立直接连接，我们将忽略端口并改为打开 DevTools。
                 webView.CoreWebView2.OpenDevToolsWindow();
                 webView.CoreWebView2.Settings.AreBrowserAcceleratorKeysEnabled = true;
                 webView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = true;
@@ -217,7 +217,7 @@ namespace Lively.Player.WebView2
                                 {
                                     isVideoStream = true;
                                     $"Opening yt stream: {id}".SendLog(SendToParent);
-                                    // Error 153, ref: https://github.com/rocksdanister/lively/issues/2991
+                                    // 错误 153，参考：https://github.com/rocksdanister/lively/issues/2991
                                     webView.CoreWebView2.AddWebResourceRequestedFilter("*youtube.com/*", CoreWebView2WebResourceContext.All);
                                     webView.CoreWebView2.WebResourceRequested += (s, e) =>
                                     {
@@ -254,7 +254,7 @@ namespace Lively.Player.WebView2
             this.Controls.Add(webView);
             webView.Dock = DockStyle.Fill;
 
-            // Make sure to do this after WebView control is attached to form to avoid issues.
+            // 务必在 WebView 控件附加到窗体后再执行此操作，以避免出现问题。
             SendToParent(new LivelyMessageHwnd() {
                 Hwnd = webView.Handle.ToInt32()
             });
@@ -267,8 +267,8 @@ namespace Lively.Player.WebView2
 
         private void CoreWebView2_ProcessFailed(object sender, CoreWebView2ProcessFailedEventArgs e)
         {
-            // Expected behavior: DebugActiveProcess(CEF_D3DRenderingSubProcess)
-            // Ref: https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.webview2.core.corewebview2processfailedkind
+            // 预期行为：DebugActiveProcess(CEF_D3DRenderingSubProcess)
+            // 参考：https://learn.microsoft.com/en-us/dotnet/api/microsoft.web.webview2.core.corewebview2processfailedkind
             if (isPaused && e.Reason == CoreWebView2ProcessFailedReason.Unresponsive)
                 return;
 
@@ -277,24 +277,24 @@ namespace Lively.Player.WebView2
 
         private void CoreWebView2_NewWindowRequested(object sender, CoreWebView2NewWindowRequestedEventArgs e)
         {
-            // Avoid popups.
+            // 避免弹出窗口。
             if (e.IsUserInitiated)
             {
                 e.Handled = true;
-                // Open new tab/window  hyperlink (target="_blank") in default browser.
+                // 在默认浏览器中打开新标签页/窗口超链接（target="_blank"）。
                 LinkUtil.OpenBrowser(e.Uri);
             }
         }
 
         private void CoreWebView2_DownloadStarting(object sender, CoreWebView2DownloadStartingEventArgs e)
         {
-            // Cancel user requested downloads.
+            // 取消用户请求的下载。
             e.Cancel = true;
         }
 
         private async void WebView_NavigationCompleted(object sender, CoreWebView2NavigationCompletedEventArgs e)
         {
-            // Restore default.
+            // 恢复默认值。
             webView.DefaultBackgroundColor = Color.White;
 
             if (!e.IsSuccess)
@@ -334,7 +334,7 @@ namespace Lively.Player.WebView2
                             if (isPaused)
                                 return;
 
-                            // CefSharp CanExecuteJavascriptInMainFrame equivalent in webview required?
+                            // WebView2 中是否需要 CefSharp CanExecuteJavascriptInMainFrame 的等价物？
                             this.Invoke((Action)(() =>
                             {
                                 _ = webView.ExecuteScriptFunctionAsync("livelyCurrentTrack", JsonConvert.SerializeObject(e, Formatting.Indented));
@@ -360,7 +360,7 @@ namespace Lively.Player.WebView2
                             if (isPaused)
                                 return;
 
-                            // CefSharp CanExecuteJavascriptInMainFrame equivalent in webview required?
+                            // WebView2 中是否需要 CefSharp CanExecuteJavascriptInMainFrame 的等价物？
                             this.Invoke((Action)(() =>
                             {
                                 _ = webView.ExecuteScriptFunctionAsync("livelySystemInformation", JsonConvert.SerializeObject(e, Formatting.Indented));
@@ -380,7 +380,7 @@ namespace Lively.Player.WebView2
                             if (isPaused)
                                 return;
 
-                            //TODO: CefSharp CanExecuteJavascriptInMainFrame equivalent in webview
+                            //TODO：WebView2 中需要 CefSharp CanExecuteJavascriptInMainFrame 的等价物
                             this.Invoke((Action)(() =>
                             {
                                 _ = webView.ExecuteScriptFunctionAsync("livelyAudioListener", e);
@@ -394,8 +394,8 @@ namespace Lively.Player.WebView2
         }
 
         /// <summary>
-        /// Resumes the suspended CEF Direct3D rendering subprocess by detaching the debugger.
-        /// Must be called on the same thread that previously attached, since debugger state is thread-specific.
+        /// 通过分离调试器来恢复已挂起的 CEF Direct3D 渲染子进程。
+        /// 必须在之前附加调试器的同一线程上调用，因为调试器状态是线程相关的。
         /// </summary>
         private void ResumeRenderingSubProcess()
         {
@@ -406,17 +406,17 @@ namespace Lively.Player.WebView2
         }
 
         /// <summary>
-        /// Suspends the CEF Direct3D rendering subprocess by attaching a debugger.
-        /// Must be called on the same thread to ensure proper detachment later.
+        /// 通过附加调试器来挂起 CEF Direct3D 渲染子进程。
+        /// 必须在同一线程上调用，以确保之后能够正确分离。
         /// </summary>
         private void SuspendRenderingSubProcess()
         {
-            // The "System Idle Process" is given process ID 0, Kernel is 1.
+            // "System Idle Process" 的进程 ID 为 0，Kernel 为 1。
             if (cefD3DRenderingSubProcessId == 0)
                 return;
 
-            // DebugSetProcessKillOnExit by default is TRUE.
-            // Ref: https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit
+            // DebugSetProcessKillOnExit 默认为 TRUE。
+            // 参考：https://learn.microsoft.com/en-us/windows/win32/api/winbase/nf-winbase-debugsetprocesskillonexit
             _ = NativeMethods.DebugActiveProcess((uint)cefD3DRenderingSubProcessId);
         }
 
@@ -433,14 +433,14 @@ namespace Lively.Player.WebView2
                 {
                     while (true)
                     {
-                        // Since UTF8 is backward compatible, will work without this reader for non unicode characters.
+                        // 由于 UTF8 向后兼容，对于非 Unicode 字符，没有此读取器也能正常工作。
                         string text = await reader.ReadLineAsync();
                         if (startArgs.VerboseLog)
                             Console.WriteLine(text);
 
                         if (string.IsNullOrEmpty(text))
                         {
-                            // When the redirected stream is closed, a null line is sent to the event handler. 
+                            // 当重定向流关闭时，会向事件处理程序发送一个空行。 
                             break;
                         }
                         else
@@ -451,8 +451,8 @@ namespace Lively.Player.WebView2
                                 if (obj.Type == MessageType.cmd_close)
                                     break;
 
-                                // Ensure all processing is on the same thread.
-                                // Some WebView2 calls require UI thread.
+                                // 确保所有处理都在同一线程上进行。
+                                // 某些 WebView2 调用需要 UI 线程。
                                 this.Invoke((Action)(async () =>
                                 {
                                     try
@@ -489,7 +489,7 @@ namespace Lively.Player.WebView2
             switch (obj.Type)
             {
                 case MessageType.cmd_reload:
-                    // ConnectionAborted issue.
+                    // ConnectionAborted 问题。
                     //try
                     //{
                     //    webView?.Reload();
@@ -574,7 +574,7 @@ namespace Lively.Player.WebView2
                     await webView.ExecuteScriptFunctionAsync("livelyCurrentTrack", JsonConvert.SerializeObject(((LivelySystemNowPlaying)obj).Info, Formatting.Indented));
                     break;
                 case MessageType.cmd_close:
-                    // Handle on caller
+                    // 由调用方处理
                     break;
             }
         }

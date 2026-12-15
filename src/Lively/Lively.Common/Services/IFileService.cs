@@ -7,16 +7,16 @@ namespace Lively.Common.Services
     public interface IFileService
     {
         /// <summary>
-        /// Prompts the user to pick one or more files with optional filtering by file type.
+        /// 提示用户选择一个或多个文件，可按文件类型进行可选筛选。
         /// </summary>
         /// <param name="filters">
-        /// A collection of file type filters. Each filter is a tuple containing:
-        /// - <c>label</c>: A string describing the file type.
-        /// - <c>extensions</c>: An array of file extensions.
-        /// 
-        /// Example: <c>[("Pictures", new[] { ".jpeg", ".jpg", ".png", ".gif" })]</c>
+        /// 文件类型筛选器的集合。每个筛选器是一个元组，包含：
+        /// - <c>label</c>：描述文件类型的字符串。
+        /// - <c>extensions</c>：文件扩展名数组。
+        ///
+        /// 示例：<c>[("Pictures", new[] { ".jpeg", ".jpg", ".png", ".gif" })]</c>
         /// </param>
-        /// <param name="multipleFile">Whether multiple files can be selected. Defaults to <c>false</c>.</param>
+        /// <param name="multipleFile">是否可以选择多个文件。默认值为 <c>false</c>。</param>
         public Task<IReadOnlyList<string>> PickFileAsync(IEnumerable<(string label, string[] extensions)> filters, bool multipleFile = false);
 
         public Task<IReadOnlyList<string>> PickFileAsync(WallpaperType type, bool multipleFile = false);

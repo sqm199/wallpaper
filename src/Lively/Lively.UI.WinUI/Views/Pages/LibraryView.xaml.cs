@@ -81,7 +81,7 @@ namespace Lively.UI.WinUI.Views.Pages
                     await dialogService.ShowCustomiseWallpaperDialogAsync(obj);
                     break;
                 case "editWallpaper":
-                    // Show and confirm project structure for wallpapers that can be outside wallpaper directory and contain multiple files.
+                    // 对于可能位于壁纸目录之外且包含多个文件的壁纸，显示并确认项目结构。
                     if (obj.LivelyInfo.IsAbsolutePath
                         && obj.LivelyInfo.Type.IsDirectoryProject()
                         && !await dialogService.ShowWallpaperProjectDirectoryDialogAsync(Path.GetDirectoryName(obj.FilePath)))

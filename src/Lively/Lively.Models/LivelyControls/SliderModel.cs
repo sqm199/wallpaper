@@ -17,7 +17,7 @@ namespace Lively.Models.LivelyControls
         [JsonProperty("value")]
         public double Value { get; set; }
 
-        // Default value 1, otherwise if missing it will be 0 and crash on moving slider.
+        // 默认值为 1，否则如果缺失将为 0，并在移动滑块时崩溃。
         [JsonProperty("step")]
         public double Step { get; set; } = 1f;
 

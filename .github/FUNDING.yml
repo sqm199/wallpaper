@@ -1,11 +1,11 @@
-# These are supported funding model platforms
+# 以下是受支持的资助平台
 
-github: # Replace with up to 4 GitHub Sponsors-enabled usernames e.g., [user1, user2]
-open_collective: # Replace with a single Open Collective username
-ko_fi: # Replace with kofi username
-tidelift: # Replace with a single Tidelift platform-name/package-name e.g., npm/babel
-community_bridge: # Replace with a single Community Bridge project-name e.g., cloud-foundry
-liberapay: # Replace with a single Liberapay username
-issuehunt: # Replace with a single IssueHunt username
-otechie: # Replace with a single Otechie username
-custom: # Replace with up to 4 custom sponsorship URLs e.g., ['link1', 'link2']
+github: # 替换为最多 4 个启用了 GitHub Sponsors 的用户名，例如 [user1, user2]
+open_collective: # 替换为单个 Open Collective 用户名
+ko_fi: # 替换为 kofi 用户名
+tidelift: # 替换为单个 Tidelift 平台名称/包名称，例如 npm/babel
+community_bridge: # 替换为单个 Community Bridge 项目名称，例如 cloud-foundry
+liberapay: # 替换为单个 Liberapay 用户名
+issuehunt: # 替换为单个 IssueHunt 用户名
+otechie: # 替换为单个 Otechie 用户名
+custom: # 替换为最多 4 个自定义赞助 URL，例如 ['link1', 'link2']

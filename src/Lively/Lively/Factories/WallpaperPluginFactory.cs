@@ -73,7 +73,7 @@ namespace Lively.Factories
                     }
                     break;
                 case WallpaperType.video:
-                    //How many videoplayers you need? Yes.
+                    //你需要多少个视频播放器？是的。
                     switch (userSettings.Settings.VideoPlayer)
                     {
                         case LivelyMediaPlayer.wmf:
@@ -216,7 +216,7 @@ namespace Lively.Factories
             if (isWindowed || !displayManager.IsMultiScreen())
                 return null;
 
-            // When running as child of WorkerW/Progman, the WebView2 surface does not pick up the correct DPI. 
+            // 当作为 WorkerW/Progman 的子窗口运行时，WebView2 表面无法获取正确的 DPI。 
             return DpiUtil.TryGetDisplayScale(display.HMonitor, out double targetScale) ? targetScale : null;
         }
 

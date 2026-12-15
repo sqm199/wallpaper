@@ -1,7 +1,7 @@
 ﻿namespace Lively.Models.Enums;
 
 /// <summary>
-/// Combines with <see cref="AppTheme"/>
+/// 与 <see cref="AppTheme"/> 结合使用
 /// </summary>
 public enum AppThemeBackground
 {

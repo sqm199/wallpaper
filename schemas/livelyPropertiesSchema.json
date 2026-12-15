@@ -1,15 +1,15 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema",
-  "title": "JSON schema for Lively Wallpaper LivelyProperties.json files",
+  "title": "Lively Wallpaper LivelyProperties.json 文件的 JSON 架构",
   "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#lively-properties",
   "type": "object",
   "additionalProperties": {
     "type": "object",
-    "title": "Setting",
+    "title": "设置",
     "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#controls",
     "properties": {
       "type": {
-        "title": "Setting Type",
+        "title": "设置类型",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#controls",
         "enum": [
           "slider",
@@ -27,7 +27,7 @@
     "oneOf": [
       {
         "type": "object",
-        "title": "Slider",
+        "title": "滑块",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#slider",
         "properties": {
           "type": {
@@ -35,28 +35,28 @@
           },
           "value": {
             "type": "number",
-            "title": "Value",
-            "description": "The default slider value."
+            "title": "值",
+            "description": "滑块的默认值。"
           },
           "text": {
             "type": "string",
-            "title": "Text",
-            "description": "The slider title."
+            "title": "文本",
+            "description": "滑块标题。"
           },
           "max": {
             "type": "number",
-            "title": "Max",
-            "description": "The maximum slider value."
+            "title": "最大值",
+            "description": "滑块的最大值。"
           },
           "min": {
             "type": "number",
-            "title": "Min",
-            "description": "The minimum slider value."
+            "title": "最小值",
+            "description": "滑块的最小值。"
           },
           "step": {
             "type": "number",
-            "title": "Step",
-            "description": "The precision used when selecting a value with the slider."
+            "title": "步长",
+            "description": "使用滑块选择值时的精度。"
           }
         },
         "required": ["text", "max", "min", "step"],
@@ -64,7 +64,7 @@
       },
       {
         "type": "object",
-        "title": "Text Box",
+        "title": "文本框",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#textbox",
         "properties": {
           "type": {
@@ -72,13 +72,13 @@
           },
           "value": {
             "type": "string",
-            "title": "Value",
-            "description": "The default text box text."
+            "title": "值",
+            "description": "文本框的默认文本。"
           },
           "text": {
             "type": "string",
-            "title": "Text",
-            "description": "The text box title."
+            "title": "文本",
+            "description": "文本框标题。"
           }
         },
         "required": ["text"],
@@ -86,7 +86,7 @@
       },
       {
         "type": "object",
-        "title": "Dropdown",
+        "title": "下拉列表",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#dropdown",
         "properties": {
           "type": {
@@ -94,18 +94,18 @@
           },
           "value": {
             "type": "integer",
-            "title": "Value",
-            "description": "The default item index, starting at 0."
+            "title": "值",
+            "description": "默认项索引，从 0 开始。"
           },
           "text": {
             "type": "string",
-            "title": "Text",
-            "description": "The dropdown title."
+            "title": "文本",
+            "description": "下拉列表标题。"
           },
           "items": {
             "type": "array",
-            "title": "Items",
-            "description": "An array of labels for the dropdown."
+            "title": "项目",
+            "description": "下拉列表标签的数组。"
           }
         },
         "required": ["text", "items"],
@@ -113,7 +113,7 @@
       },
       {
         "type": "object",
-        "title": "Folder Dropdown",
+        "title": "文件夹下拉列表",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#folder-dropdown",
         "properties": {
           "type": {
@@ -121,23 +121,23 @@
           },
           "value": {
             "type": "string",
-            "title": "Value",
-            "description": "The default file."
+            "title": "值",
+            "description": "默认文件。"
           },
           "text": {
             "type": "string",
-            "title": "Text",
-            "description": "The dropdown title."
+            "title": "文本",
+            "description": "下拉列表标题。"
           },
           "filter": {
             "type": "string",
-            "title": "Filter",
-            "description": "Defines a filter of files to include (e.g. \"*.jpg|*.png\")."
+            "title": "筛选器",
+            "description": "定义要包含的文件筛选器（例如 \"*.jpg|*.png\"）。"
           },
           "folder": {
             "type": "string",
-            "title": "Folder",
-            "description": "The default folder. Only works for directory within parent html file."
+            "title": "文件夹",
+            "description": "默认文件夹。仅对父级 HTML 文件内的目录有效。"
           }
         },
         "required": ["text", "filter", "folder"],
@@ -145,7 +145,7 @@
       },
       {
         "type": "object",
-        "title": "Button",
+        "title": "按钮",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#button",
         "properties": {
           "type": {
@@ -153,13 +153,13 @@
           },
           "value": {
             "type": "string",
-            "title": "Value",
-            "description": "The button label."
+            "title": "值",
+            "description": "按钮标签。"
           },
           "text": {
             "type": "string",
-            "title": "Text",
-            "description": "The button title."
+            "title": "文本",
+            "description": "按钮标题。"
           }
         },
         "required": ["text"],
@@ -167,7 +167,7 @@
       },
       {
         "type": "object",
-        "title": "Label",
+        "title": "标签",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#label",
         "properties": {
           "type": {
@@ -175,15 +175,15 @@
           },
           "value": {
             "type": "string",
-            "title": "Value",
-            "description": "The label text."
+            "title": "值",
+            "description": "标签文本。"
           }
         },
         "additionalProperties": false
       },
       {
         "type": "object",
-        "title": "Color Picker",
+        "title": "颜色选择器",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#color-picker",
         "properties": {
           "type": {
@@ -191,13 +191,13 @@
           },
           "value": {
             "type": "string",
-            "title": "Value",
-            "description": "The default hex color string (e.g. \"#C0C0C0\")."
+            "title": "值",
+            "description": "默认十六进制颜色字符串（例如 \"#C0C0C0\"）。"
           },
           "text": {
             "type": "string",
-            "title": "Text",
-            "description": "The color picker title."
+            "title": "文本",
+            "description": "颜色选择器标题。"
           }
         },
         "required": ["text"],
@@ -205,7 +205,7 @@
       },
       {
         "type": "object",
-        "title": "Check Box",
+        "title": "复选框",
         "description": "https://github.com/rocksdanister/lively/wiki/Web-Guide-IV-:-Interaction#checkbox",
         "properties": {
           "type": {
@@ -213,11 +213,11 @@
           },
           "text": {
             "type": "string",
-            "description": "The check box title."
+            "description": "复选框标题。"
           },
           "value": {
             "type": "boolean",
-            "description": "The default check box state."
+            "description": "复选框的默认状态。"
           }
         },
         "required": ["text"],

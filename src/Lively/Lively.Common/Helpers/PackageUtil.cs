@@ -48,11 +48,11 @@ public static class PackageUtil
     }
 
     /// <summary>
-    /// Resolves the real filesystem path for the given <paramref name="path"/>.
-    /// - In unpackaged (non-MSIX) mode: simply checks if the file or directory exists and returns the same path, 
-    ///   otherwise throws <see cref="FileNotFoundException"/>.
-    /// - In packaged (MSIX) mode: resolves the virtualized path. If both the virtualized and the real path exist, 
-    ///   the result depends on what <c>GetFinalPathNameByHandle</c> returns.
+    /// 解析给定 <paramref name="path"/> 的真实文件系统路径。
+    /// - 在非打包（非 MSIX）模式下：仅检查文件或目录是否存在，若存在则返回相同路径，
+    ///   否则抛出 <see cref="FileNotFoundException"/>。
+    /// - 在打包（MSIX）模式下：解析虚拟化路径。如果虚拟化路径和真实路径都存在，
+    ///   结果取决于 <c>GetFinalPathNameByHandle</c> 的返回值。
     /// </summary>
     public static string ValidateAndResolvePath(string path)
     {
@@ -64,8 +64,8 @@ public static class PackageUtil
             throw new FileNotFoundException();
         }
 
-        // Caller must have <longPathAware>true in the manifest; otherwise prepend @"\\?\"
-        // True by default on .NET Core 5+.
+        // 调用方必须在清单中设置 <longPathAware>true；否则需要在路径前添加 @"\\?\"
+        // 在 .NET Core 5+ 中默认如此。
         using var handle = NativeMethods.CreateFile(path,
             FILE_READ_EA,
             FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE,
@@ -97,7 +97,7 @@ public static class PackageUtil
         if (result == 0)
             throw new Win32Exception(Marshal.GetLastWin32Error());
 
-        // if buffer was too small, retry with exact size
+        // 如果缓冲区太小，则按精确大小重试
         if (result > sb.Capacity)
         {
             sb.Capacity = (int)result;
@@ -106,7 +106,7 @@ public static class PackageUtil
                 throw new Win32Exception(Marshal.GetLastWin32Error());
         }
 
-        // Windows prepends "\\?\" to long paths.
+        // Windows 会在长路径前添加 "\\?\"。
         var prefix = @"\\?\";
         var finalPath = sb.ToString();
         return finalPath.StartsWith(prefix) ? finalPath.Substring(prefix.Length) : finalPath;

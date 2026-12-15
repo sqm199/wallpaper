@@ -81,7 +81,7 @@ namespace Lively.UI.Shared.ViewModels
             galleryClient.LoggedIn += GalleryClient_LoggedIn;
             i18n.CultureChanged += I18n_CultureChanged;
 
-            // For SelectedItem: OpenHomeCommand() in NavigationView.Loaded since INavigator.Frame needs to be initialized.
+            // 用于设置 SelectedItem：在 NavigationView.Loaded 中调用 OpenHomeCommand()，因为 INavigator.Frame 需要先初始化。
             MenuItems = new(GetPages());
             WallpaperCount = desktopCore.Wallpapers.Count;
             IsUpdatedNotify = userSettings.Settings.IsUpdatedNotify;
@@ -234,14 +234,14 @@ namespace Lively.UI.Shared.ViewModels
         {
             _ = dispatcher.TryEnqueue(() =>
             {
-                // Update active wallpaper status
+                // 更新活动壁纸状态
                 WallpaperCount = desktopCore.Wallpapers.Count;
 
-                // Update theme if require
+                // 如果需要则更新主题
                 if (userSettings.Settings.ApplicationThemeBackground == Models.Enums.AppThemeBackground.dynamic)
                     _ = SetAppTheme(userSettings.Settings.ApplicationThemeBackground);
 
-                // Show TeachingTip once
+                // 仅显示一次 TeachingTip
                 if (!userSettings.Settings.ControlPanelOpened)
                 {
                     IsControlPanelTeachingTipOpen = true;
@@ -253,7 +253,7 @@ namespace Lively.UI.Shared.ViewModels
 
         private void Navigator_ContentPageChanged(object sender, Models.Enums.ContentPageType e)
         {
-            // Update state
+            // 更新状态
             IsSettingsPage = e switch
             {
                 ContentPageType.library => false,
@@ -266,7 +266,7 @@ namespace Lively.UI.Shared.ViewModels
                 ContentPageType.settingsScreensaver => true,
                 _ => throw new NotImplementedException(),
             };
-            // Update selection UI if navigation is called by code.
+            // 如果导航由代码调用，则更新选中 UI。
             if (SelectedMenuItem == null || SelectedMenuItem.PageType != e)
                 SelectedMenuItem = MenuItems.FirstOrDefault(x => x.PageType == e);
         }
@@ -534,7 +534,7 @@ namespace Lively.UI.Shared.ViewModels
             dispatcher.TryEnqueue(() =>
             {
                 IsLoggedIn = false;
-                // Close authorized flyout.
+                // 关闭已授权的浮出控件。
             });
         }
 
@@ -554,7 +554,7 @@ namespace Lively.UI.Shared.ViewModels
         private void GalleryAuth()
         {
             navigator.NavigateTo(ContentPageType.gallery);
-            // Close unauthorized flyout.
+            // 关闭未授权的浮出控件。
         }
 
         [RelayCommand]
@@ -566,7 +566,7 @@ namespace Lively.UI.Shared.ViewModels
         [RelayCommand]
         private async Task GalleryEditProfile()
         {
-            // Close authorized flyout.
+            // 关闭已授权的浮出控件。
             await dialogService.ShowGalleryEditProfileDialogAsync();
         }
 

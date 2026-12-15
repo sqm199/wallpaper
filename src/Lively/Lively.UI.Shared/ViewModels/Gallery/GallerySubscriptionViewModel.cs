@@ -72,7 +72,7 @@ namespace Lively.UI.Shared.ViewModels
                     }
                     else
                     {
-                        //Gallerymay did not fetched the item yet
+                        //Gallery 可能尚未获取该条目
                         var wpDto = await galleryClient.GetWallpaperInfoAsync(id);
                         Wallpapers.Add(new GalleryModel(wpDto, libraryVm.LibraryItems.Any(x => id == x.LivelyInfo.Id)));
                     }
@@ -154,7 +154,7 @@ namespace Lively.UI.Shared.ViewModels
         public RelayCommand<GalleryModel> DownloadCommand =>
             _downloadCommand ??= new RelayCommand<GalleryModel>(async (obj) => {
                 obj.IsDownloading = true;
-                var item = galleryVm.Wallpapers.FirstOrDefault(x => x.LivelyInfo.Id == obj.LivelyInfo.Id); //cached preview
+                var item = galleryVm.Wallpapers.FirstOrDefault(x => x.LivelyInfo.Id == obj.LivelyInfo.Id); //缓存的预览
                 await libraryVm.AddWallpaperGallery(item ?? obj);
             });
 

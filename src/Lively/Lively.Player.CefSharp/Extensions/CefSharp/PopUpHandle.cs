@@ -21,7 +21,7 @@ namespace Lively.Player.CefSharp.Extensions.CefSharp
 
         public bool OnBeforePopup(IWebBrowser chromiumWebBrowser, IBrowser browser, IFrame frame, string targetUrl, string targetFrameName, WindowOpenDisposition targetDisposition, bool userGesture, IPopupFeatures popupFeatures, IWindowInfo windowInfo, IBrowserSettings browserSettings, ref bool noJavascriptAccess, out IWebBrowser newBrowser)
         {
-            //load hyperlinks on the same instance.
+            //在同一实例中加载超链接。
             browser.MainFrame.LoadUrl(targetUrl);
             newBrowser = null;
             return true;

@@ -17,9 +17,9 @@ namespace Lively.UI.WinUI.UserControls
     {
         public ColorPicker ColorPicker => colorPicker;
 
-        // Using #RRGGBB representation, converter is used to remove alpha from the control.
-        // Issue: DependencyProperty changed event fires when value is unchanged for (non-primitive) value types like Color.
-        // Ref: https://github.com/microsoft/microsoft-ui-xaml/issues/1735
+        // 使用 #RRGGBB 表示法，转换器用于从控件中移除 alpha 通道。
+        // 问题：对于 Color 等（非基元）值类型，即使值未改变，DependencyProperty 的 changed 事件也会触发。
+        // 参考：https://github.com/microsoft/microsoft-ui-xaml/issues/1735
         public string SelectedColor
         {
             get { return (string)GetValue(SelectedColorProperty); }
@@ -71,14 +71,14 @@ namespace Lively.UI.WinUI.UserControls
                 this.DispatcherQueue.TryEnqueue(() =>
                 {
                     var color = (Color)window.SelectedColor;
-                    // Note: Since x:Load is used, ColorPicker may not be available.
+                    // 注意：由于使用了 x:Load，ColorPicker 可能不可用。
                     SelectedColor = color.ToHex();
                 });
             };
         }
 
-        // Workaround: Crashing at times when opening flyout
-        // Ref: https://github.com/microsoft/microsoft-ui-xaml/issues/8412
+        // 变通方案：打开浮出控件时偶尔会崩溃
+        // 参考：https://github.com/microsoft/microsoft-ui-xaml/issues/8412
         private void Flyout_Opened(object sender, object e)
         {
             this.DispatcherQueue.TryEnqueue(() =>

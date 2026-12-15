@@ -6,13 +6,13 @@ using Microsoft.UI.Xaml.Media;
 using System;
 using WinUIEx;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+// 如需详细了解 WinUI、WinUI 项目结构以及项目模板，
+// 请参阅：http://aka.ms/winui-project-info。
 
 namespace Lively.UI.WinUI.Views.LivelyProperty
 {
     /// <summary>
-    /// An empty window that can be used on its own or navigated to within a Frame.
+    /// 一个空窗口，可单独使用，也可导航到 Frame 中。
     /// </summary>
     public sealed partial class LivelyPropertiesTray : WindowEx
     {
@@ -22,7 +22,7 @@ namespace Lively.UI.WinUI.Views.LivelyProperty
             this.SystemBackdrop = new MicaBackdrop();
             this.SetTitleBarBackgroundColors(((SolidColorBrush)App.Current.Resources["SystemControlBackgroundChromeMediumLowBrush"]).Color);
 
-            //Position primary screen bottom-right
+            //将位置设为主屏幕右下角
             var display = App.Services.GetRequiredService<IDisplayManagerClient>().PrimaryMonitor;
             if (display is not null)
             {

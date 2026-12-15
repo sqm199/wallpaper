@@ -3,31 +3,31 @@
 public enum TaskbarTheme
 {
     /// <summary>
-    /// System default theme.
+    /// 系统默认主题。
     /// </summary>
     none,
     /// <summary>
-    /// Fully transparent taskbar.
+    /// 完全透明的任务栏。
     /// </summary>
     clear,
     /// <summary>
-    /// Blurred taskbar effect.
+    /// 模糊任务栏效果。
     /// </summary>
     blur,
     /// <summary>
-    /// Fluent design theme for the taskbar.
+    /// 任务栏的 Fluent 设计主题。
     /// </summary>
     fluent,
     /// <summary>
-    /// User-defined color for the taskbar.
+    /// 用户为任务栏自定义的颜色。
     /// </summary>
     color,
     /// <summary>
-    /// Average color of the live wallpaper applied to the taskbar.
+    /// 将动态壁纸的平均颜色应用于任务栏。
     /// </summary>
     wallpaper,
     /// <summary>
-    /// Fluent style using the average color of the live wallpaper.
+    /// 使用动态壁纸平均颜色的 Fluent 风格。
     /// </summary>
     wallpaperFluent,
 }

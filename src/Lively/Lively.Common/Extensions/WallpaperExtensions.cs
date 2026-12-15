@@ -17,7 +17,7 @@ namespace Lively.Common.Extensions
             type == WallpaperType.unity || type == WallpaperType.unityaudio || type == WallpaperType.app || type == WallpaperType.godot || type == WallpaperType.bizhawk;
 
         /// <summary>
-        /// Picture, gif and other non dynamic format
+        /// 图片、gif 及其他非动态格式
         /// </summary>
         public static bool IsMediaWallpaper(this WallpaperType type) => 
             IsVideoWallpaper(type) || type == WallpaperType.gif || type == WallpaperType.picture;
@@ -26,7 +26,7 @@ namespace Lively.Common.Extensions
              IsWebWallpaper(type) && !IsOnlineWallpaper(type);
 
         /// <summary>
-        /// Determines if the wallpaper type uses a directory-based structure, meaning it may include multiple files and subdirectories.
+        /// 确定壁纸类型是否使用基于目录的结构，即可能包含多个文件和子目录。
         /// </summary>
         public static bool IsDirectoryProject(this WallpaperType type) =>
             IsApplicationWallpaper(type) || IsLocalWebWallpaper(type);

@@ -65,7 +65,7 @@ namespace Lively.UI.Shared.ViewModels
             WebDebuggingPort = userSettings.Settings.WebDebugPort;
             IsWebDebuggingEnabled = !string.IsNullOrEmpty(WebDebuggingPort);
             CefDiskCache = userSettings.Settings.CefDiskCache;
-            // AudioDevices is populated only when IsShowAudioDevices is true for better UX.
+            // 仅当 IsShowAudioDevices 为 true 时才填充 AudioDevices，以获得更好的用户体验。
         }
 
         private bool _isDesktopAutoWallpaper;
@@ -186,7 +186,7 @@ namespace Lively.UI.Shared.ViewModels
                 {
                     userSettings.Settings.VideoPlayerHwAccel = value;
                     UpdateSettingsConfigFile();
-                    //if mpv player is also set as gif player..
+                    //如果 mpv 播放器也被设为 gif 播放器..
                     _ = WallpaperRestart([WallpaperType.video, WallpaperType.videostream, WallpaperType.gif]);
                 }
                 SetProperty(ref _videoPlayerHWDecode, value);
@@ -266,9 +266,9 @@ namespace Lively.UI.Shared.ViewModels
 
                 if (await WebViewUtil.InstallWebView2(downloader))
                 {
-                    // Restart wallpaper
+                    // 重启壁纸
                     _ = WallpaperRestart([WallpaperType.web, WallpaperType.webaudio, WallpaperType.url, WallpaperType.videostream]);
-                    // Restart to reload WebView2 (Update changelog page.)
+                    // 重启以重新加载 WebView2（更新更新日志页面。）
                     _ = commandsClient.RestartUI();
                 }
                 else
@@ -411,7 +411,7 @@ namespace Lively.UI.Shared.ViewModels
                 IsMusicSettingsChanged = true;
                 UpdateAppMusicExclusionRule();
             }
-            catch { /* Failed to parse program information, ignore. */ }
+            catch { /* 解析程序信息失败，忽略。 */ }
         }
 
         [RelayCommand(CanExecute = nameof(CanRemoveAppRule))]
@@ -443,7 +443,7 @@ namespace Lively.UI.Shared.ViewModels
                 if (File.Exists(Constants.CommonPaths.MusicAppExclusionRulesPath))
                     return JsonStorage<List<AppMusicExclusionRuleModel>>.LoadData(Constants.CommonPaths.MusicAppExclusionRulesPath);
             }
-            catch { /* Ignore */ }
+            catch { /* 忽略 */ }
             return [];
         }
 
@@ -458,11 +458,11 @@ namespace Lively.UI.Shared.ViewModels
         {
             return mp switch
             {
-                LivelyMediaPlayer.libvlc => false, //depreciated
-                LivelyMediaPlayer.libmpv => false, //depreciated
+                LivelyMediaPlayer.libvlc => false, //已弃用
+                LivelyMediaPlayer.libmpv => false, //已弃用
                 LivelyMediaPlayer.wmf => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.WmfPath)),
                 LivelyMediaPlayer.libvlcExt => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),
-                LivelyMediaPlayer.libmpvExt => false, //depreciated
+                LivelyMediaPlayer.libmpvExt => false, //已弃用
                 LivelyMediaPlayer.mpv => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
                 LivelyMediaPlayer.vlc => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.VlcPath)),
                 _ => false,
@@ -473,7 +473,7 @@ namespace Lively.UI.Shared.ViewModels
         {
             return gp switch
             {
-                LivelyGifPlayer.win10Img => false, //xaml island
+                LivelyGifPlayer.win10Img => false, //xaml 岛
                 LivelyGifPlayer.libmpvExt => false,
                 LivelyGifPlayer.mpv => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.MpvPath)),
                 LivelyGifPlayer.libvlcExt => File.Exists(Path.Combine(desktopCore.BaseDirectory, Constants.PlayerPartialPaths.LibVlcPath)),

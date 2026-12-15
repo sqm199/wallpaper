@@ -10,7 +10,7 @@ namespace Lively.UI.WinUI.Services
 
         public DispatcherService()
         {
-            // MainWindow dispatcher may not be ready yet, creating our own instead.
+            // MainWindow 调度器可能尚未就绪，因此改为创建我们自己的调度器。
             dispatcherQueue = DispatcherQueue.GetForCurrentThread() ?? DispatcherQueueController.CreateOnCurrentThread().DispatcherQueue;
         }
 

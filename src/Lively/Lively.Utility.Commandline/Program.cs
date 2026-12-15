@@ -35,7 +35,7 @@ namespace Lively.Utility.Commandline
             }
         }
 
-        //Empty just for initializing CommandlineParser --help docs
+        //空实现，仅用于初始化 CommandlineParser 的 --help 文档
         private static object RunAppOptions(AppOptions opts)
         {
             return 0;

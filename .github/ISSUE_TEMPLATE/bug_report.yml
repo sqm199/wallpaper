@@ -1,5 +1,5 @@
-name: Bug report
-description: Create a report to help us improve
+name: 错误报告
+description: 创建报告以帮助我们改进
 labels: [bug]
 assignees: []
 
@@ -7,56 +7,56 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Please read before proceeding:**
-        1. Issue may be deleted if it is not following the template.
-        2. Only post one issue per bug report.
-        3. Try not to make duplicate issues — search before posting.
-        4. Add a title that clearly describes the issue.
-        5. Check the wiki to see if your question is already answered:
+        **继续之前请阅读：**
+        1. 如果不符合模板，问题可能会被删除。
+        2. 每个错误报告只提交一个问题。
+        3. 尽量不要提交重复问题——发布前请先搜索。
+        4. 添加能清楚描述问题的标题。
+        5. 查看 wiki，看看你的问题是否已有答案：
            https://github.com/rocksdanister/lively/wiki/Common-Problems
 
   - type: textarea
     id: description
     attributes:
-      label: Describe the bug
-      description: A clear and concise description of what the bug is.
-      placeholder: Describe the bug here
+      label: 描述该错误
+      description: 对错误内容进行清晰、简洁的描述。
+      placeholder: 在此描述该错误
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
-      description: Step-by-step instructions to reproduce the behavior.
+      label: 复现步骤
+      description: 逐步说明如何复现该行为。
       placeholder: |
-        1. Go to '...'
-        2. Click on '...'
-        3. Scroll down to '...'
-        4. See error
+        1. 转到 '...'
+        2. 点击 '...'
+        3. 向下滚动到 '...'
+        4. 看到错误
     validations:
       required: true
 
   - type: textarea
     id: expected
     attributes:
-      label: Expected behavior
-      description: What you expected to happen.
+      label: 预期行为
+      description: 你期望发生的情况。
     validations:
       required: true
 
   - type: textarea
     id: media
     attributes:
-      label: Screenshots/Video
-      description: If applicable, add screenshots or video to help explain the problem.
-      placeholder: Paste links or drag-and-drop files here
+      label: 截图/视频
+      description: 如适用，请添加截图或视频以帮助说明问题。
+      placeholder: 在此粘贴链接或拖放文件
 
   - type: input
     id: os
     attributes:
-      label: Operating system
-      description: Example — Windows 10 1909
+      label: 操作系统
+      description: 例如 — Windows 10 1909
       placeholder: Windows 11 22H2
     validations:
       required: true
@@ -64,24 +64,24 @@ body:
   - type: input
     id: wallpaper
     attributes:
-      label: Wallpaper running at the time (if any)
-      placeholder: Name of the wallpaper
+      label: 当时正在运行的壁纸（如有）
+      placeholder: 壁纸名称
 
   - type: textarea
     id: context
     attributes:
-      label: Additional context
-      description: Any other details about the problem.
+      label: 其他上下文
+      description: 有关该问题的任何其他详细信息。
 
   - type: textarea
     id: logs
     attributes:
-      label: Log file
+      label: 日志文件
       description: |
-        Share the diagnostic files by:
-        - Open Lively settings (Gear icon) → System → Log File → Save.
-        - Or Right-click Lively tray-icon -> Report Bug -> Create log report file.
-        - Or navigate to `C:\Users\<UserName>\AppData\Local\Lively Wallpaper\logs`
-      placeholder: Attach logs or paste the contents here
+        通过以下方式分享诊断文件：
+        - 打开 Lively 设置（齿轮图标）→ 系统 → 日志文件 → 保存。
+        - 或者右键单击 Lively 托盘图标 -> 报告错误 -> 创建日志报告文件。
+        - 或者转到 `C:\Users\<UserName>\AppData\Local\Lively Wallpaper\logs`
+      placeholder: 在此附上日志或粘贴其内容
     validations:
       required: true

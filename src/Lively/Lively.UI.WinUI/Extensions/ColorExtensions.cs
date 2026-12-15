@@ -11,7 +11,7 @@ namespace Lively.UI.WinUI.Extensions
     {
         public static Color ToColor(this string hexaColor)
         {
-            // Remove alpha channel if exists
+            // 如果存在 alpha 通道则移除
             if (hexaColor.Length == 9 && hexaColor.StartsWith('#'))
                 hexaColor = hexaColor.Substring(3);
 

@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace Lively.Core.Wallpapers
 {
-    //Ref: 
+    //参考： 
     //https://github.com/rocksdanister/lively/discussions/342
     //https://wiki.videolan.org/documentation:modules/rc/
     public class VideoVlcPlayer : IWallpaper
@@ -59,27 +59,27 @@ namespace Lively.Core.Wallpapers
             };
 
 
-            // Ref: https://wiki.videolan.org/VLC_command-line_help/
+            // 参考：https://wiki.videolan.org/VLC_command-line_help/
             var cmdArgs = new StringBuilder();
-            //repeat file
+            //循环播放文件
             cmdArgs.Append("--loop ");
             //--no-video-title.
             cmdArgs.Append("--no-osd ");
-            //video stretch algorithm.
+            //视频拉伸算法。
             cmdArgs.Append(scalerArg + " ");
-            //hide menus and controls.
+            //隐藏菜单和控件。
             cmdArgs.Append("--qt-minimal-view ");
-            //do not create system-tray icon.
+            //不创建系统托盘图标。
             cmdArgs.Append("--no-qt-system-tray ");
-            //prevent player window resizing to video size.
+            //防止播放器窗口调整为视频大小。
             cmdArgs.Append("--no-qt-video-autoresize ");
-            //allow screensaver.
+            //允许屏幕保护程序。
             cmdArgs.Append("--no-disable-screensaver ");
-            //open window at (-9999,0), not working without: --no-embedded-video
+            //在 (-9999,0) 处打开窗口，缺少 --no-embedded-video 时不起作用
             cmdArgs.Append("--video-x=-9999 --video-y=0 ");
-            //gpu decode preference.
+            //GPU 解码偏好。
             cmdArgs.Append(hwAccel ? "--avcodec-hw=any " : "--avcodec-hw=none ");
-            //media file path.
+            //媒体文件路径。
             cmdArgs.Append("\"" + path + "\"");
 
             this.process = new Process()
@@ -97,7 +97,7 @@ namespace Lively.Core.Wallpapers
             this.Screen = display;
             this.timeOut = 20000;
 
-            //for logging purpose
+            //用于日志记录
             uniqueId = globalCount++;
         }
 
@@ -110,7 +110,7 @@ namespace Lively.Core.Wallpapers
             while (!processWaitTask.IsTaskWaitCompleted())
                 await Task.Delay(1);
 
-            //Not reliable, app may refuse to close(open dialogue window.. etc)
+            //不可靠，应用可能拒绝关闭（打开对话框窗口等）
             //Proc.CloseMainWindow();
             Terminate();
         }
@@ -163,11 +163,11 @@ namespace Lively.Core.Wallpapers
                 }
                 else
                 {
-                    //Program ready!
-                    //TaskView crash fix
+                    //程序已就绪！
+                    //TaskView 崩溃修复
                     WindowUtil.BorderlessWinStyle(Handle);
                     WindowUtil.RemoveWindowFromTaskbar(Handle);
-                    //todo: Restore livelyproperties.json settings here..
+                    //todo: 在此处恢复 livelyproperties.json 设置..
                 }
                 Loaded?.Invoke(this, EventArgs.Empty);
             }
@@ -211,7 +211,7 @@ namespace Lively.Core.Wallpapers
 
         public void Dispose()
         {
-            // Process object is disposed in Exit event.
+            // Process 对象在 Exit 事件中释放。
             Terminate();
         }
     }

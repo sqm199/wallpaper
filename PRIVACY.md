@@ -1,48 +1,40 @@
-# Privacy Policy
+# 隐私政策
 
-**Content of the privacy policy**
+**隐私政策内容**
 
-This application doesn’t:
+本应用程序不会：
 
--   Collect or use any personal information;
--   Store any personal data;
--   Share it to third parties.
+-   收集或使用任何个人信息；
+-   存储任何个人数据；
+-   与第三方共享。
 
-For proper operation, this application might collect the following data:
+为保证正常运行，本应用程序可能会收集以下数据：
 
--   The title of opened windows;
--   The class of opened windows;
--   The name of the processes that have open windows.
+-   已打开窗口的标题；
+-   已打开窗口的类名；
+-   拥有打开窗口的进程名称。
 
-This data is treated for proper function of the application and never sent online. A local log file is created on the host system, it is used for voluntary and optional submission to the developer to help diagnose an issue and not uploaded anywhere.
+这些数据仅用于保证应用程序正常运行，绝不会发送到网络。主机系统上会生成本地日志文件，用于自愿选择是否提交给开发者以帮助诊断问题，不会上传到任何地方。
 
-**Microsoft Store users only**
+**仅限 Microsoft Store 用户**
 
-_This section only applies if you acquire the application via the Microsoft Store._
+_本节仅适用于你通过 Microsoft Store 获取本应用程序的情况。_
 
-If the application crashes, built-in Microsoft Store telemetry features might send to the developer anonymized information such as:
+如果应用程序崩溃，Microsoft Store 内置的遥测功能可能会向开发者发送匿名信息，例如：
 
--   Stack trace of the crash;
--   System specifications;
--   List of processes running on the system;
--   Memory dump of the application process, which might contain data collected for operation.
+-   崩溃的堆栈跟踪；
+-   系统规格；
+-   系统上运行的进程列表；
+-   应用程序进程的内存转储，其中可能包含为运行而收集的数据。
 
-This information will only be used only for debugging, will never be shared with third-parties.
+这些信息仅用于调试，绝不会与第三方共享。
 
-**Links to Other Sites**
+**指向其他网站的链接**
 
-This Service may contain links to other sites. If you click on a third-party link, you will be directed to that site. Note that these external sites are not operated by me. Therefore, I strongly advise you to review the Privacy Policy of these websites. I have no control over and assume no responsibility for the content, privacy policies, or practices of any third-party sites or services.
+本服务可能包含指向其他网站的链接。如果你点击第三方链接，你将被定向到该网站。请注意，这些外部网站并非由我运营。因此，我强烈建议你查阅这些网站的隐私政策。我无法控制任何第三方网站或服务的内容、隐私政策或做法，也不对其承担任何责任。
 
-**Changes to This Privacy Policy**
+**本隐私政策的变更**
 
-I may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. I will notify you of any changes by posting the new Privacy Policy on this page.
+我可能会不时更新我们的隐私政策。因此，建议你定期查看此页面以了解任何变更。如有变更，我会在此页面上发布新的隐私政策来通知你。
 
-Last updated 2021-02-10
-
-**Contact Us**
-
-If you have questions about this application, please [fill an issue on GitHub](https://github.com/rocksdanister/lively/issues/new).
-
-**Footnotes**
-
-Instructions on retrieving local log file [can be found here.](https://github.com/rocksdanister/lively/wiki/Common-Problems)
+最后更新日期：2021-02-10

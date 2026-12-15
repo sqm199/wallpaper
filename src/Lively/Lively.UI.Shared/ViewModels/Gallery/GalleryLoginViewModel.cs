@@ -104,10 +104,10 @@ namespace Lively.UI.Shared.ViewModels
                 }
                 catch
                 {
-                    //sad
+                    //难过
                 }
 
-                //Show restore dialog everytime user login and if any subbed wallpaper missing
+                //每次用户登录时显示恢复对话框，并恢复任何已订阅但缺失的壁纸
                 await Task.Delay(3500);
                 if (galleryClient.IsLoggedIn)
                 {

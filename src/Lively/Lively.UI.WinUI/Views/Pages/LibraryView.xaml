@@ -38,8 +38,8 @@
     </Page.Resources>
 
     <Grid>
-        <!--  TODO: Write a custom ItemsRepeater  -->
-        <!--  ref: https://learn.microsoft.com/en-us/windows/apps/design/controls/items-repeater  -->
+        <!--  TODO: 编写自定义 ItemsRepeater  -->
+        <!--  参考：https://learn.microsoft.com/en-us/windows/apps/design/controls/items-repeater  -->
         <GridView
             Margin="5"
             HorizontalAlignment="Stretch"
@@ -340,7 +340,7 @@
             </StackPanel>
         </Grid>
 
-        <!--  Issue: https://github.com/microsoft/microsoft-ui-xaml/issues/6702  -->
+        <!--  问题：https://github.com/microsoft/microsoft-ui-xaml/issues/6702  -->
         <RelativePanel
             x:Name="BusyPanel"
             Background="{ThemeResource SystemAltMediumColor}"

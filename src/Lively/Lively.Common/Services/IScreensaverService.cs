@@ -18,13 +18,13 @@ namespace Lively.Common.Services
     public enum ScreensaverApplyMode
     {
         /// <summary>
-        /// Create a new running wallpaper process.<bt>
-        /// This is the only mode with support for running screensaver different from wallpaper.</bt>
+        /// 创建一个新的正在运行的壁纸进程。<bt>
+        /// 这是唯一支持运行与壁纸不同屏幕保护程序的模式。</bt>
         /// </summary>
         process,
         /// <summary>
-        /// Use DwmThumnail API.<br>
-        /// Does not work in Windows Screensaver mode.</br>
+        /// 使用 DwmThumnail API。<br>
+        /// 在 Windows 屏幕保护程序模式下不起作用。</br>
         /// </summary>
         dwmThumbnail,
     }

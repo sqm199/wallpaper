@@ -15,7 +15,7 @@ using System.Windows.Shapes;
 namespace Lively.Views
 {
     /// <summary>
-    /// Interaction logic for Transparent.xaml
+    /// Transparent.xaml 的交互逻辑
     /// </summary>
     public partial class TransparentWindow : Window
     {

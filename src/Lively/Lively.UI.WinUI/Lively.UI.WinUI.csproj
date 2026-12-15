@@ -11,7 +11,7 @@
     <UseWinUI>true</UseWinUI>
     <EnablePreviewMsixTooling>true</EnablePreviewMsixTooling>
     <ApplicationIcon>appicon.ico</ApplicationIcon>
-    <!-- .NET 9 Win10 issue, ref: https://github.com/rocksdanister/lively/issues/3028 -->
+    <!-- .NET 9 Win10 问题，参考：https://github.com/rocksdanister/lively/issues/3028 -->
     <CETCompat>false</CETCompat>
   </PropertyGroup>
 
@@ -29,9 +29,9 @@
     <AppxBundlePlatforms>x64</AppxBundlePlatforms>
     <GenerateTemporaryStoreCertificate>True</GenerateTemporaryStoreCertificate>
     <HoursBetweenUpdateChecks>0</HoursBetweenUpdateChecks>
-    <!-- Create Properties/PublishProfiles for each release, Example: win10-x86.pubxml-->
+    <!-- 为每个版本创建 Properties/PublishProfiles，例如：win10-x86.pubxml-->
     <PublishProfile>win-$(Platform).pubxml</PublishProfile>
-    <!-- Temporary cert-->
+    <!-- 临时证书-->
     <!--
     <AppxPackageSigningEnabled>True</AppxPackageSigningEnabled>
     <PackageCertificateThumbprint>55B8951EFABCA6B213A0EC4DF33BAEEBBCB28460</PackageCertificateThumbprint>
@@ -40,7 +40,7 @@
   </PropertyGroup>
 
   <ItemGroup Condition="'$(IsMsixRelease)' == 'true'">
-    <!-- Include self-contained core build here (excluding UI plugin.) -->
+    <!-- 在此包含自包含核心构建（不包括 UI 插件。） -->
     <Folder Include="Build\" />
     <Content Include="Build\**">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
@@ -136,7 +136,7 @@
     <PackageReference Include="CommunityToolkit.WinUI.Media" Version="8.2.250402" />
     <PackageReference Include="H.Hooks" Version="1.7.0" />
     <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.3.2" />
-    <!-- Upgrading to v1.8 breaks ResourceLoader in unpackaged, ref: https://github.com/microsoft/WindowsAppSDK/issues/5832 -->
+    <!-- 升级到 v1.8 会破坏未打包应用中的 ResourceLoader，参考：https://github.com/microsoft/WindowsAppSDK/issues/5832 -->
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.7.250606001" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.26100.4948" />
     <PackageReference Include="Microsoft.Xaml.Behaviors.WinUI.Managed" Version="3.0.0" />
@@ -145,9 +145,9 @@
     <Manifest Include="$(ApplicationManifest)" />
   </ItemGroup>
 
-  <!-- Defining the "Msix" ProjectCapability here allows the Single-project MSIX Packaging
-       Tools extension to be activated for this project even if the Windows App SDK Nuget
-       package has not yet been restored -->
+  <!-- 在此定义 "Msix" ProjectCapability 可以让单项目 MSIX 打包
+       工具扩展为该启用的项目激活，即使 Windows App SDK NuGet
+       包尚未还原 -->
   <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnablePreviewMsixTooling)'=='true'">
     <ProjectCapability Include="Msix" />
   </ItemGroup>

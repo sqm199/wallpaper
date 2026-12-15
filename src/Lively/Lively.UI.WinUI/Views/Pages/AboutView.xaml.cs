@@ -5,7 +5,7 @@ using Microsoft.UI.Xaml.Controls;
 namespace Lively.UI.WinUI.Views.Pages
 {
     /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
+    /// 可单独使用或在 Frame 中导航到的空页面。
     /// </summary>
     public sealed partial class AboutView : Page
     {

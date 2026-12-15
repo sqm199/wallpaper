@@ -10,7 +10,7 @@ namespace Lively.Common.Extensions
     public static class ProcessExtensions
     {
         /// <summary>
-        /// Function to search for window of spawned program.
+        /// 搜索已启动程序窗口的功能。
         /// </summary>
         public static async Task<IntPtr> WaitForProcesWindow(this Process proc, int timeOut, CancellationToken ct, bool nativeSearch = false)
         {
@@ -18,12 +18,12 @@ namespace Lively.Common.Extensions
                 return IntPtr.Zero;
 
             proc.Refresh();
-            //waiting for program messageloop to be ready (GUI is not guaranteed to be ready.)
+            //等待程序消息循环准备就绪（GUI 不一定已就绪。）
             while (proc.WaitForInputIdle(-1) != true)
                 ct.ThrowIfCancellationRequested();
 
             IntPtr wHWND = IntPtr.Zero;
-            //Find process window.
+            //查找进程窗口。
             for (int i = 0; i < timeOut && proc.HasExited == false; i++)
             {
                 ct.ThrowIfCancellationRequested();
@@ -42,7 +42,7 @@ namespace Lively.Common.Extensions
             }
 
             proc.Refresh();
-            //waiting for program messageloop to be ready (GUI is not guaranteed to be ready.)
+            //等待程序消息循环准备就绪（GUI 不一定已就绪。）
             while (proc.WaitForInputIdle(-1) != true)
             {
                 ct.ThrowIfCancellationRequested();
@@ -54,7 +54,7 @@ namespace Lively.Common.Extensions
                 for (int i = 0; i < timeOut && proc.HasExited == false; i++)
                 {
                     ct.ThrowIfCancellationRequested();
-                    //todo: verify pid of window.
+                    //todo: 验证窗口的 pid。
                     wHWND = NativeMethods.FindWindowEx(IntPtr.Zero, IntPtr.Zero, "Engine", null);
                     if (!IntPtr.Equals(wHWND, IntPtr.Zero))
                         break;
@@ -63,7 +63,7 @@ namespace Lively.Common.Extensions
                 return wHWND;
             }
 
-            //Find process window.
+            //查找进程窗口。
             for (int i = 0; i < timeOut && proc.HasExited == false; i++)
             {
                 ct.ThrowIfCancellationRequested();
@@ -72,17 +72,17 @@ namespace Lively.Common.Extensions
                 await Task.Delay(1, ct);
             }
 
-            //Player settings dialog of Unity (if exists.)
+            //Unity 的播放器设置对话框（如果存在。）
             IntPtr cHWND = NativeMethods.FindWindowEx(wHWND, IntPtr.Zero, "Button", "Play!");
             if (!IntPtr.Equals(cHWND, IntPtr.Zero))
             {
-                //Simulate Play! button click. (Unity config window)
+                //模拟点击 Play! 按钮。（Unity 配置窗口）
                 NativeMethods.SendMessage(cHWND, NativeMethods.BM_CLICK, IntPtr.Zero, IntPtr.Zero);
-                //Refreshing..
+                //刷新中..
                 wHWND = IntPtr.Zero;
                 await Task.Delay(1, ct);
 
-                //Search for Unity main Window.
+                //搜索 Unity 主窗口。
                 for (int i = 0; i < timeOut && proc.HasExited == false; i++)
                 {
                     ct.ThrowIfCancellationRequested();
@@ -97,10 +97,10 @@ namespace Lively.Common.Extensions
         }
 
         /// <summary>
-        /// Retrieve window handle of process.
+        /// 获取进程的窗口句柄。
         /// </summary>
-        /// <param name="proc">Process to search for.</param>
-        /// <param name="nativeSearch">Use win32 method to find window.</param>
+        /// <param name="proc">要搜索的进程。</param>
+        /// <param name="nativeSearch">使用 win32 方法查找窗口。</param>
         /// <returns></returns>
         public static IntPtr GetProcessWindow(this Process proc, bool nativeSearch = false)
         {
@@ -114,7 +114,7 @@ namespace Lively.Common.Extensions
             else
             {
                 proc.Refresh();
-                //Issue(.net core) MainWindowHandle zero: https://github.com/dotnet/runtime/issues/32690
+                //问题（.net core）MainWindowHandle 为零：https://github.com/dotnet/runtime/issues/32690
                 return proc.MainWindowHandle;
             }
         }

@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace Lively.UI.Shared.ViewModels
 {
-    //TODO: https://github.com/microsoft/microsoft-ui-xaml/issues/6394 (accent color.)
+    //TODO: https://github.com/microsoft/microsoft-ui-xaml/issues/6394 （强调色。）
     public partial class AppThemeViewModel : ObservableObject
     {
         private readonly IResourceService i18n;
@@ -39,10 +39,10 @@ namespace Lively.UI.Shared.ViewModels
             this.dispatcher = dispatcher;
             this.i18n = i18n;
 
-            //Defaults
+            //默认项
             Themes.Add(new ThemeModel() { Name = i18n.GetString("TextDefault/Text"), Description = i18n.GetString("DescriptionDefault/Text"), Preview = "ms-appx:///Assets/icons8-application-window-96.png", IsEditable = false });
             Themes.Add(new ThemeModel() { Name = i18n.GetString("TextDynamicTheme/Text"), Description = i18n.GetString("DescriptionDynamicTheme/Text"), Preview = "ms-appx:///Assets/icons8-wallpaper-96.png", IsEditable = false });
-            //User collection
+            //用户集合
             foreach (var item in new DirectoryInfo(Constants.CommonPaths.ThemeDir).GetDirectories("*.*", SearchOption.TopDirectoryOnly).OrderBy(t => t.LastWriteTime))
             {
                 try

@@ -5,13 +5,13 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using System;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+// 若要详细了解 WinUI、WinUI 项目结构，
+// 以及我们的项目模板，请参阅：http://aka.ms/winui-project-info。
 
 namespace Lively.UI.WinUI.Views.Pages.Gallery
 {
     /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
+    /// 一个可在单独使用或在 Frame 内导航的空页面。
     /// </summary>
     public sealed partial class GalleryLibraryView : Page
     {
@@ -35,7 +35,7 @@ namespace Lively.UI.WinUI.Views.Pages.Gallery
             if (maxVerticalOffset < 0 ||
                 verticalOffset == maxVerticalOffset)
             {
-                // Scrolled to bottom
+                // 已滚动到底部
                 MoreMessage.Visibility = Visibility.Visible;
             }
             /*
@@ -47,7 +47,7 @@ namespace Lively.UI.WinUI.Views.Pages.Gallery
             */
             else
             {
-                // Other
+                // 其他
                 MoreMessage.Visibility = Visibility.Collapsed;
             }
         }

@@ -3,10 +3,10 @@
 public enum LivelyMediaPlayer
 {
     wmf,
-    libvlc, //depreciated
+    libvlc, //已弃用
     libvlcExt,
-    libmpv, //depreciated
-    libmpvExt, //depreciated
+    libmpv, //已弃用
+    libmpvExt, //已弃用
     mpv,
     vlc
 }

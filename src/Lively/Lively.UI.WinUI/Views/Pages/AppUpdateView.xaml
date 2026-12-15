@@ -26,9 +26,9 @@
     </Page.Resources>
 
     <Grid>
-        <!--  WebView2 available.  -->
+        <!--  WebView2 可用。  -->
         <Grid Visibility="{Binding IsWebView2Available, Mode=OneWay}">
-            <!--  Changelog  -->
+            <!--  更新日志  -->
             <WebView2
                 x:Name="WebView"
                 CoreWebView2Initialized="WebView_CoreWebView2Initialized"
@@ -36,7 +36,7 @@
                 NavigationCompleted="WebView_NavigationCompleted"
                 NavigationStarting="WebView_NavigationStarting"
                 Visibility="{Binding UpdateChangelogError, Mode=OneWay, Converter={StaticResource NullVisibilityConverter}, ConverterParameter=Reverse}" />
-            <!--  Changelog loading  -->
+            <!--  更新日志加载中  -->
             <ProgressBar
                 x:Name="WebViewProgress"
                 VerticalAlignment="Top"
@@ -49,7 +49,7 @@
                         Duration="0:0:1" />
                 </animations:Implicit.ShowAnimations>
             </ProgressBar>
-            <!--  Changelog error  -->
+            <!--  更新日志错误  -->
             <FontIcon
                 FontSize="250"
                 Foreground="DarkRed"
@@ -72,7 +72,7 @@
                 </StackPanel>
             </InfoBar>
         </Grid>
-        <!--  WebView2 not found  -->
+        <!--  未找到 WebView2  -->
         <Grid Visibility="{Binding IsWebView2Available, Converter={StaticResource VisibilityConverter}, Mode=OneWay, ConverterParameter=Reverse}">
             <Grid.Background>
                 <ImageBrush ImageSource="ms-appx:///Assets/changelog-page-preview.jpg" Stretch="Uniform" />
@@ -98,7 +98,7 @@
                     Visibility="{Binding IsWebView2Installing, Mode=OneWay}" />
             </InfoBar>
         </Grid>
-        <!--  Bottom gradient effect  -->
+        <!--  底部渐变效果  -->
         <Rectangle IsHitTestVisible="False">
             <Rectangle.Fill>
                 <LinearGradientBrush Opacity="1" StartPoint="0,0" EndPoint="0,3">
@@ -107,9 +107,9 @@
                 </LinearGradientBrush>
             </Rectangle.Fill>
         </Rectangle>
-        <!--  Shadow background  -->
+        <!--  阴影背景  -->
         <Grid x:Name="BackgroundGrid" />
-        <!--  Update controls  -->
+        <!--  更新控件  -->
         <Grid
             Width="550"
             Margin="0,0,0,10"
@@ -138,7 +138,7 @@
                 <Grid>
                     <Grid VerticalAlignment="Center" Visibility="{Binding IsWinStore, Mode=OneWay, Converter={StaticResource VisibilityConverter}, ConverterParameter=Reverse}">
                         <Grid Visibility="{Binding IsUpdateAvailable, Mode=OneWay, Converter={StaticResource VisibilityConverter}}">
-                            <!--  Download  -->
+                            <!--  下载  -->
                             <Button
                                 x:Uid="TextDownload"
                                 MinWidth="100"
@@ -159,7 +159,7 @@
                                     </ResourceDictionary>
                                 </Button.Resources>
                             </Button>
-                            <!--  Install  -->
+                            <!--  安装  -->
                             <Button
                                 x:Uid="TextInstall"
                                 MinWidth="100"
@@ -181,7 +181,7 @@
                                 </Button.Resources>
                             </Button>
                         </Grid>
-                        <!--  Check for update  -->
+                        <!--  检查更新  -->
                         <Button
                             x:Uid="TextUpdateCheck"
                             MinWidth="100"
@@ -189,7 +189,7 @@
                             Command="{Binding CheckUpdateCommand}"
                             Visibility="{Binding IsUpdateAvailable, Mode=OneWay, Converter={StaticResource VisibilityConverter}, ConverterParameter=Reverse}" />
                     </Grid>
-                    <!--  Check for update (store)  -->
+                    <!--  检查更新（商店）  -->
                     <Button
                         x:Uid="TextUpdateCheck"
                         MinWidth="100"

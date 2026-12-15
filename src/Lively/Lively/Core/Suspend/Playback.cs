@@ -15,7 +15,7 @@ using System.Windows.Threading;
 namespace Lively.Core.Suspend
 {
     /// <summary>
-    /// System monitor logic to pause/unpause wallpaper playback.
+    /// 用于暂停/恢复壁纸播放的系统监视逻辑。
     /// </summary>
     public partial class Playback : IPlayback
     {
@@ -50,9 +50,9 @@ namespace Lively.Core.Suspend
             this.displayManager = displayManager;
             this.screenSaver = screenSaver;
 
-            // We are using timer instead of WinEventHook:
-            // EVENT_OBJECT_LOCATIONCHANGE has too much noise even with filtering.
-            // Not reliable in some systems.
+            // 我们使用计时器而不是 WinEventHook：
+            // EVENT_OBJECT_LOCATIONCHANGE 即使经过筛选也仍有过多噪音。
+            // 在某些系统上不可靠。
             dispatcherTimer = new();
             dispatcherTimer.Tick += new EventHandler(Timer_Tick);
             dispatcherTimer.Interval = new TimeSpan(0, 0, 0, 0, userSettings.Settings.ProcessTimerInterval);
@@ -170,7 +170,7 @@ namespace Lively.Core.Suspend
             }
             else
             {
-                // We assume its desktop, not enough information otherwise since only foreground window is checked.
+                // 我们假定它是桌面，因为只检查前台窗口，否则信息不足。
                 isDesktop = hwnd == NativeMethods.GetDesktopWindow() || hwnd == NativeMethods.GetShellWindow() || WindowUtil.IsExcludedDesktopWindowClass(hwnd);
             }
 
@@ -180,7 +180,7 @@ namespace Lively.Core.Suspend
             }
             else if (isDesktop || !isValidWindow)
             {
-                // Fallback to playback if desktop, uncertain or user exclusion.
+                // 如果是桌面、状态不确定或用户排除，则回退到播放。
                 PlayWallpapers();
                 SetWallpaperVolume(userSettings.Settings.AudioVolumeGlobal);
             }
@@ -293,7 +293,7 @@ namespace Lively.Core.Suspend
                     break;
             }
 
-            // Audio playback impl.
+            // 音频播放实现。
             var effectiveDisplayAudioOutput = userSettings.Settings.WallpaperArrangement switch
             {
                 WallpaperArrangement.per => userSettings.Settings.DisplayAudioOutput,
@@ -362,8 +362,8 @@ namespace Lively.Core.Suspend
             var isDesktop = windowsOnDisplay.Count == 0;
             var isCovered = coverageCheck(display, windowsOnDisplay);
 
-            // IsFullScreenPause = false, always play wallpaper
-            // IsFocusedAppPause = true, only play on desktop.
+            // IsFullScreenPause = false 时始终播放壁纸
+            // IsFocusedAppPause = true 时仅在桌面播放。
             return isFullScreenPause && ((isFocusedAppPause && !isDesktop) || isCovered);
         }
 
@@ -401,7 +401,7 @@ namespace Lively.Core.Suspend
         {
             if (screenSaver.IsRunning)
             {
-                // Pause running wallpaper if screensaver is using a separate instance of wallpaper.
+                // 如果屏幕保护程序使用独立的壁纸实例，则暂停正在运行的壁纸。
                 return screenSaver.Mode == ScreensaverApplyMode.process;
             }
             else if (WallpaperPlaybackPolicy == PlaybackPolicy.alwaysPaused || isLockScreen ||
@@ -439,7 +439,7 @@ namespace Lively.Core.Suspend
                         result = appRule.Rule switch
                         {
                             AppRules.pause => true,
-                            // Unsupported
+                            // 不支持
                             AppRules.ignore or AppRules.kill => false,
                             _ => false,
                         };
@@ -451,12 +451,12 @@ namespace Lively.Core.Suspend
         }
 
         /// <summary>
-        /// Checks if LockApp is foreground program.
-        /// <para>Could not find a better way to do this quickly,
-        /// Lockscreen class is "Windows.UI.Core.CoreWindow" which is used by other windows UI elements.</para>
-        /// This should be enough for just checking before subscribing to the Lock/Unlocked windows event.
+        /// 检查 LockApp 是否为前台程序。
+        /// <para>无法找到更好的快速实现方式，
+        /// 锁屏类 "Windows.UI.Core.CoreWindow" 也被其他窗口 UI 元素使用。</para>
+        /// 仅用于在订阅锁定/解锁窗口事件之前进行检查，这应该足够了。
         /// </summary>
-        /// <returns>True if lockscreen is active.</returns>
+        /// <returns>如果锁屏处于活动状态，则返回 true。</returns>
         private bool IsSystemLocked()
         {
             bool result = false;
@@ -479,13 +479,13 @@ namespace Lively.Core.Suspend
             {
                 if (disposing)
                 {
-                    // dispose managed state (managed objects)
+                    // 释放托管状态（托管对象）
                     dispatcherTimer.Stop();
                     SystemEvents.SessionSwitch -= SystemEvents_SessionSwitch;
                 }
 
-                // TODO: free unmanaged resources (unmanaged objects) and override finalizer
-                // TODO: set large fields to null
+                // TODO: 释放非托管资源（非托管对象）并重写终结器
+                // TODO: 将大型字段设置为 null
                 disposedValue = true;
             }
         }

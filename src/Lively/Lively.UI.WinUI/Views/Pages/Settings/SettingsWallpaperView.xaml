@@ -17,14 +17,14 @@
     <Grid>
         <ScrollViewer x:Name="scrollViewer">
             <StackPanel Margin="10,25,10,5" Spacing="{StaticResource SettingGroupControlSpacing}">
-                <!--  Appearnace and Behaviour  -->
+                <!--  外观与行为  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="AppearanceBehaviour"
                         Margin="0,0,0,10"
                         FontWeight="SemiBold" />
 
-                    <!--  depreciated  -->
+                    <!--  已弃用  -->
                     <!--<controls:SettingsCard x:Uid="LockscreenPicture" Visibility="Collapsed">
                         <ToggleSwitch IsOn="{Binding IsLockScreenAutoWallpaper, Mode=TwoWay}" />
                     </controls:SettingsCard>-->
@@ -36,9 +36,9 @@
                         <ToggleSwitch IsOn="{Binding IsDesktopAutoWallpaper, Mode=TwoWay}" />
                         <controls:SettingsExpander.Items>
                             <!--
-                                This setting was originally used as a global scaling option for live wallpapers.
-                                Since scaling is now handled per wallpaper, we repurpose it here for Desktop Picture mode.
-                                Some plugins (eg: VLC) still rely on this since they don’t yet support per-wallpaper scaling.
+                                此设置最初用作动态壁纸的全局缩放选项。
+                                由于现在缩放是按壁纸单独处理的，我们在这里将其改用于桌面图片模式。
+                                一些插件（例如 VLC）仍然依赖此设置，因为它们尚不支持按壁纸缩放。
                             -->
                             <controls:SettingsCard x:Uid="WallpaperFit">
                                 <controls:SettingsCard.HeaderIcon>
@@ -100,7 +100,7 @@
                     </InfoBar>
                 </StackPanel>
 
-                <!--  Plugin  -->
+                <!--  插件  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="WallpaperPluginGroup"
@@ -110,7 +110,7 @@
                         <ComboBox MinWidth="{StaticResource SettingActionControlMinWidth}" SelectedIndex="{Binding SelectedVideoPlayerIndex, Mode=TwoWay}">
                             <ComboBoxItem>wmf</ComboBoxItem>
                             <ComboBoxItem Visibility="Collapsed">libVlc</ComboBoxItem>
-                            <!--  Even though its libVlc (External) we are calling it libVlc to simplify things.  -->
+                            <!--  尽管它是 libVlc（外部），但为简化起见，我们仍将其称为 libVlc。  -->
                             <ComboBoxItem>libVlc</ComboBoxItem>
                             <ComboBoxItem Visibility="Collapsed">libMpv</ComboBoxItem>
                             <ComboBoxItem Visibility="Collapsed">libMpv(External)</ComboBoxItem>
@@ -182,7 +182,7 @@
                             </controls:SettingsCard>
                         </controls:SettingsExpander.Items>
                     </controls:SettingsExpander>
-                    <!--  WebView2 install required  -->
+                    <!--  需要安装 WebView2  -->
                     <InfoBar
                         x:Uid="WebViewRequired"
                         Margin="0,0,0,0"
@@ -199,7 +199,7 @@
                             IsIndeterminate="True"
                             Visibility="{Binding IsWebView2Installing, Mode=OneWay}" />
                     </InfoBar>
-                    <!--  Plugin not found  -->
+                    <!--  未找到插件  -->
                     <InfoBar
                         x:Uid="PluginNotFound"
                         Margin="0,0,0,0"
@@ -237,7 +237,7 @@
                         </animations:Implicit.HideAnimations>
                     </InfoBar>
 
-                    <!--  depreciated  -->
+                    <!--  已弃用  -->
                     <!--<controls:SettingsCard x:Uid="GifPlayer">
                         <ComboBox MinWidth="{StaticResource SettingActionControlMinWidth}" SelectedIndex="{Binding SelectedGifPlayerIndex, Mode=TwoWay}">
                             <ComboBoxItem>Win10</ComboBoxItem>
@@ -284,7 +284,7 @@
                     </InfoBar>-->
 
                 </StackPanel>
-                <!--  Music  -->
+                <!--  音乐  -->
                 <StackPanel>
                     <TextBlock
                         x:Uid="WallpaperMusicGroup"

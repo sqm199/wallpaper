@@ -15,7 +15,7 @@ namespace Lively.Core.Watchdog
 
         public WatchdogProcess()
         {
-            //crickets..
+            //一片寂静..
         }
 
         public void Start()

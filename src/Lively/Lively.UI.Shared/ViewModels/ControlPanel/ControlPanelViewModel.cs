@@ -28,7 +28,7 @@ namespace Lively.UI.Shared.ViewModels
                 new() { Name = i18n.GetString("TitleScreensaver/Content"), PageType = DialogPageType.controlPanelScreensaver },
                 new() { Name = i18n.GetString("TitleCustomise/Content"), PageType = DialogPageType.controlPanelCustomise, IsVisible = false }
             ];
-            // SelectedMenuItem set in View Loaded event.
+            // SelectedMenuItem 在 View 的 Loaded 事件中设置。
 
             this.WallpaperVm.PropertyChanged += WallpaperVm_PropertyChanged;
             this.ScreensaverVm.PropertyChanged += ScreensaverVm_PropertyChanged;
@@ -83,14 +83,14 @@ namespace Lively.UI.Shared.ViewModels
 
         private void DialogNavigator_ContentPageChanged(object sender, DialogPageType pageType)
         {
-            // Update visibility
+            // 更新可见性
             MenuItems.First(x => x.PageType == DialogPageType.controlPanelCustomise).IsVisible = pageType == DialogPageType.controlPanelCustomise;
 
-            // Update selection UI if navigation is called by code.
+            // 如果导航由代码调用，则更新选中项的 UI。
             if (SelectedMenuItem == null || SelectedMenuItem.PageType != pageType)
                 SelectedMenuItem = MenuItems.FirstOrDefault(x => x.PageType == pageType);
 
-            // To save customisation to disk.
+            // 将自定义设置保存到磁盘。
             if (CurrentPage is not null && CurrentPage == DialogPageType.controlPanelCustomise)
                 WallpaperVm.CustomiseWallpaperPageOnClosed();
 

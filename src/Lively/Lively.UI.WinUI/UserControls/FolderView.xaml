@@ -9,7 +9,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d">
 
-    <!--  Ref: https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/ControlPages/TreeViewPage.xaml  -->
+    <!--  参考：https://github.com/microsoft/WinUI-Gallery/blob/main/WinUIGallery/Samples/ControlPages/TreeViewPage.xaml  -->
     <UserControl.Resources>
         <DataTemplate x:Key="FolderTemplate" x:DataType="data:ExplorerItem">
             <TreeViewItem

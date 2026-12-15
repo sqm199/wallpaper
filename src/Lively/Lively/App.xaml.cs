@@ -35,7 +35,7 @@ using static Lively.Common.CommandlineArgs;
 namespace Lively
 {
     /// <summary>
-    /// Interaction logic for App.xaml
+    /// App.xaml 的交互逻辑
     /// </summary>
     public partial class App : Application
     {
@@ -46,7 +46,7 @@ namespace Lively
 
         private readonly IServiceProvider _serviceProvider;
         /// <summary>
-        /// Gets the <see cref="IServiceProvider"/> instance for the current application instance.
+        /// 获取当前应用程序实例的 <see cref="IServiceProvider"/> 实例。
         /// </summary>
         public static IServiceProvider Services
         {
@@ -60,7 +60,7 @@ namespace Lively
 
         public App()
         {
-            // Commandline args, first element is application path.
+            // 命令行参数，第一个元素是应用程序路径。
             var commandArgs = Environment.GetCommandLineArgs().Skip(1).ToArray();
             try
             {
@@ -68,10 +68,10 @@ namespace Lively
                 {
                     try
                     {
-                        // If another instance is running, communicate with it and then exit.
+                        // 如果另一个实例正在运行，则与其通信然后退出。
                         var client = new CommandsService.CommandsServiceClient(new NamedPipeChannel(".", Constants.SingleInstance.GrpcPipeServerName));
                         var request = new AutomationCommandRequest();
-                        // If no argument assume user opened via icon and show interface.
+                        // 如果没有参数，假定用户通过图标打开并显示界面。
                         request.Args.AddRange(commandArgs.Length != 0 ? commandArgs : ["--showApp", "true"]);
                         _ = client.AutomationCommandAsync(request);
                     }
@@ -85,14 +85,14 @@ namespace Lively
             }
             catch (AbandonedMutexException e)
             {
-                // If a thread terminates while owning a mutex, the mutex is said to be abandoned.
-                // The state of the mutex is set to signaled, and the next waiting thread gets ownership.
-                // Ref: https://learn.microsoft.com/en-us/dotnet/api/system.threading.mutex?view=net-8.0
+                // 如果线程在持有互斥体时终止，则该互斥体被视为已放弃。
+                // 互斥体的状态会被设置为已发出信号，下一个等待的线程将获得所有权。
+                // 参考：https://learn.microsoft.com/en-us/dotnet/api/system.threading.mutex?view=net-8.0
                 Debug.WriteLine(e.Message);
             }
-            // Call release on same thread.
+            // 在同一线程上调用释放。
             this.Exit += (_, _) => ReleaseMutex();
-            // Parse commands (if any) before configuring services
+            // 在配置服务之前解析命令（如果有）
             if (commandArgs.Length != 0)
             {
                 var opts = new ScreenSaverOptions();
@@ -107,16 +107,16 @@ namespace Lively
             SetupUnhandledExceptionLogging();
             Logger.Info(LogUtil.GetHardwareInfo());
 
-            //App() -> OnStartup() -> App.Startup event.
+            //App() -> OnStartup() -> App.Startup 事件。
             _serviceProvider = ConfigureServices();
             var userSettings = Services.GetRequiredService<IUserSettingsService>();
             grpcServer = ConfigureGrpcServer();
 
             try
             {
-                // Run startup tasks.
+                // 运行启动任务。
                 Services.GetRequiredService<AppInitializer>().Run();
-                // Set application language.
+                // 设置应用程序语言。
                 Services.GetRequiredService<IResourceService>().SetCulture(userSettings.Settings.Language);
                 Services.GetRequiredService<WndProcMsgWindow>().Show();
                 Services.GetRequiredService<RawInputMsgWindow>().Show();
@@ -143,7 +143,7 @@ namespace Lively
                     if (args.LParam != IntPtr.Zero && args.LParam == (IntPtr)0x00000001)
                     {
                         ReleaseMutex();
-                        //The app is being queried if it can close for an update.
+                        //应用正在被查询是否可以关闭以进行更新。
                         _ = NativeMethods.RegisterApplicationRestart(
                             null,
                             (int)NativeMethods.RestartFlags.RESTART_NO_CRASH |
@@ -155,7 +155,7 @@ namespace Lively
                 }
             };
 
-            // System notification.
+            // 系统通知。
             Services.GetRequiredService<IDesktopCore>().WallpaperError += (s, e) =>
             {
                 if (!Services.GetRequiredService<IRunnerService>().IsVisibleUI)
@@ -169,16 +169,16 @@ namespace Lively
                 screenSaverService.Stopped += (_, _) => {
                     App.QuitApp();
                 };
-                // Custom theme resources are not this early, make sure not to call any window or control using it.
+                // 自定义主题资源此时尚未就绪，确保不要调用任何使用它的窗口或控件。
                 _ = screenSaverService.StartAsync(false);
             }
             else
             {
-                // Restore wallpaper(s) from previous run.
+                // 恢复上次运行时的壁纸。
                 Services.GetRequiredService<IDesktopCore>().RestoreWallpaper();
             }
 
-            // First run setup wizard show.
+            // 显示首次运行设置向导。
             if (userSettings.Settings.IsFirstRun)
                 Services.GetRequiredService<IRunnerService>().ShowUI();
 
@@ -187,7 +187,7 @@ namespace Lively
 
             _ = WindowsStartup.TrySetStartup(userSettings.Settings.Startup);
 
-            // Need to load theme later stage of startup to update.
+            // 需要在启动的稍后阶段加载主题以进行更新。
             this.Startup += (s, e) => {
                 ChangeTheme(userSettings.Settings.ApplicationTheme);
             };
@@ -219,9 +219,9 @@ namespace Lively
 
         private IServiceProvider ConfigureServices()
         {
-            //TODO: Logger abstraction.
+            //TODO: 日志抽象。
             var provider = new ServiceCollection()
-                // Singleton
+                // 单例
                 .AddSingleton<IUserSettingsService, UserSettingsService>()
                 .AddSingleton<IDesktopCore, WinDesktopCore>()
                 .AddSingleton<IWatchdogService, WatchdogProcess>()
@@ -241,7 +241,7 @@ namespace Lively
                 .AddSingleton<AppUpdateServer>()
                 .AddSingleton<IResourceService, ResourceService>()
                 .AddSingleton<IWindowService, WindowService>()
-                // Transient
+                // 瞬态
                 .AddTransient<AppInitializer>()
                 .AddTransient<LibraryPreviewViewModel>()
                 .AddTransient<DiagnosticViewModel>()
@@ -284,7 +284,7 @@ namespace Lively
         }
 
         /// <summary>
-        /// Actual apptheme, no Auto allowed.
+        /// 实际的应用主题，不允许 Auto。
         /// </summary>
         private static Models.Enums.AppTheme currentTheme = Models.Enums.AppTheme.Dark;
         public static void ChangeTheme(Models.Enums.AppTheme theme)
@@ -302,11 +302,11 @@ namespace Lively
 
             try
             {
-                // WPF theme
+                // WPF 主题
                 ResourceDictionary resourceDict = Application.LoadComponent(uri) as ResourceDictionary;
                 Application.Current.Resources.MergedDictionaries.Clear();
                 Application.Current.Resources.MergedDictionaries.Add(resourceDict);
-                // Tray theme
+                // 托盘主题
                 Services.GetRequiredService<ISystray>().SetTheme(theme);
             }
             catch (Exception e)
@@ -326,7 +326,7 @@ namespace Lively
                     return;
 
                 updateNotifyAmt--;
-                // If interface is visible then skip (shown in-app instead.)
+                // 如果界面可见则跳过（改为在应用内显示。）
                 if (!Services.GetRequiredService<IRunnerService>().IsVisibleUI)
                 {
                     Services.GetRequiredService<ISystray>().ShowBalloonNotification(4000,
@@ -376,9 +376,9 @@ namespace Lively
             {
                 ((ServiceProvider)App.Services)?.Dispose();
             }
-            catch (InvalidOperationException) { /* not initialised */ }
+            catch (InvalidOperationException) { /* 未初始化 */ }
             ((App)Current).grpcServer?.Dispose();
-            // Shutdown needs to be called from dispatcher.
+            // 关闭操作需要从调度器调用。
             Application.Current.Dispatcher.Invoke(Application.Current.Shutdown);
         }
     }

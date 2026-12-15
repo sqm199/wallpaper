@@ -23,9 +23,9 @@ namespace Lively.Common.Helpers.Files
         public static string PickSaveFile(string filter, string suggestedFileName, string defaultExtension)
         {
             const int MAX_PATH = 260;
-            // Allocate unmanaged memory for the file path (Unicode, 2 bytes per char)
+            // 为文件路径分配非托管内存（Unicode，每个字符 2 字节）
             IntPtr fileBuffer = Marshal.AllocHGlobal(MAX_PATH * 2);
-            // Zero out memory
+            // 将内存清零
             RtlZeroMemory(fileBuffer, (uint)(MAX_PATH * 2));
 
             var ofn = new OpenFileName
@@ -43,7 +43,7 @@ namespace Lively.Common.Helpers.Files
                                   | OpenFileNameFlags.OFN_OVERWRITEPROMPT)
             };
 
-            // Pre-fill suggested file name (Unicode.)
+            // 预填充建议的文件名（Unicode。）
             if (!string.IsNullOrWhiteSpace(suggestedFileName))
             {
                 var bytes = Encoding.Unicode.GetBytes(suggestedFileName);
@@ -75,19 +75,19 @@ namespace Lively.Common.Helpers.Files
             ofn.maxFileTitle = ofn.fileTitle.Length;
             ofn.flags = (int)OpenFileNameFlags.OFN_HIDEREADONLY | (int)OpenFileNameFlags.OFN_EXPLORER | (int)OpenFileNameFlags.OFN_FILEMUSTEXIST | (int)OpenFileNameFlags.OFN_PATHMUSTEXIST;
 
-            // Create buffer for file names
+            // 为文件名创建缓冲区
             ofn.file = Marshal.AllocHGlobal(MAX_FILE_LENGTH * Marshal.SystemDefaultCharSize);
             ofn.maxFile = MAX_FILE_LENGTH;
 
-            // Zero out memory
+            // 将内存清零
             RtlZeroMemory(ofn.file, (uint)(MAX_FILE_LENGTH * Marshal.SystemDefaultCharSize));
 
             if (multiSelect)
             {
-                //If the user selects more than one file, the lpstrFile buffer returns the path to the current directory followed by the file names of the selected files.
-                //The nFileOffset member is the offset, in bytes or characters, to the first file name, and the nFileExtension member is not used.
-                //For Explorer-style dialog boxes, the directory and file name strings are NULL separated, with an extra NULL character after the last file name.
-                //This format enables the Explorer-style dialog boxes to return long file names that include spaces.
+                //如果用户选择了多个文件，lpstrFile 缓冲区将返回当前目录路径，随后是所选文件的文件名。
+                //nFileOffset 成员是到第一个文件名的偏移量（以字节或字符为单位），nFileExtension 成员不被使用。
+                //对于 Explorer 样式的对话框，目录和文件名字符串以 NULL 分隔，最后一个文件名之后还有一个额外的 NULL 字符。
+                //此格式使 Explorer 样式的对话框能够返回包含空格的长文件名。
                 ofn.flags |= (int)OpenFileNameFlags.OFN_ALLOWMULTISELECT;
             }
 
@@ -100,7 +100,7 @@ namespace Lively.Common.Helpers.Files
                 string file = Marshal.PtrToStringAuto(filePointer);
                 var strList = new List<string>();
 
-                // Retrieve file names
+                // 检索文件名
                 while (file.Length > 0)
                 {
                     strList.Add(file);

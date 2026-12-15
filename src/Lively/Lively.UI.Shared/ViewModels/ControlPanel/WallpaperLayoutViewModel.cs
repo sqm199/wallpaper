@@ -44,7 +44,7 @@ namespace Lively.UI.Shared.ViewModels
             IsRememberSelectedScreen = userSettings.Settings.RememberSelectedScreen;
             UpdateDisplayLayout();
 
-            // This event is also fired when monitor configuration changed.
+            // 当显示器配置发生变化时也会触发此事件。
             desktopCore.WallpaperChanged += DesktopCore_WallpaperChanged;
         }
 
@@ -68,7 +68,7 @@ namespace Lively.UI.Shared.ViewModels
                 {
                     userSettings.Settings.SelectedDisplay = value.Screen;
                     UpdateSettingsConfigFile();
-                    //Updating library selected item.
+                    //更新库中选中的项。
                     libraryVm.UpdateSelectedWallpaper();
                 }
             }
@@ -110,7 +110,7 @@ namespace Lively.UI.Shared.ViewModels
                     if (value)
                     {
                         libraryVm.LibrarySelectionMode = "Single";
-                        //Updating library selected item.
+                        //更新库中选中的项。
                         libraryVm.SelectedItem = null;
                         libraryVm.UpdateSelectedWallpaper();
                     }
@@ -173,7 +173,7 @@ namespace Lively.UI.Shared.ViewModels
 
         private void CustomiseWallpaper(ScreenLayoutModel selection)
         {
-            //only for running wallpapers..
+            //仅适用于正在运行的壁纸..
             var items = desktopCore.Wallpapers.Where(x => !string.IsNullOrEmpty(x.LivelyPropertyCopyPath)).ToList();
             if (items.Count > 0)
             {
@@ -206,7 +206,7 @@ namespace Lively.UI.Shared.ViewModels
 
         private bool CanCustomiseWallpaper() => !string.IsNullOrEmpty(SelectedItem?.LivelyPropertyPath);
 
-        // Page.Unloaded event is unreliable, if the issue is fixed just call this directly.
+        // Page.Unloaded 事件不可靠，如果该问题修复了可直接调用此方法。
         public void CustomiseWallpaperPageOnClosed()
         {
             if (customiseWallpaperViewModel == null)

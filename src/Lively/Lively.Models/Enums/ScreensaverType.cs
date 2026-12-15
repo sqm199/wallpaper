@@ -3,11 +3,11 @@
 public enum ScreensaverType
 {
     /// <summary>
-    /// Mirror the current wallpaper(s.)
+    /// 镜像当前壁纸。
     /// </summary>
     wallpaper,
     /// <summary>
-    /// Different screensaver from running wallpaper.
+    /// 与正在运行的壁纸不同的屏幕保护程序。
     /// </summary>
     different
 }

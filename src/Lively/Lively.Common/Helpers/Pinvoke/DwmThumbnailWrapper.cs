@@ -71,8 +71,8 @@ namespace Lively.Common.Helpers.Pinvoke
                     Destroy();
                 }
 
-                // TODO: free unmanaged resources (unmanaged objects) and override finalizer
-                // TODO: set large fields to null
+                // TODO: 释放非托管资源（非托管对象）并重写终结器
+                // TODO: 将大型字段设为 null
                 disposedValue = true;
             }
         }
@@ -86,7 +86,7 @@ namespace Lively.Common.Helpers.Pinvoke
 
         public void Dispose()
         {
-            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            // 不要更改此代码。请将清理代码放入 'Dispose(bool disposing)' 方法中
             Dispose(disposing: true);
             GC.SuppressFinalize(this);
         }

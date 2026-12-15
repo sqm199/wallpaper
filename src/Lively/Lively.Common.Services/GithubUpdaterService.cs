@@ -10,9 +10,9 @@ namespace Lively.Common.Services
 {
     public sealed class GithubUpdaterService : IAppUpdaterService
     {
-        //in milliseconds
-        private readonly int fetchDelayError = 30 * 60 * 1000; //30min
-        private readonly int fetchDelayRepeat = 12 * 60 * 60 * 1000; //12hr
+        //以毫秒为单位
+        private readonly int fetchDelayError = 30 * 60 * 1000; //30 分钟
+        private readonly int fetchDelayRepeat = 12 * 60 * 60 * 1000; //12 小时
         private readonly Timer retryTimer = new Timer();
         private static Architecture ProcessArch => RuntimeInformation.ProcessArchitecture;
 
@@ -29,14 +29,14 @@ namespace Lively.Common.Services
         public GithubUpdaterService()
         {
             retryTimer.Elapsed += RetryTimer_Elapsed;
-            //giving the retry delay is not reliable since it will reset if system sleeps/suspends.
+            //设置重试延迟并不可靠，因为系统休眠/挂起时会重置。
             retryTimer.Interval = 5 * 60 * 1000;
 
             Debug.WriteLine("App Update checking is disabled in DEBUG mode.");
         }
 
         /// <summary>
-        /// Check for updates periodically.
+        /// 定期检查更新。
         /// </summary>
         public void Start()
         {
@@ -44,7 +44,7 @@ namespace Lively.Common.Services
         }
 
         /// <summary>
-        /// Stops periodic updates check.
+        /// 停止定期更新检查。
         /// </summary>
         public void Stop()
         {
@@ -64,7 +64,7 @@ namespace Lively.Common.Services
 
         public async Task<AppUpdateStatus> CheckUpdate(int fetchDelay)
         {
-            // msix already has built-in updater Or skip on debugging.
+            // msix 已有内置更新程序，或在调试时跳过。
             if (PackageUtil.IsRunningAsPackaged || BuildInfoUtil.IsDebugBuild())
                 return AppUpdateStatus.notchecked;
 
@@ -75,17 +75,17 @@ namespace Lively.Common.Services
                 int verCompare = GithubUtil.CompareAssemblyVersion(SetupVersion);
                 if (verCompare > 0)
                 {
-                    //update available.
+                    //有可用更新。
                     Status = AppUpdateStatus.available;
                 }
                 else if (verCompare < 0)
                 {
-                    //beta release.
+                    //beta 版本。
                     Status = AppUpdateStatus.invalid;
                 }
                 else
                 {
-                    //up-to-date.
+                    //已是最新。
                     Status = AppUpdateStatus.uptodate;
                 }
                 LastCheckUri = SetupUri;
@@ -115,15 +115,15 @@ namespace Lively.Common.Services
             var gitRelease = await GithubUtil.GetLatestRelease(userName, repositoryName);
             Version version = GithubUtil.GetVersion(gitRelease);
 
-            // Get latest installer file
+            // 获取最新的安装程序文件
             var arch = GetArchSetupString(ProcessArch);
-            // Format: lively_setup_ARCH_full_vXXXX.exe, XXXX - 4 digit version no and ARCH - x86, arm64
+            // 格式：lively_setup_ARCH_full_vXXXX.exe，XXXX - 4 位版本号，ARCH - x86、arm64
             var (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"lively_setup_{arch}_full");
             if (fileName == null && ProcessArch == Architecture.X64)
             {
-                // Fallback, old updater has hardcoded arch value so for backward compatibility initially x64 setup will be named x86.
-                // In the future make an x86 installer that downloads x64 installer and installs.
-                // Lively v2.1 onwards only x64 version is available.
+                // 后备方案，旧更新程序硬编码了架构值，因此为了向后兼容，最初的 x64 安装程序将命名为 x86。
+                // 将来制作一个 x86 安装程序，用于下载并安装 x64 安装程序。
+                // 从 Lively v2.1 起仅提供 x64 版本。
                 (fileName, url) = GithubUtil.GetAssetUrl(gitRelease, $"lively_setup_x86_full");
             }
 

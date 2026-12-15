@@ -7,25 +7,25 @@ namespace Lively.Common
     {
         public static HashSet<string> DesktopClasses => new(StringComparer.OrdinalIgnoreCase)
         {
-            // Desktop
+            // 桌面
             "WorkerW",
             "Progman",
-            // Startmeu, taskview (win10), action center etc
+            // 开始菜单、任务视图 (win10)、操作中心等
             "Windows.UI.Core.CoreWindow",
-            // Alt+tab screen (win10)
+            // Alt+Tab 屏幕 (win10)
             "MultitaskingViewFrame",
-            // Taskview (win11)
+            // 任务视图 (win11)
             "XamlExplorerHostIslandWindow",
-            // Widget window (win11)
+            // 小组件窗口 (win11)
             "WindowsDashboard",
-            // Taskbar(s)
+            // 任务栏
             "Shell_TrayWnd",
             "Shell_SecondaryTrayWnd",
-            // Systray notifyicon expanded popup
+            // 系统托盘通知图标展开的弹出窗口
             "NotifyIconOverflowWindow",
-            // Rainmeter widgets
+            // Rainmeter 小组件
             "RainmeterMeterWindow",
-            // Coodesker, ref: https://github.com/rocksdanister/lively/issues/760
+            // Coodesker，参考：https://github.com/rocksdanister/lively/issues/760
             "_cls_desk_"
         };
     }

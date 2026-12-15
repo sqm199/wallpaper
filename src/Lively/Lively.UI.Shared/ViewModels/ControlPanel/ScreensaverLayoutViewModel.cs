@@ -48,16 +48,16 @@ namespace Lively.UI.Shared.ViewModels
             SelectedDisplay = userSettings.Settings.SelectedDisplay;
             screenSaverLayout = GetScreensaverConfigFile();
 
-            // Comply with 10.1.5 Software Distribution
-            // Ref: https://learn.microsoft.com/en-us/windows/apps/publish/store-policies
-            // Latest version has built-in screensaver idle check, do not prompt user.
+            // 遵守 10.1.5 软件分发规范
+            // 参考：https://learn.microsoft.com/en-us/windows/apps/publish/store-policies
+            // 最新版本已内置屏幕保护程序空闲检查，因此不提示用户。
             IsScreensaverPluginNotify = false;
             //IsScreensaverPluginNotify = !PackageUtil.IsRunningAsPackaged &&
             //    !ScreensaverUtil.IsScreensaverSelected("Lively") &&
             //    userSettings.Settings.IsScreensaverPluginNotify;
 
             UpdateLayout();
-            // This event is also fired when monitor configuration changed.
+            // 当显示器配置更改时也会触发此事件。
             desktopCore.WallpaperChanged += DesktopCore_WallpaperChanged;
         }
 
@@ -74,7 +74,7 @@ namespace Lively.UI.Shared.ViewModels
         }
 
         /// <summary>
-        /// We are only saving the selection temporarily during the runtime of the transient class.
+        /// 我们仅在瞬态类的运行期间临时保存该选择。
         /// </summary>
         [ObservableProperty]
         private DisplayMonitor selectedDisplay;
@@ -161,17 +161,17 @@ namespace Lively.UI.Shared.ViewModels
                     WallpaperArrangement.duplicate => screenSaverLayout.Find(x => x.Layout == WallpaperArrangement.duplicate)?.Wallpapers.FirstOrDefault(),
                     _ => throw new NotImplementedException(),
                 };
-                // If already exists change path only and update layout.
+                // 如果已存在，则仅更改路径并更新布局。
                 if (layout is not null)
                     layout.LivelyInfoPath = model.LivelyInfoFolderPath;
                 else
                 {
-                    // Create new entry.
+                    // 创建新条目。
                     switch (userSettings.Settings.ScreensaverArragement)
                     {
                         case WallpaperArrangement.per:
                             {
-                                // For this arrangement we check if the ScreenlayoutModel already exists and if so add to the wallpaper array directly.
+                                // 对于此排列方式，我们检查 ScreenlayoutModel 是否已存在，如果存在则直接添加到壁纸数组中。
                                 var perLayout = screenSaverLayout.Find(x => x.Layout == WallpaperArrangement.per);
                                 if (perLayout is null)
                                 {
@@ -299,7 +299,7 @@ namespace Lively.UI.Shared.ViewModels
                     {
                         foreach (var item in displayManager.DisplayMonitors)
                         {
-                            // Same as running wallpaper based on the wallpaper arrangement.
+                            // 与根据壁纸排列方式运行的壁纸相同。
                             var wallpaper = userSettings.Settings.WallpaperArrangement switch
                             {
                                 WallpaperArrangement.per => desktopCore.Wallpapers.FirstOrDefault(x => item.Equals(x.Display)),
@@ -335,7 +335,7 @@ namespace Lively.UI.Shared.ViewModels
                             catch (Exception ex)
                             {
                                 Logger.Error($"Screensaver {screensaver?.LivelyInfoPath} loading failed. | {ex}");
-                                // Remove screensaver from collection but not saving the state to disk since its not required here (performance reasons.) 
+                                // 从集合中移除屏幕保护程序，但不将状态保存到磁盘，因为此处不需要（出于性能考虑）。 
                                 switch (userSettings.Settings.ScreensaverArragement)
                                 {
                                     case WallpaperArrangement.per:
@@ -363,7 +363,7 @@ namespace Lively.UI.Shared.ViewModels
                 default:
                     throw new NotImplementedException();
             }
-            // Fallback to default selection in the event display configuration changed.
+            // 如果显示配置发生变化，则回退到默认选择。
             SelectedItem = ScreenItems.FirstOrDefault(x => x.Screen.Equals(SelectedDisplay)) 
                 ?? ScreenItems.FirstOrDefault(x => x.Screen.Equals(userSettings.Settings.SelectedDisplay))
                 ?? ScreenItems.FirstOrDefault(x => x.Screen.IsPrimary);

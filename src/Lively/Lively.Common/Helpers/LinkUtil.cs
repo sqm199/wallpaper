@@ -47,7 +47,7 @@ namespace Lively.Common
             }
             catch (UriFormatException)
             {
-                //if user did not input https/http assume https connection.
+                //如果用户未输入 https/http，则假定使用 https 连接。
                 uri = new UriBuilder(address)
                 {
                     Scheme = "https",
@@ -98,7 +98,7 @@ namespace Lively.Common
         }
 
         /// <summary>
-        /// Generates a stable, unique, and hostname-safe identifier for a given file's directory.
+        /// 为给定文件的目录生成稳定、唯一且主机名安全的标识符。
         /// </summary>
         public static string GetStableHostName(string filePath)
         {

@@ -8,7 +8,7 @@ using Windows.ApplicationModel.Resources.Core;
 
 namespace Lively.UI.WinUI.Services
 {
-    //Ref: https://docs.microsoft.com/en-us/windows/uwp/app-resources/localize-strings-ui-manifest
+    //参考：https://docs.microsoft.com/en-us/windows/uwp/app-resources/localize-strings-ui-manifest
     public class ResourceService : IResourceService
     {
         public event EventHandler<string> CultureChanged;
@@ -16,8 +16,8 @@ namespace Lively.UI.WinUI.Services
 
         public ResourceService()
         {
-            //Use GetForViewIndependentUse instead of GetForCurrentView when resolving resources from code as there is no current view in non-packaged scenarios.
-            //The following exception occurs if you call GetForCurrentView in non-packaged scenarios: Resource Contexts may not be created on threads that do not have a CoreWindow.
+            //在代码中解析资源时使用 GetForViewIndependentUse 而不是 GetForCurrentView，因为非打包场景下没有当前视图。
+            //如果在非打包场景下调用 GetForCurrentView，会出现以下异常：资源上下文可能无法在没有 CoreWindow 的线程上创建。
             resourceLoader = ResourceLoader.GetForViewIndependentUse();
         }
 
@@ -57,21 +57,21 @@ namespace Lively.UI.WinUI.Services
             }
             catch
             {
-                // Invalid culture, just keep using system default.
+                // 无效的区域性设置，继续使用系统默认值。
                 return;
             }
 
-            // Setting is persisted between sessions (?.)
-            // Ref: https://learn.microsoft.com/en-us/uwp/api/windows.globalization.applicationlanguages.primarylanguageoverride?view=winrt-26100
+            // 设置在会话之间持久化（?.）
+            // 参考：https://learn.microsoft.com/en-us/uwp/api/windows.globalization.applicationlanguages.primarylanguageoverride?view=winrt-26100
             if (string.Equals(culture.Name, ApplicationLanguages.PrimaryLanguageOverride, StringComparison.OrdinalIgnoreCase))
                 return;
 
-            // Issues:
-            // Setting String.Empty (default) is giving error.
-            // ApplicationLanguages.Languages list is not ordered, ref: https://github.com/microsoft/microsoft-ui-xaml/issues/10075
+            // 问题：
+            // 将 String.Empty（默认值）设值会报错。
+            // ApplicationLanguages.Languages 列表不是有序的，参考：https://github.com/microsoft/microsoft-ui-xaml/issues/10075
             ApplicationLanguages.PrimaryLanguageOverride = culture.Name;
-            // Issue:
-            // To update GetString().
+            // 问题：
+            // 用于更新 GetString()。
             // https://github.com/microsoft/WindowsAppSDK/issues/3052
             // https://github.com/microsoft/WindowsAppSDK/issues/2806
             ResourceContext.SetGlobalQualifierValue("Language", culture.Name);

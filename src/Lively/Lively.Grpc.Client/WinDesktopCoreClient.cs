@@ -16,7 +16,7 @@ using System.Threading.Tasks;
 
 namespace Lively.Grpc.Client
 {
-    //TODO: don't catch exceptions, just throw.
+    //TODO: 不要捕获异常，直接抛出。
     public class WinDesktopCoreClient : IDesktopCoreClient
     {
         public event EventHandler WallpaperChanged;
@@ -283,14 +283,14 @@ namespace Lively.Grpc.Client
             {
                 if (disposing)
                 {
-                    // TODO: dispose managed state (managed objects)
+                    // TODO: 释放托管状态（托管对象）
                     cancellationTokenWallpaperChanged?.Cancel();
                     cancellationTokenWallpaperError?.Cancel();
                     Task.WaitAll(wallpaperChangedTask, wallpaperErrorTask);
                 }
 
-                // TODO: free unmanaged resources (unmanaged objects) and override finalizer
-                // TODO: set large fields to null
+                // TODO: 释放非托管资源（非托管对象）并重写终结器
+                // TODO: 将大型字段设为 null
                 disposedValue = true;
             }
         }
@@ -304,7 +304,7 @@ namespace Lively.Grpc.Client
 
         public void Dispose()
         {
-            // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
+            // 不要更改此代码。请将清理代码放入 'Dispose(bool disposing)' 方法中
             Dispose(disposing: true);
             GC.SuppressFinalize(this);
         }

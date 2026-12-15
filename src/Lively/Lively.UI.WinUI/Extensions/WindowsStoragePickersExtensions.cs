@@ -6,7 +6,7 @@ using WinRT;
 
 namespace Lively.UI.WinUI.Extensions
 {
-    //Ref: https://github.com/microsoft/microsoft-ui-xaml/issues/4100
+    //参考：https://github.com/microsoft/microsoft-ui-xaml/issues/4100
     public static class WindowsStoragePickersExtensions
     {
         [ComImport]
@@ -25,7 +25,7 @@ namespace Lively.UI.WinUI.Extensions
         }
 
         /// <summary>
-        /// Sets the owner window for this <see cref="FileOpenPicker"/>. This is required when running in WinUI for Desktop.
+        /// 为此 <see cref="FileOpenPicker"/> 设置所有者窗口。在 WinUI for Desktop 中运行时需要这样做。
         /// </summary>
         public static void SetOwnerWindow(this FileOpenPicker picker, Window window)
         {
@@ -33,7 +33,7 @@ namespace Lively.UI.WinUI.Extensions
         }
 
         /// <summary>
-        /// Sets the owner window for this <see cref="FileSavePicker"/>. This is required when running in WinUI for Desktop.
+        /// 为此 <see cref="FileSavePicker"/> 设置所有者窗口。在 WinUI for Desktop 中运行时需要这样做。
         /// </summary>
         public static void SetOwnerWindow(this FileSavePicker picker, Window window)
         {
@@ -41,7 +41,7 @@ namespace Lively.UI.WinUI.Extensions
         }
 
         /// <summary>
-        /// Sets the owner window for this <see cref="FolderPicker"/>. This is required when running in WinUI for Desktop.
+        /// 为此 <see cref="FolderPicker"/> 设置所有者窗口。在 WinUI for Desktop 中运行时需要这样做。
         /// </summary>
         public static void SetOwnerWindow(this FolderPicker picker, Window window)
         {
@@ -50,7 +50,7 @@ namespace Lively.UI.WinUI.Extensions
 
         private static void SetOwnerWindow(IInitializeWithWindow picker, Window window)
         {
-            // See https://github.com/microsoft/microsoft-ui-xaml/issues/4100#issuecomment-774346918
+            // 参见 https://github.com/microsoft/microsoft-ui-xaml/issues/4100#issuecomment-774346918
             picker.Initialize(window.As<IWindowNative>().WindowHandle);
         }
     }

@@ -1,27 +1,27 @@
 ﻿namespace Lively.Core.Watchdog
 {
     /// <summary>
-    /// External service to monitor and close wallpaper plugins in the event of failure.
+    /// 在发生故障时监控并关闭壁纸插件的外部服务。
     /// </summary>
     public interface IWatchdogService
     {
         public bool IsRunning { get; }
         /// <summary>
-        /// Add program to monitor.
+        /// 添加要监控的程序。
         /// </summary>
-        /// <param name="pid">processid of program.</param>
+        /// <param name="pid">程序的进程 ID。</param>
         void Add(int pid);
         /// <summary>
-        /// Clear programs currently being monitored.
+        /// 清除当前正在监控的程序。
         /// </summary>
         void Clear();
         /// <summary>
-        /// Remove the given program from being monitored.
+        /// 移除对指定程序的监控。
         /// </summary>
-        /// <param name="pid">processid of program.</param>
+        /// <param name="pid">程序的进程 ID。</param>
         void Remove(int pid);
         /// <summary>
-        /// Start watchdog service.
+        /// 启动看门狗服务。
         /// </summary>
         void Start();
     }

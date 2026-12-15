@@ -1,13 +1,13 @@
 ﻿using Lively.UI.Shared.ViewModels;
 using Microsoft.UI.Xaml.Controls;
 
-// To learn more about WinUI, the WinUI project structure,
-// and more about our project templates, see: http://aka.ms/winui-project-info.
+// 要了解有关 WinUI、WinUI 项目结构和
+// 项目模板的更多信息，请参阅：http://aka.ms/winui-project-info。
 
 namespace Lively.UI.WinUI.Views.Pages.Gallery
 {
     /// <summary>
-    /// An empty page that can be used on its own or navigated to within a Frame.
+    /// 一个可独立使用，或可在 Frame 内导航到的空白页面。
     /// </summary>
     public sealed partial class RestoreWallpaperView : Page
     {

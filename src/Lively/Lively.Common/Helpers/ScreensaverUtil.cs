@@ -21,7 +21,7 @@ namespace Lively.Common.Helpers
                 var currentScreensaver = GetCurrentScreensaver();
                 return string.Equals(currentScreensaver, name, StringComparison.OrdinalIgnoreCase);
             }
-            catch { /* Nothing to do */ }
+            catch { /* 无需操作 */ }
             return false;
         }
     }

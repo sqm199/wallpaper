@@ -1,22 +1,22 @@
 ﻿namespace Lively.Models.Enums;
 
-// Ref: https://mpv.io/manual/master/#options-target-colorspace-hint-mode
+// 参考：https://mpv.io/manual/master/#options-target-colorspace-hint-mode
 public enum TargetColorspaceHintMode
 {
     /// <summary>
-    /// Uses metadata based on the target display's capabilities.
+    /// 使用基于目标显示器能力的元数据。
     /// </summary>
     target,
 
     /// <summary>
-    /// Uses the source content's metadata.
-    /// Lets Windows/compositor handle any color space mapping ("HDR passthrough" mode).
+    /// 使用源内容的元数据。
+    /// 让 Windows/合成器处理任何色彩空间映射（"HDR passthrough" 模式）。
     /// </summary>
     source,
 
     /// <summary>
-    /// Like Source, but uses dynamic per-scene metadata (experimental).
-    /// Requires a display that can react to metadata changes.
+    /// 与 Source 类似，但使用动态的逐场景元数据（实验性）。
+    /// 需要能够响应元数据变化的显示器。
     /// </summary>
     sourceDynamic
 }
